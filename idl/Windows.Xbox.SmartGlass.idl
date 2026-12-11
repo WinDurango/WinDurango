@@ -1,0 +1,187 @@
+import "Windows.Xbox.System.idl";
+
+namespace Windows.Xbox.SmartGlass
+{
+    enum TextEntryResult
+    {
+        None = -1,
+        Cancel = 0,
+        Accept = 1,
+    };
+
+    [flags]
+    enum TextEntryOptions
+    {
+        Default = 0x0,
+        AcceptsReturn = 0x1,
+        Password = 0x2,
+        MultiLine = 0x4,
+        SpellCheckEnabled = 0x8,
+        PredictionEnabled = 0x10,
+    };
+
+    struct SmartGlassAuxiliaryStreamReadStats
+    {
+        UInt64 ReceivedBytes;
+        UInt32 AvailableBytes;
+    };
+
+    struct SmartGlassAuxiliaryStreamWriteStats
+    {
+        UInt64 SentBytes;
+        UInt32 QueuedBytes;
+    };
+
+    [uuid(052e564a-41f9-4eb7-be8b-b7644645f90a)]
+    [version(1)]
+    interface ISmartGlassSurface
+    {
+        String Id { get; };
+        Boolean Visible { get; };
+    }
+
+    [uuid(12c1ea22-4846-4d7a-b6a5-ff82764ed3d2)]
+    [version(1)]
+    interface ISmartGlassTextEntryEventArgs
+    {
+    }
+
+    runtimeclass SmartGlassDirectSurface : ISmartGlassSurface
+    {
+        [interface_name("ISmartGlassDirectSurface", 86b36040-1790-4c6c-b06f-71185a21652a)]
+        {
+            String AudioDeviceId { get; };
+            Windows.Foundation.Rect Bounds { get; };
+            Windows.Foundation.Rect NativeBounds { get; };
+            QosSettings QosSettings { get; };
+            SmartGlassSensors Sensors { get; };
+        }
+    }
+
+    runtimeclass SmartGlassHtmlSurface : ISmartGlassSurface
+    {
+        [interface_name("ISmartGlassHtmlSurface", 855c99b0-fc40-407d-a732-c0e8a1db080c)]
+        {
+            SmartGlassSensors Sensors { get; };
+            Windows.Foundation.IAsyncAction SubmitMessageAsync(String message);
+            event Windows.Foundation.TypedEventHandler<SmartGlassHtmlSurface, SmartGlassMessageReceivedEventArgs> MessageReceived;
+        }
+    }
+
+    runtimeclass SmartGlassTextEntrySurface : ISmartGlassSurface
+    {
+        [interface_name("ISmartGlassTextEntrySurface", 0018f650-d7ab-4776-a567-07a419665921)]
+        {
+            String Text { get; set; };
+            String Prompt { get; set; };
+            String InputScope { get; set; };
+            TextEntryOptions Options { get; set; };
+            String FlowDirection { get; set; };
+            String Language { get; set; };
+            UInt32 MaxLength { get; set; };
+            TextEntryResult Result { get; };
+            event Windows.Foundation.TypedEventHandler<SmartGlassTextEntrySurface, SmartGlassTextEntryEventArgs> TextChanged;
+            event Windows.Foundation.TypedEventHandler<SmartGlassTextEntrySurface, SmartGlassTextEntryEventArgs> TextEntryFinished;
+            void SetSelection(UInt32 start, UInt32 length);
+        }
+    }
+
+    [interface_name("IQosMetrics", faf8c856-448b-4c1b-802a-4a4490083110)]
+    runtimeclass QosMetrics
+    {
+        UInt32 CurrentVideoBitRate { get; };
+        UInt32 TargetVideoBitRate { get; };
+        UInt32 AverageRoundTripTime { get; };
+        Boolean MinimumThresholdExceeded { get; };
+    }
+
+    runtimeclass SmartGlassDevice
+    {
+        [static_name("ISmartGlassDeviceStatics", 913ef096-097b-4672-be90-f3a75ab5ca11)]
+        {
+            static Windows.Foundation.IAsyncOperation<SmartGlassDevice> CreateFromIdAsync(String id);
+            static Windows.Foundation.IAsyncOperation<SmartGlassDeviceCollection> FindAllAsync();
+        }
+
+        [interface_name("ISmartGlassDevice", da134e08-4913-4789-88e9-e06e727b29e0)]
+        {
+            String Id { get; };
+            String DisplayName { get; };
+            SmartGlassDirectSurface DirectSurface { get; };
+            SmartGlassHtmlSurface HtmlSurface { get; };
+            SmartGlassTextEntrySurface TextEntrySurface { get; };
+            Windows.Xbox.System.User User { get; };
+            Windows.Foundation.IAsyncAction SetActiveSurfaceAsync(ISmartGlassSurface surface);
+            QosMetrics QosMetrics { get; };
+            event Windows.Foundation.TypedEventHandler<SmartGlassDevice, QosMetricsChangedEventArgs> QosMetricsChanged;
+            UInt32 DpiX { get; };
+            UInt32 DpiY { get; };
+        }
+
+        [interface_name("ISmartGlassDevice2", cf777699-3cc1-47d2-9a5f-625287ff0c11)]
+        {
+            SmartGlassAuxiliaryStream AuxiliaryStream { get; };
+        }
+    }
+
+    [interface_name("IQosMetricsChangedEventArgs", 24c9d20b-953f-4612-927a-69e76bad2bcc)]
+    runtimeclass QosMetricsChangedEventArgs
+    {
+        QosMetrics Metrics { get; };
+    }
+
+    [interface_name("ISmartGlassAuxiliaryStream", 87438b08-3b06-46f7-b7de-05a3d36ca6d9)]
+    runtimeclass SmartGlassAuxiliaryStream
+    {
+        void Open();
+        void Close();
+        Windows.Storage.Streams.IBuffer Read(UInt32 maxBytes, out SmartGlassAuxiliaryStreamReadStats readStats);
+        Int32 Write(Windows.Storage.Streams.IBuffer buffer, out SmartGlassAuxiliaryStreamWriteStats writeStats);
+        event Windows.Foundation.TypedEventHandler<SmartGlassAuxiliaryStream, Object> OnConnect;
+        event Windows.Foundation.TypedEventHandler<SmartGlassAuxiliaryStream, SmartGlassAuxiliaryStreamReadStats> OnReceive;
+        event Windows.Foundation.TypedEventHandler<SmartGlassAuxiliaryStream, SmartGlassAuxiliaryStreamWriteStats> OnSend;
+        event Windows.Foundation.TypedEventHandler<SmartGlassAuxiliaryStream, Int32> OnError;
+    }
+
+    [default_interface]
+    runtimeclass SmartGlassDeviceCollection : Windows.Foundation.Collections.IVectorView<SmartGlassDevice>
+    {
+    }
+
+    [interface_name("ISmartGlassDeviceWatcher", 0e9b9ff2-8b3e-4e4e-ad80-6df4ee94737b)]
+    runtimeclass SmartGlassDeviceWatcher
+    {
+        SmartGlassDeviceWatcher();
+        event Windows.Foundation.TypedEventHandler<SmartGlassDeviceWatcher, SmartGlassDevice> DeviceAdded;
+        event Windows.Foundation.TypedEventHandler<SmartGlassDeviceWatcher, SmartGlassDevice> DeviceRemoved;
+    }
+
+    [interface_name("IQosSettings", 4c195238-342e-4ced-bab3-e0727fdc826c)]
+    runtimeclass QosSettings
+    {
+        UInt32 PreferredVideoBitRate { get; set; };
+        UInt32 MinimumVideoBitRate { get; set; };
+        void ResetToDefaults();
+    }
+
+    [interface_name("ISmartGlassSensors", a40054d8-355c-4af4-a347-86f38467a301)]
+    runtimeclass SmartGlassSensors
+    {
+        Windows.Devices.Sensors.Accelerometer Accelerometer { get; };
+        Windows.Devices.Sensors.Compass Compass { get; };
+        Windows.Devices.Sensors.Gyrometer Gyrometer { get; };
+        Windows.Devices.Sensors.Inclinometer Inclinometer { get; };
+        Windows.Devices.Sensors.OrientationSensor OrientationSensor { get; };
+    }
+
+    [interface_name("ISmartGlassMessageReceivedEventArgs", bbdd2025-28e0-4e4a-88f4-9c983f8c2230)]
+    runtimeclass SmartGlassMessageReceivedEventArgs
+    {
+        String Message { get; };
+    }
+
+    [default_interface]
+    runtimeclass SmartGlassTextEntryEventArgs : ISmartGlassTextEntryEventArgs
+    {
+    }
+}

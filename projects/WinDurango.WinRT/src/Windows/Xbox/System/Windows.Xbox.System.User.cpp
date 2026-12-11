@@ -210,7 +210,8 @@ namespace winrt::Windows::Xbox::System::implementation
 
     hstring User::XboxUserId()
     {
-        return winrt::to_hstring(id);
+        UINT ID = 0x0009000000000000 + id;
+        return winrt::to_hstring(ID);
     }
 
     winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Xbox::System::GetTokenAndSignatureResult> User::GetTokenAndSignatureAsync(hstring method, hstring url, hstring headers)
