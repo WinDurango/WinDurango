@@ -115,6 +115,13 @@ void KernelxInitialize(HINSTANCE hinstDLL)
             DetourAttach(reinterpret_cast<PVOID*>(&pD3D11CreateDevice), &D3D11CreateDevice_Hook);
         }
 
+        //Minecraft: Xbox One Edition
+        if (TitleID == L"149E11AE" && Version == L"1.61.1924.0")
+        {
+            *(void**)&P_UnknownMinecraftChatFunction = (char*)GetModuleHandleW(nullptr) + 0xA012A0;
+            DetourAttach((void**)&P_UnknownMinecraftChatFunction, &D_UnknownMinecraftChatFunction);
+        }
+
         DetourAttach(&reinterpret_cast<PVOID&>(TrueCoCreateInstance), EraCoCreateInstance);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueCoCreateInstanceEx), EraCoCreateInstanceEx);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueDeviceIoControl), EraDeviceIoControl);

@@ -17,6 +17,7 @@
 #include "EraCoreWindow.h"
 #include "EraCoreApplication.h"
 #include "EraNetworking.h"
+#include <threads.h>
 
 using namespace Microsoft::WRL;
 using namespace Microsoft::WRL::Wrappers;
@@ -188,4 +189,10 @@ BOOL D_ForzaMotorsport5LoadBank(UINT64 *a1, INT64 a2)
     if (!Result)
         printf("Forza Motorsport 5 failed to load FMOD bank!\n");
     return Result;
+}
+
+void(WINAPI *P_UnknownMinecraftChatFunction)(__int64 a1, __int64 a2) = nullptr;
+void D_UnknownMinecraftChatFunction(__int64 a1, __int64 a2)
+{
+    //Rodrigo Todescatto: Apparently, this refreshes something chat-related, and doing nothing here avoids a hang.
 }

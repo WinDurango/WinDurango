@@ -15,7 +15,7 @@ namespace winrt::Windows::Xbox::System::implementation
 
     winrt::Windows::Xbox::System::UserOnlineState User::OnlineState()
     {
-        return winrt::Windows::Xbox::System::UserOnlineState::Online;
+        return winrt::Windows::Xbox::System::UserOnlineState::Offline;
     }
 
     winrt::event_token User::OnlineStateChanged(winrt::Windows::Foundation::EventHandler<winrt::Windows::Xbox::System::OnlineStateChangedEventArgs> const& handler)
@@ -210,8 +210,7 @@ namespace winrt::Windows::Xbox::System::implementation
 
     hstring User::XboxUserId()
     {
-        UINT ID = 0x0009000000000000 + id;
-        return winrt::to_hstring(ID);
+        return winrt::to_hstring(0x0009000000000000ULL + id);
     }
 
     winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Xbox::System::GetTokenAndSignatureResult> User::GetTokenAndSignatureAsync(hstring method, hstring url, hstring headers)

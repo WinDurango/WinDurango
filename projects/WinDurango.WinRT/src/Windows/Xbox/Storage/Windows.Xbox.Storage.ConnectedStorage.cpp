@@ -41,44 +41,22 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
 
 winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IMapView<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>> wd::WinRT::ConnectedStorage::Get(winrt::hstring containerName, winrt::Windows::Foundation::Collections::IIterable<winrt::hstring> blobsToRead) const
 {
-    winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(containerName.c_str())).c_str() };
-    if (!co_await DoesFolderExist(l_path))
+    winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / containerName.c_str()).c_str() };
+    if (!co_await DoesFolderExist(l_path)) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
+
+    auto Folder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(l_path);
+    auto Data = winrt::single_threaded_map<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>();
+
+    for (auto const& Name : blobsToRead)
     {
-        co_await CreateContainer(containerName);
+        auto Item = co_await Folder.TryGetItemAsync(Name);
+        if (!Item) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
+
+        auto File = Item.as<winrt::Windows::Storage::StorageFile>();
+        Data.Insert(Name, co_await winrt::Windows::Storage::FileIO::ReadBufferAsync(File));
     }
 
-    winrt::Windows::Foundation::Collections::IMap<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer> data = winrt::single_threaded_map<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>();
-    auto folder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(l_path);
-
-    for (auto const &blobs : blobsToRead)
-    {
-        BOOL NeedsCreate = FALSE;
-        try
-        {
-            winrt::Windows::Storage::IStorageFile file = co_await folder.GetFileAsync(blobs);
-            auto fileBuffer = co_await winrt::Windows::Storage::FileIO::ReadBufferAsync(file);
-            data.Insert(blobs, fileBuffer);
-        } 
-        catch (winrt::hresult_error const& Exception)
-        {
-            if (Exception.code() == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) 
-            {
-                NeedsCreate = TRUE;
-            }
-        }
-
-        if (NeedsCreate)
-        {
-            p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::ConnectedStorage", "File doesnt exist: {}", winrt::to_string(blobs));
-            auto file = co_await folder.CreateFileAsync(blobs, winrt::Windows::Storage::CreationCollisionOption::OpenIfExists);
-            auto fileBuffer = co_await winrt::Windows::Storage::FileIO::ReadBufferAsync(file);
-            data.Insert(blobs, fileBuffer);
-        }
-    }
-
-    co_await Read(containerName, data.GetView());
-
-    co_return data.GetView();
+    co_return Data.GetView();
 }
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(winrt::hstring containerName, winrt::Windows::Foundation::Collections::IMapView<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer> blobsToWrite, winrt::Windows::Foundation::Collections::IIterable<winrt::hstring> blobsToDelete, winrt::hstring displayName) const
@@ -111,10 +89,10 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(win
 
     if (blobsToDelete != nullptr)
     {
-        for (auto const &blobName : blobsToDelete)
+        for (auto const& blobName : blobsToDelete)
         {
-            auto file = co_await folder.GetFileAsync(blobName);
-            co_await file.DeleteAsync();
+            if (auto item = co_await folder.TryGetItemAsync(blobName))
+                co_await item.DeleteAsync();
         }
     }
 
