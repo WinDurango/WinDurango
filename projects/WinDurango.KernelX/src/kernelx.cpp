@@ -960,8 +960,8 @@ EXTERN_C DWORD __stdcall EraGetFileAttributesW(LPCWSTR lpFileName)
     LPCWSTR FileName = lpFileName;
     FixRelativePath(FileName);
     DWORD Result = TrueGetFileAttributesW(FileName);
-
-    if (Result == INVALID_FILE_ATTRIBUTES)
+     
+    if (Result == INVALID_FILE_ATTRIBUTES && winrt::Windows::ApplicationModel::Package::Current().DisplayName() == L"ROBLOX")
     {
         return FILE_ATTRIBUTE_DIRECTORY;
     }
