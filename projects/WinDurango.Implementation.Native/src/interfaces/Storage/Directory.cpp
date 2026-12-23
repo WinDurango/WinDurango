@@ -1,4 +1,4 @@
-#include "Interfaces/Storage/Directory.h"
+#include "WinDurango.Implementation.Native/Interfaces/Storage/Directory.h"
 #include <filesystem>
 
 /**
@@ -42,7 +42,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
 
         return true;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }
@@ -68,13 +68,13 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfa
         std::shared_ptr<wd::impl::native::interfaces::storage::NativeFile> fileRT =
             std::make_shared<wd::impl::native::interfaces::storage::NativeFile>(m_path / targetPath);
         
-        if (!fileRT.create()) {
+        if (!fileRT->create()) {
             return nullptr;
         }
 
         return fileRT;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return nullptr;
     }
@@ -101,7 +101,7 @@ std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::in
             std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>(m_path / targetPath);
         return folderRT;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return nullptr;
     }
@@ -130,9 +130,16 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::rename(std::string 
 
         std::filesystem::rename(m_path, target, ec);
 
-        return !ec;
+        if (ec)
+        {
+            return false;
+        }
+
+        m_path = target;
+
+        return true;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }
@@ -154,7 +161,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::remove()
 
         return !ec && count > 0;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }
@@ -186,7 +193,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::move(std::filesyste
 
         return true;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }
@@ -203,12 +210,12 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::copy(std::filesyste
     {
         std::error_code ec;
 
-        if (!fs::is_directory(m_path, ec))
+        if (!std::filesystem::is_directory(m_path, ec))
         {
             return false;
         }
 
-        if (fs::exists(targetPath, ec) || ec)
+        if (std::filesystem::exists(targetPath, ec) || ec)
         {
             return false;
         }
@@ -234,11 +241,11 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::copy(std::filesyste
             return false;
         }
 
-        std::filesystem::copy(m_path, targetPath, fs::copy_options::recursive, ec);
+        std::filesystem::copy(m_path, targetPath, std::filesystem::copy_options::recursive, ec);
 
         return !ec;
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }
@@ -256,7 +263,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::dirExists(std::stri
         std::error_code ec;
         return std::filesystem::is_directory(m_path / name, ec);
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }
@@ -274,7 +281,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::fileExists(std::str
         std::error_code ec;
         return std::filesystem::is_regular_file(m_path / name, ec);
     }
-    catch (const hresult_error &ex)
+    catch (...)
     {
         return false;
     }

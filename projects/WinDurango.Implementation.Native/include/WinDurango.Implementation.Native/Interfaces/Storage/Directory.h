@@ -9,6 +9,7 @@
 #include <system_error>
 #include <shlobj_core.h>
 #include <direct.h>
+#undef CreateFile
 
 /*
  * I wonder if this is too confusing?

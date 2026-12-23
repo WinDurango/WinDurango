@@ -1,4 +1,4 @@
-#include "interfaces/Storage/File.h"
+#include "WinDurango.Implementation.Native/Interfaces/Storage/File.h"
 
 namespace wd::impl::native::interfaces::storage
 {

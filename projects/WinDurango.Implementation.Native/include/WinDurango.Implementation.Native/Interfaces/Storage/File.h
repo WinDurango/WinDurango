@@ -4,6 +4,9 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include <shlobj_core.h>
+#include <iterator>
+#include <system_error>
 
 namespace wd::impl::native::interfaces::storage
 {
@@ -13,7 +16,7 @@ namespace wd::impl::native::interfaces::storage
     class WDIMPL_API NativeFile : public wd::common::interfaces::storage::File
     {
       public:
-        NativeFile(std::filesystem::path filepath) : path(filepath), og_path(filepath)
+        NativeFile(std::filesystem::path filepath) : m_path(filepath), og_path(filepath)
         {
         }
 

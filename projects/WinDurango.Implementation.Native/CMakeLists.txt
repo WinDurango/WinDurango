@@ -19,7 +19,7 @@ target_include_directories(WinDurango.Implementation.Native PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/>
 )
 
-target_link_libraries(WinDurango.Implementation.Native PRIVATE WinDurango.Common)
+target_link_libraries(WinDurango.Implementation.Native PRIVATE WinDurango.Common shell32 ole32 uuid)
 
 target_compile_definitions(WinDurango.Implementation.Native PUBLIC
         WINDURANGO_IMPLEMENTATION_NATIVE_COMPILER_NAME="${CMAKE_CXX_COMPILER_ID}"
