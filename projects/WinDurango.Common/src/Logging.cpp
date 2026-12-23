@@ -7,6 +7,7 @@ void wd::common::Logging::Initialize()
         std::cout << "[WinDurango::Common::Logging.Initialize] - Critical: Logging isn't Constructed\n";
         return;
     }
+    
     try
     {
         pFile->open();
