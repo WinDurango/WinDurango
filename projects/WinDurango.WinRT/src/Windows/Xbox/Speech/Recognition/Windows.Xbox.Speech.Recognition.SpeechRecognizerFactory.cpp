@@ -1,5 +1,6 @@
 #include "Windows.Xbox.Speech.Recognition.SpeechRecognizerFactory.h"
 #include "Windows.Xbox.Speech.Recognition.SpeechRecognizerAnalyzer.h"
+#include "Windows.Xbox.Speech.Recognition.SpeechRecognizer.h"
 #include "WinDurangoWinRT.h"
 
 namespace winrt::Windows::Xbox::Speech::Recognition::implementation

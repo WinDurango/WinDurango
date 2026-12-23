@@ -25,8 +25,7 @@ namespace winrt::Windows::Xbox::Speech::Recognition::implementation
     }
     hstring SpeechRecognizerInformation::Language()
     {
-        p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::Speech::Recognition", "Unimplemented: Language");
-        throw hresult_not_implemented();
+        return L"en-US";
     }
     hstring SpeechRecognizerInformation::Description()
     {

@@ -257,7 +257,9 @@ namespace winrt::Windows::Kinect::implementation
     
     Kinect::FrameDescription ColorFrame::FrameDescription()
     {
-        return m_frameDescription;
+        ::IFrameDescription *pFrameDescription = nullptr;
+        m_pColorFrame->get_FrameDescription(&pFrameDescription);
+        return winrt::make<implementation::FrameDescription>(pFrameDescription);
     }
 
     com_array<uint8_t> ColorFrame::CopyRawFrameDataToArray()
@@ -299,7 +301,9 @@ namespace winrt::Windows::Kinect::implementation
     
     Kinect::ColorCameraSettings ColorFrame::ColorCameraSettings()
     {
-        return m_colorCameraSettings;
+        ::IColorCameraSettings *pColorCameraSettings = nullptr;
+        m_pColorFrame->get_ColorCameraSettings(&pColorCameraSettings);
+        return winrt::make<implementation::ColorCameraSettings>(pColorCameraSettings);
     }
     
     Foundation::TimeSpan ColorFrame::RelativeTime()
@@ -309,7 +313,9 @@ namespace winrt::Windows::Kinect::implementation
     
     Kinect::ColorFrameSource ColorFrame::ColorFrameSource()
     {
-        return m_colorFrameSource;
+        ::IColorFrameSource *pColorFrameSource = nullptr;
+        m_pColorFrame->get_ColorFrameSource(&pColorFrameSource);
+        return winrt::make<implementation::ColorFrameSource>(pColorFrameSource);
     }
     
     Kinect::ColorFrameReference ColorFrameArrivedEventArgs::FrameReference()
@@ -319,20 +325,19 @@ namespace winrt::Windows::Kinect::implementation
     
     event_token ColorFrameReader::FrameArrived(Foundation::TypedEventHandler<Kinect::ColorFrameReader, Kinect::ColorFrameArrivedEventArgs> const& handler)
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::ColorFrameReader", "Unimplemented: FrameArrived");
-        throw hresult_not_implemented();
+        return e_ColorFrameArrived.add(handler);
     }
 
     void ColorFrameReader::FrameArrived(winrt::event_token const& token) noexcept
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::ColorFrameReader", "Unimplemented: FrameArrived");
-        throw hresult_not_implemented();
+        return e_ColorFrameArrived.remove(token);
     }
     
     Kinect::ColorFrame ColorFrameReader::AcquireLatestFrame()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::ColorFrameReader", "Unimplemented: AcquireLatestFrame");
-        throw hresult_not_implemented();
+        ::IColorFrame *pColorFrame = nullptr;
+        m_pColorFrameReader->AcquireLatestFrame(&pColorFrame);
+        return winrt::make<implementation::ColorFrame>(pColorFrame);
     }
 
     bool ColorFrameReader::IsPaused()
@@ -347,7 +352,9 @@ namespace winrt::Windows::Kinect::implementation
     
     Kinect::ColorFrameSource ColorFrameReader::ColorFrameSource()
     {
-        return m_colorFrameSource;
+        ::IColorFrameSource *pColorFrameSource = nullptr;
+        m_pColorFrameReader->get_ColorFrameSource(&pColorFrameSource);
+        return winrt::make<implementation::ColorFrameSource>(pColorFrameSource);
     }
     
     Kinect::ColorFrame ColorFrameReference::AcquireFrame()
@@ -383,8 +390,9 @@ namespace winrt::Windows::Kinect::implementation
     
     Kinect::ColorFrameReader ColorFrameSource::OpenReader()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::ColorFrameSource", "Unimplemented: OpenReader");
-        throw hresult_not_implemented();
+        //::IColorFrameReader *pColorFrameReader = nullptr;
+        //m_pColorFrameSource->OpenReader(&pColorFrameReader);
+        return winrt::make<implementation::ColorFrameReader>();
     }
     
     Kinect::FrameDescription ColorFrameSource::CreateFrameDescription(ColorImageFormat const& format)
@@ -622,8 +630,9 @@ namespace winrt::Windows::Kinect::implementation
     }
     winrt::Windows::Kinect::DepthFrameReader DepthFrameSource::OpenReader()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::DepthFrameSource", "Unimplemented: OpenReader");
-        throw hresult_not_implemented();
+        ::IDepthFrameReader *pDepthFrameReader = nullptr;
+        m_pDepthFrameSource->OpenReader(&pDepthFrameReader);
+        return winrt::make<implementation::DepthFrameReader>(pDepthFrameReader);
     }
     uint16_t DepthFrameSource::DepthMinReliableDistance()
     {
@@ -834,8 +843,9 @@ namespace winrt::Windows::Kinect::implementation
 
     Kinect::InfraredFrameReader InfraredFrameSource::OpenReader()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::InfraredFrameSource", "Unimplemented: OpenReader");
-        throw hresult_not_implemented();
+        ::IInfraredFrameReader *pInfraredFrameReader = nullptr;
+        m_pInfraredFrameSource->OpenReader(&pInfraredFrameReader);
+        return winrt::make<implementation::InfraredFrameReader>(pInfraredFrameReader);
     }
 
     Kinect::FrameDescription InfraredFrameSource::FrameDescription()
@@ -1127,12 +1137,8 @@ namespace winrt::Windows::Kinect::implementation
     Kinect::DepthFrameSource KinectSensor::DepthFrameSource()
     {
         ::IDepthFrameSource *pDepthFrameSource = nullptr;
-
-        HRESULT hresult = m_pKinectSensor->get_DepthFrameSource(&pDepthFrameSource);
-
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::KinectSensor", "Unimplemented: DepthFrameSource");
-        
-        throw hresult_not_implemented();
+        m_pKinectSensor->get_DepthFrameSource(&pDepthFrameSource);       
+        return winrt::make<implementation::DepthFrameSource>(pDepthFrameSource);
     }
     
     Kinect::BodyFrameSource KinectSensor::BodyFrameSource()
@@ -1147,19 +1153,15 @@ namespace winrt::Windows::Kinect::implementation
     Kinect::BodyIndexFrameSource KinectSensor::BodyIndexFrameSource()
     { 
         ::IBodyIndexFrameSource *pBodyIndexFrameSource = nullptr;
-
-        HRESULT hresult = m_pKinectSensor->get_BodyIndexFrameSource(&pBodyIndexFrameSource);
-
-        return winrt::make<implementation::BodyIndexFrameSource>();
+        m_pKinectSensor->get_BodyIndexFrameSource(&pBodyIndexFrameSource);
+        return winrt::make<implementation::BodyIndexFrameSource>(pBodyIndexFrameSource);
     }
     
     Kinect::InfraredFrameSource KinectSensor::InfraredFrameSource()
     {
         ::IInfraredFrameSource *pInfraredFrameSource = nullptr;
-
-        HRESULT hresult = m_pKinectSensor->get_InfraredFrameSource(&pInfraredFrameSource);
-
-        return winrt::make<implementation::InfraredFrameSource>();
+        m_pKinectSensor->get_InfraredFrameSource(&pInfraredFrameSource);
+        return winrt::make<implementation::InfraredFrameSource>(pInfraredFrameSource);
     }
     
     Kinect::LongExposureInfraredFrameSource KinectSensor::LongExposureInfraredFrameSource()

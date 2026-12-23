@@ -194,6 +194,7 @@ namespace Windows.Xbox.Speech.Recognition
         void DisableRule(String ruleName);
     }
 
+    /*
     [interface_name("ISpeechGrammarBuilder", 120E617B-AE2B-466E-855B-1A4BCFAE06D4)]
     runtimeclass SpeechGrammarBuilder
     {
@@ -208,12 +209,51 @@ namespace Windows.Xbox.Speech.Recognition
             static Windows.Foundation.IAsyncOperation<SpeechGrammarBuilder> CreateFromStreamAsync(Windows.Storage.Streams.IRandomAccessStream stream);
     	}
     }
+    */
 
-    [interface_name("ISpeechGrammarBuilderFactory", 4918B04E-7D4C-4929-B7E3-B80931FF4D33)]
-    runtimeclass SpeechGrammarBuilderFactory
+    [uuid(120E617B-AE2B-466E-855B-1A4BCFAE06D4)]
+    [exclusiveto(Windows.Xbox.Speech.Recognition.SpeechGrammarBuilder)]
+    [version(1)]
+    interface ISpeechGrammarBuilder : IInspectable
+    {
+        Windows.Xbox.Speech.Recognition.SpeechGrammarBuilderRuleSet Rules { get; };
+
+        SpeechGrammarBuilderSemanticsFormat SemanticsFormat { get; set; };
+
+        ISpeechRule RootRule { get; };
+
+        void SetRootRule(String ruleKey);
+
+        SpeechPronunciationFormat PronunciationFormat { get; set; };
+    };
+
+    [uuid(4918B04E-7D4C-4929-B7E3-B80931FF4D33)]
+    [exclusiveto(Windows.Xbox.Speech.Recognition.SpeechGrammarBuilder)]
+    [version(1)]
+    interface ISpeechGrammarBuilderFactory : IInspectable
     {
         SpeechGrammarBuilder CreateSpeechGrammarBuilder(String language);
-    }
+    };
+
+    [uuid(8A7D628E-0337-46F6-BFC4-C97212587467)]
+    [exclusiveto(Windows.Xbox.Speech.Recognition.SpeechGrammarBuilder)]
+    [version(1)]
+    interface ISpeechGrammarBuilderStatic : IInspectable
+    {
+        Windows.Foundation.IAsyncOperation<SpeechGrammarBuilder> CreateFromSpeechGrammarAsync(SpeechGrammar speechGrammar);
+
+        Windows.Foundation.IAsyncOperation<SpeechGrammarBuilder> CreateFromStreamAsync(Windows.Storage.Streams.IRandomAccessStream stream);
+    };
+
+    [activatable(Windows.Xbox.Speech.Recognition.ISpeechGrammarBuilderFactory, 1)]
+    [activatable(1)]
+    [static(Windows.Xbox.Speech.Recognition.ISpeechGrammarBuilderStatic, 1)]
+    [marshaling_behavior(agile)]
+    [version(1)]
+    runtimeclass SpeechGrammarBuilder
+    {
+        [default] interface ISpeechGrammarBuilder;
+    };
 
     [interface_name("ISpeechGrammarBuilderRuleSet", FFE5CB68-E2CB-46D2-98F0-627253B38256)]
     runtimeclass SpeechGrammarBuilderRuleSet : Windows.Foundation.Collections.IMapView<String, ISpeechRule>, 
@@ -364,8 +404,20 @@ namespace Windows.Xbox.Speech.Recognition
         Windows.Foundation.Collections.IVectorView<SpeechRecognitionSemanticProperty> Duplicates { get; };
     }
 
-    [interface_name("ISpeechRecognizer", 3A3AA19C-F4E9-4985-A53C-DBCC22795CA7)]
-    runtimeclass SpeechRecognizer
+    [interface_name("ISpeechRecognizerSettings", 29F6B227-D7FC-478B-ABF5-659F742B0050)]
+    runtimeclass SpeechRecognizerSettings
+    {
+        Windows.Foundation.TimeSpan InitialSilenceTimeout { get; set; };
+        Windows.Foundation.TimeSpan EndSilenceTimeout { get; set; };
+        Windows.Foundation.TimeSpan BabbleTimeout { get; set; };
+        SpeechRecognizerInputSetting SpeechRecognizerInputSetting { get; };
+    }
+
+    [uuid(3A3AA19C-F4E9-4985-A53C-DBCC22795CA7)]
+    [exclusiveto(Windows.Xbox.Speech.Recognition.SpeechRecognizer)]
+    [version(1)]
+    interface ISpeechRecognizer : IInspectable
+    requires Windows.Foundation.IClosable
     {
         Windows.Foundation.IAsyncOperation<SpeechRecognitionResult> RecognizeAsync();
         Windows.Foundation.IAsyncAction PreloadGrammarsAsync();
@@ -385,6 +437,29 @@ namespace Windows.Xbox.Speech.Recognition
         event Windows.Foundation.TypedEventHandler<SpeechRecognizer, SpeechRecognizerSoundStartedEventArgs> SoundStarted;
         event Windows.Foundation.TypedEventHandler<SpeechRecognizer, SpeechRecognizerSoundEndedEventArgs> SoundEnded;
         event Windows.Foundation.TypedEventHandler<SpeechRecognizer, SpeechRecognizerPhraseStartedEventArgs> PhraseStarted;
+    };
+
+    [activatable(1)]
+    [marshaling_behavior(agile)]
+    [version(1)]
+    runtimeclass SpeechRecognizer
+    {
+        [default] interface ISpeechRecognizer;
+    };
+
+    [exclusiveto(Windows.Xbox.Speech.Recognition.SpeechRecognizerFactory)]
+    [uuid(9D99295C-ECD0-44E5-9F3D-6130ACFF3A18)]
+    [version(1)]
+    interface ISpeechRecognizerFactoryStatic : IInspectable
+    {
+		Windows.Xbox.Speech.Recognition.SpeechRecognizer CreateSpeechRecognizerForLocale(UInt16 requestedLanguageId);
+    };
+
+    [marshaling_behavior(agile)]
+    [static(Windows.Xbox.Speech.Recognition.ISpeechRecognizerFactoryStatic, 1)]
+    [version(1)]
+    runtimeclass SpeechRecognizerFactory
+    {
     }
 
     [static_name("ISpeechRecognizerAnalyzerStatic", 11E2BF59-A4E0-4BD7-A885-7728E3E57F59)]
@@ -406,13 +481,8 @@ namespace Windows.Xbox.Speech.Recognition
         UInt64 AudioPosition { get; };
     }
 
-    [static_name("ISpeechRecognizerFactoryStatic", 9D99295C-ECD0-44E5-9F3D-6130ACFF3A18)]
-    runtimeclass SpeechRecognizerFactory 
-    {
-        static SpeechRecognizer CreateSpeechRecognizerForLocale(UInt16 requestedLanguageId);
-    }
-
-    [static_name("ISpeechRecognizerFactoryHostedStatic", 9D99295C-ECD0-44E5-9F3D-6130ACFF3A18)]
+    //Placeholder GUID
+    [static_name("ISpeechRecognizerFactoryHostedStatic", AA99295C-ECD0-44E5-9F3D-6130ACFF3A18)]
     runtimeclass SpeechRecognizerFactoryHosted 
     {
         static SpeechRecognizer CreateSpeechRecognizerForLocale(UInt16 requestedLanguageId, String aumid);
@@ -436,15 +506,6 @@ namespace Windows.Xbox.Speech.Recognition
         void SetInputToPronunciation(String pronunciation);
         void SetInputToMicrophone();
         void SetInputToMicrophoneFeatureVector();
-    }
-
-    [interface_name("ISpeechRecognizerSettings", 29F6B227-D7FC-478B-ABF5-659F742B0050)]
-    runtimeclass SpeechRecognizerSettings
-    {
-        Windows.Foundation.TimeSpan InitialSilenceTimeout { get; set; };
-        Windows.Foundation.TimeSpan EndSilenceTimeout { get; set; };
-        Windows.Foundation.TimeSpan BabbleTimeout { get; set; };
-        SpeechRecognizerInputSetting SpeechRecognizerInputSetting { get; };
     }
 
     [interface_name("ISpeechRuleReferenceItem", 44A49DE4-3A7C-4CEA-BA8F-D5F1F2EF15F2)]

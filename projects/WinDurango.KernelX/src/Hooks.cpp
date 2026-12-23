@@ -439,6 +439,22 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         return mouseDeviceStatic.CopyTo<ABI::Windows::Devices::Input::IMouseDeviceStatics>((ABI::Windows::Devices::Input::IMouseDeviceStatics**)factory);
     }
 
+    if (rss == std::string("Windows.UI.Input.GestureRecognizer"))
+    {
+        ComPtr<IInspectable> Instance;
+        HRESULT hr = g_RoGetActivationFactory(Microsoft::WRL::Wrappers::HStringReference(RuntimeClass_Windows_UI_Input_GestureRecognizer).Get(), IID_PPV_ARGS(&Instance)); 
+        if (FAILED(hr))
+            return hr;
+
+        ComPtr<ABI::Windows::UI::Input::IGestureRecognizer> GestureRecognizer;
+        hr = Instance->QueryInterface(iid, reinterpret_cast<void**>(GestureRecognizer.GetAddressOf()));
+        if (FAILED(hr))
+            return hr;
+
+        *factory = new GestureRecognizerEra(GestureRecognizer.Detach());
+        return S_OK;
+    }
+
     for (auto pfn : g_RoEntryPoints)
     {
         ComPtr<IActivationFactory> temp;

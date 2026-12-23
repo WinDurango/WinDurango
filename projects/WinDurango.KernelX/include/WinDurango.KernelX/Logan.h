@@ -80,6 +80,7 @@ public:
     UINT64 _completedCommands = 0;
     UINT32 _droppedMessages = 0;
     UINT32 _audioFrame = 0;
+    UINT32 _disconnectedInstance = 0;
     bool _emitStarvationMessages = true;
     bool _disabledXmaContexts[512]{};
 };
