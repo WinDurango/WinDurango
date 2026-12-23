@@ -9,7 +9,7 @@ set(FILES
     include/WinDurango.Implementation.Native/Interfaces/Storage/File.h
     src/interfaces/Storage/Directory.cpp
     src/interfaces/Storage/File.cpp
-    include/WinDurango.Implementation.Native/WinDurangoNative.h
+    include/WinDurango.Implementation.Native/WinDurangoImplNative.h
 )
 
 add_compile_definitions(WDIMPL_API_EXPORTS)
