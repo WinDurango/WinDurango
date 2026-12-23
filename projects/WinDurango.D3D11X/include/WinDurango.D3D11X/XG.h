@@ -268,11 +268,11 @@ struct XG_TEXTURE3D_DESC
     UINT Pitch;
 };
 
-struct XG_MIPLEVEL_LAYOUT
+struct XG_MIPLEVEL_LAYOUTOld
 {
-    ULONG SizeBytes;
-    ULONG OffsetBytes;
-    ULONG Slice2DSizeBytes;
+    UINT64 SizeBytes;
+    UINT64 OffsetBytes;
+    UINT64 Slice2DSizeBytes;
     UINT PitchPixels;
     UINT PitchBytes;
     UINT AlignmentBytes;
@@ -284,29 +284,66 @@ struct XG_MIPLEVEL_LAYOUT
     UINT DepthOrArraySize;
     UINT SampleCount;
     XG_TILE_MODE TileMode;
-    ULONG BankRotationAddressBitMask;
-    ULONG BankRotationBytesPerSlice;
+};
+
+struct XG_MIPLEVEL_LAYOUT
+{
+    UINT64 SizeBytes;
+    UINT64 OffsetBytes;
+    UINT64 Slice2DSizeBytes;
+    UINT PitchPixels;
+    UINT PitchBytes;
+    UINT AlignmentBytes;
+    UINT PaddedWidthElements;
+    UINT PaddedHeightElements;
+    UINT PaddedDepthOrArraySize;
+    UINT WidthElements;
+    UINT HeightElements;
+    UINT DepthOrArraySize;
+    UINT SampleCount;
+    XG_TILE_MODE TileMode;
+    UINT64 BankRotationAddressBitMask;
+    UINT64 BankRotationBytesPerSlice;
     UINT SliceDepthElements;
+};
+
+struct XG_PLANE_LAYOUTOld
+{
+    XG_PLANE_USAGE Usage;
+    UINT64 SizeBytes;
+    UINT64 BaseOffsetBytes;
+    UINT64 BaseAlignmentBytes;
+    UINT BytesPerElement;
+    XG_MIPLEVEL_LAYOUTOld MipLayout[15];
 };
 
 struct XG_PLANE_LAYOUT
 {
     XG_PLANE_USAGE Usage;
-    ULONG SizeBytes;
-    ULONG BaseOffsetBytes;
-    ULONG BaseAlignmentBytes;
+    UINT64 SizeBytes;
+    UINT64 BaseOffsetBytes;
+    UINT64 BaseAlignmentBytes;
     UINT BytesPerElement;
-    XG_MIPLEVEL_LAYOUT* MipLayout;
+    XG_MIPLEVEL_LAYOUT MipLayout[15];
+};
+
+struct XG_RESOURCE_LAYOUTOld
+{
+    UINT64 SizeBytes;
+    UINT64 BaseAlignmentBytes;
+    UINT MipLevels;
+    UINT Planes;
+    XG_PLANE_LAYOUTOld Plane[3];
+    XG_RESOURCE_DIMENSION Dimension;
 };
 
 struct XG_RESOURCE_LAYOUT
 {
-    ULONG SizeBytes;
-    ULONG BaseAlignmentBytes;
+    UINT64 SizeBytes;
+    UINT64 BaseAlignmentBytes;
     UINT MipLevels;
     UINT Planes;
-    XG_PLANE_LAYOUT* Plane;
-
+    XG_PLANE_LAYOUT Plane[3];
     XG_RESOURCE_DIMENSION Dimension;
 };
 
@@ -342,7 +379,7 @@ struct XGTextureAddressComputer_vtable_Old
 {
     uint32_t(*AddRef)(void*);
     uint32_t(*Release)(void*);
-    int32_t(*GetResourceLayout)(void*, XG_RESOURCE_LAYOUT*);
+    int32_t(*GetResourceLayout)(void*, XG_RESOURCE_LAYOUTOld*);
     uint64_t(*GetMipLevelOffsetBytes)(void*, uint32_t, uint32_t);
     uint64_t(*GetTexelElementOffsetBytes)(void*, uint32_t, uint32_t, uint64_t, uint32_t, uint32_t, uint32_t);
     int32_t(*CopyIntoSubresource)(void*, void*, uint32_t, uint32_t, const void*, uint32_t, uint32_t);
@@ -385,7 +422,7 @@ extern "C"
 
 HMODULE g_XboxGraphicsModule = nullptr;
 XGCreateTexture2DComputer g_XGCreateTexture2DComputer = nullptr;
-HRESULT DetileTexture2D(UINT TileModeIndex, D3D11_TEXTURE2D_DESC* pDesc, void* pVirtualAddress, BYTE* DetiledData, UINT RowPitch, UINT SlicePitch)
+HRESULT DetileTexture2D(UINT TileModeIndex, D3D11_TEXTURE2D_DESC* pDesc, void* pVirtualAddress, BYTE* DetiledData, UINT RowPitch, UINT SlicePitch, UINT Subresource = 0)
 {
     if (!pDesc)
         return E_FAIL;
@@ -447,7 +484,7 @@ HRESULT DetileTexture2D(UINT TileModeIndex, D3D11_TEXTURE2D_DESC* pDesc, void* p
         {
             __try
             {
-                compWrapper->vt->CopyFromSubresource(compWrapper, DetiledData, 0, 0, pVirtualAddress, RowPitch, SlicePitch);
+                compWrapper->vt->CopyFromSubresource(compWrapper, DetiledData, 0, Subresource, pVirtualAddress, RowPitch, SlicePitch);
             }
             __except (EXCEPTION_EXECUTE_HANDLER)
             {
@@ -458,7 +495,7 @@ HRESULT DetileTexture2D(UINT TileModeIndex, D3D11_TEXTURE2D_DESC* pDesc, void* p
         {
             __try
             {
-                compWrapperOld->vt->CopyFromSubresource(compWrapperOld, DetiledData, 0, 0, pVirtualAddress, RowPitch, SlicePitch);
+                compWrapperOld->vt->CopyFromSubresource(compWrapperOld, DetiledData, 0, Subresource, pVirtualAddress, RowPitch, SlicePitch);
             }
             __except (EXCEPTION_EXECUTE_HANDLER)
             {
@@ -479,7 +516,7 @@ HRESULT DetileTexture2D(UINT TileModeIndex, D3D11_TEXTURE2D_DESC* pDesc, void* p
 }
 
 XGCreateTexture3DComputer g_XGCreateTexture3DComputer = nullptr;
-HRESULT DetileTexture3D(UINT TileModeIndex, D3D11_TEXTURE3D_DESC* pDesc, void* pVirtualAddress, BYTE* DetiledData, UINT RowPitch, UINT SlicePitch)
+HRESULT DetileTexture3D(UINT TileModeIndex, D3D11_TEXTURE3D_DESC* pDesc, void* pVirtualAddress, BYTE* DetiledData, UINT RowPitch, UINT SlicePitch, UINT Subresource = 0)
 {
     if (!pDesc)
         return E_FAIL;
@@ -539,7 +576,7 @@ HRESULT DetileTexture3D(UINT TileModeIndex, D3D11_TEXTURE3D_DESC* pDesc, void* p
         {
             __try
             {
-                compWrapper->vt->CopyFromSubresource(compWrapper, DetiledData, 0, 0, pVirtualAddress, RowPitch, SlicePitch);
+                compWrapper->vt->CopyFromSubresource(compWrapper, DetiledData, 0, Subresource, pVirtualAddress, RowPitch, SlicePitch);
             }
             __except (EXCEPTION_EXECUTE_HANDLER)
             {
@@ -550,7 +587,7 @@ HRESULT DetileTexture3D(UINT TileModeIndex, D3D11_TEXTURE3D_DESC* pDesc, void* p
         {
             __try
             {
-                compWrapperOld->vt->CopyFromSubresource(compWrapperOld, DetiledData, 0, 0, pVirtualAddress, RowPitch, SlicePitch);
+                compWrapperOld->vt->CopyFromSubresource(compWrapperOld, DetiledData, 0, Subresource, pVirtualAddress, RowPitch, SlicePitch);
             }
             __except (EXCEPTION_EXECUTE_HANDLER)
             {
@@ -568,4 +605,112 @@ HRESULT DetileTexture3D(UINT TileModeIndex, D3D11_TEXTURE3D_DESC* pDesc, void* p
 
     MessageBoxA(nullptr, "xg_x.dll could not be found by DetileTexture3D! Make sure to copy it over to the executable folder.", "ERROR", MB_ICONERROR);
     return E_FAIL;
+}
+
+UINT64 GetTiledSize2D(D3D11_TEXTURE2D_DESC *pDesc, UINT TileModeIndex)
+{
+    if (!g_XboxGraphicsModule)
+        g_XboxGraphicsModule = LoadLibraryW(L"xg_x.dll");
+
+    if (!g_XboxGraphicsModule)
+        return 0;
+
+    if (!g_XGCreateTexture2DComputer)
+        g_XGCreateTexture2DComputer = (XGCreateTexture2DComputer)GetProcAddress(g_XboxGraphicsModule, "XGCreateTexture2DComputer");
+
+    if (!g_XGCreateTexture2DComputer)
+        return 0;
+
+    XG_TEXTURE2D_DESC Desc{};
+    Desc.ArraySize = pDesc->ArraySize;
+    Desc.BindFlags = pDesc->BindFlags;
+    Desc.CPUAccessFlags = pDesc->CPUAccessFlags;
+    Desc.Format = (XG_FORMAT)pDesc->Format;
+    Desc.MipLevels = pDesc->MipLevels;
+    Desc.MiscFlags = pDesc->MiscFlags;
+    Desc.TileMode = (XG_TILE_MODE)TileModeIndex;
+    Desc.Height = pDesc->Height;
+    Desc.Width = pDesc->Width;
+    Desc.SampleDesc.Count = pDesc->SampleDesc.Count;
+    Desc.SampleDesc.Quality = pDesc->SampleDesc.Quality;
+    Desc.Pitch = 0;
+    Desc.ESRAMOffsetBytes = 0;
+    Desc.ESRAMUsageBytes = 0;
+    Desc.Usage = (XG_USAGE)pDesc->Usage;
+
+    void *Computer = nullptr;
+    if (FAILED(g_XGCreateTexture2DComputer(&Desc, &Computer)) || !Computer) return 0;
+
+    UINT64 Size = 0;
+    if (g_ABI >= abi_t{10,0,16232,1064})
+    {
+        auto *pComputer = static_cast<XGTextureAddressComputer*>(Computer);
+        Size = pComputer->vt->GetResourceSizeBytes(pComputer);
+        pComputer->vt->Release(pComputer);
+    }
+    else
+    {
+        auto *pComputerOld = static_cast<XGTextureAddressComputer_Old*>(Computer);
+        XG_RESOURCE_LAYOUTOld Layout{};
+        if (FAILED(pComputerOld->vt->GetResourceLayout(pComputerOld, &Layout)))
+            return 0;
+
+        Size = Layout.SizeBytes;
+        pComputerOld->vt->Release(pComputerOld);
+    }
+
+    return Size;
+}
+
+UINT64 GetTiledSize3D(D3D11_TEXTURE3D_DESC *pDesc, UINT TileModeIndex)
+{
+    if (!g_XboxGraphicsModule)
+        g_XboxGraphicsModule = LoadLibraryW(L"xg_x.dll");
+
+    if (!g_XboxGraphicsModule)
+        return 0;
+
+    if (!g_XGCreateTexture3DComputer)
+        g_XGCreateTexture3DComputer = (XGCreateTexture3DComputer)GetProcAddress(g_XboxGraphicsModule, "XGCreateTexture3DComputer");
+
+    if (!g_XGCreateTexture3DComputer)
+        return 0;
+
+    XG_TEXTURE3D_DESC Desc{};
+    Desc.BindFlags = pDesc->BindFlags;
+    Desc.CPUAccessFlags = pDesc->CPUAccessFlags;
+    Desc.Format = (XG_FORMAT)pDesc->Format;
+    Desc.MipLevels = pDesc->MipLevels;
+    Desc.MiscFlags = pDesc->MiscFlags;
+    Desc.TileMode = (XG_TILE_MODE)TileModeIndex;
+    Desc.Height = pDesc->Height;
+    Desc.Width = pDesc->Width;
+    Desc.Depth = pDesc->Depth;
+    Desc.Pitch = 0;
+    Desc.ESRAMOffsetBytes = 0;
+    Desc.ESRAMUsageBytes = 0;
+    Desc.Usage = (XG_USAGE)pDesc->Usage;
+
+    void *Computer = nullptr;
+    if (FAILED(g_XGCreateTexture3DComputer(&Desc, &Computer)) || !Computer) return 0;
+
+    UINT64 Size = 0;
+    if (g_ABI >= abi_t{10,0,16232,1064})
+    {
+        auto *pComputer = static_cast<XGTextureAddressComputer*>(Computer);
+        Size = pComputer->vt->GetResourceSizeBytes(pComputer);
+        pComputer->vt->Release(pComputer);
+    }
+    else
+    {
+        auto *pComputerOld = static_cast<XGTextureAddressComputer_Old*>(Computer);
+        XG_RESOURCE_LAYOUTOld Layout{};
+        if (FAILED(pComputerOld->vt->GetResourceLayout(pComputerOld, &Layout)))
+            return 0;
+
+        Size = Layout.SizeBytes;
+        pComputerOld->vt->Release(pComputerOld);
+    }
+
+    return Size;
 }

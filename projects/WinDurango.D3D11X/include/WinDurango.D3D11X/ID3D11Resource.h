@@ -268,24 +268,31 @@ public:
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_VSFastConstantBuffers[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
+UINT g_VSFastConstantBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_PSFastConstantBuffers[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
+UINT g_PSFastConstantBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_CSFastConstantBuffers[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
+UINT g_CSFastConstantBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_GSFastConstantBuffers[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
+UINT g_GSFastConstantBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_HSFastConstantBuffers[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
+UINT g_HSFastConstantBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_DSFastConstantBuffers[D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT]{};
+UINT g_DSFastConstantBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_IAFastVertexBuffers[D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_IAFastVertexBufferCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11Buffer<ABI> *g_IAFastIndexBuffer = nullptr;

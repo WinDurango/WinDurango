@@ -97,21 +97,27 @@ template <abi_t ABI> class D3D11ShaderResourceView : public gfx::ID3D11ShaderRes
 
 template <abi_t ABI>
 gfx::ID3D11ShaderResourceView<ABI> *g_VSFastShaderResources[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_VSFastShaderResourceCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11ShaderResourceView<ABI> *g_PSFastShaderResources[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_PSFastShaderResourceCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11ShaderResourceView<ABI> *g_CSFastShaderResources[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_CSFastShaderResourceCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11ShaderResourceView<ABI> *g_GSFastShaderResources[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_GSFastShaderResourceCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11ShaderResourceView<ABI> *g_HSFastShaderResources[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_HSFastShaderResourceCount = 0;
 
 template <abi_t ABI>
 gfx::ID3D11ShaderResourceView<ABI> *g_DSFastShaderResources[D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
+UINT g_DSFastShaderResourceCount = 0;
 
 #undef ABI_INTERFACE
 #define ABI_INTERFACE(ABI) D3D11ShaderResourceView<ABI>
@@ -262,6 +268,7 @@ template <abi_t ABI> class D3D11UnorderedAccessView : public gfx::ID3D11Unordere
 
 template <abi_t ABI>
 gfx::ID3D11UnorderedAccessView<ABI> *g_CSFastUnorderedAccessViews[D3D11_1_UAV_SLOT_COUNT];
+UINT g_CSFastUnorderedAccessViewCount = 0;
 
 #undef ABI_INTERFACE
 #define ABI_INTERFACE(ABI) D3D11UnorderedAccessView<ABI>

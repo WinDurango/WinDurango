@@ -297,6 +297,7 @@ template <abi_t ABI> ULONG D3D11ShaderResourceView<ABI>::Release()
     ULONG RefCount = InterlockedDecrement(&this->m_RefCount);
     if (!RefCount)
     {
+        std::lock_guard PlacementUpdateLock2(g_PlacementUpdateMutex);
         for (UINT i = 0; i < D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT; ++i)
         {
             if (g_PSFastShaderResources<ABI>[i] == this)
@@ -444,6 +445,7 @@ template <abi_t ABI> ULONG D3D11UnorderedAccessView<ABI>::Release()
     ULONG RefCount = InterlockedDecrement(&this->m_RefCount);
     if (!RefCount)
     {
+        std::lock_guard PlacementUpdateLock(g_PlacementUpdateMutex);
         for (UINT i = 0; i < D3D11_1_UAV_SLOT_COUNT; ++i)
         {
             if (g_CSFastUnorderedAccessViews<ABI>[i] == this)

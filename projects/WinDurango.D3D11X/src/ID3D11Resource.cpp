@@ -559,6 +559,7 @@ template <abi_t ABI> ULONG D3D11Buffer<ABI>::Release()
 
             g_AllocationBaseMap.erase(this);
         
+            std::lock_guard PlacementUpdateLock2(g_PlacementUpdateMutex);
             if (g_IAFastIndexBuffer<ABI> == this)
             {
                 g_IAFastIndexBuffer<ABI> = nullptr;

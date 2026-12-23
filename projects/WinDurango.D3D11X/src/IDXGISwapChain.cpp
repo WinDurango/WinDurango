@@ -91,7 +91,7 @@ template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::Present(uint32_t SyncInterval,
     p_wd->gui.Render();
 
     Limiter.Wait();
-    return m_pFunction->Present(SyncInterval, Flags);
+    return m_pFunction->Present(0, Flags); //SyncInterval should be 0, as there's a FPS cap.
 }
 
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetBuffer(UINT Buffer, REFIID riid, void **ppSurface)

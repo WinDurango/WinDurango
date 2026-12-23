@@ -14,6 +14,7 @@
 #include <d3dcompiler.h>
 #include "ID3D11DrawBundlesContext.h"
 #include "XG.h"
+#include <minmax.h>
 
 //
 // IUnknown
@@ -1029,10 +1030,20 @@ HRESULT D3D11DeviceX<ABI>::CreatePlacementTexture2D(D3D11_TEXTURE2D_DESC const *
 
     for (int i = 0; i < initialData.size(); ++i)
     {
+        UINT Mip = i % pDesc2.MipLevels;
+        UINT Width = max(pDesc2.Width >> Mip, 1u);
+        UINT Height = max(pDesc2.Height >> Mip, 1u);
+        UINT RP = 0;
+        UINT SP = 0;
         initialData[i].pSysMem = pVirtualAddress;
-        CalculatePitch(pDesc2.Width, pDesc2.Height, pDesc2.Format, &RowPitch, &SlicePitch);
-        initialData[i].SysMemPitch = RowPitch;
-        initialData[i].SysMemSlicePitch = SlicePitch;
+        CalculatePitch(Width, Height, pDesc2.Format, &RP, &SP);
+        if (i == 0)
+        {
+            RowPitch = RP;
+            SlicePitch = SP;
+        }
+        initialData[i].SysMemPitch = RP;
+        initialData[i].SysMemSlicePitch = SP;
     }
 
     MEMORY_BASIC_INFORMATION mbi{};
@@ -1050,6 +1061,7 @@ HRESULT D3D11DeviceX<ABI>::CreatePlacementTexture2D(D3D11_TEXTURE2D_DESC const *
         if (mbi.AllocationBase) g_ResourceMap.insert({mbi.AllocationBase, (*ppTexture2D)});
         if (mbi.AllocationBase) g_AllocationBaseMap.insert({(*ppTexture2D), mbi.AllocationBase});
         initialData.clear();
+
         return hr;
     }
     else if (pVirtualAddress && pDesc2.SampleDesc.Count > 1)
@@ -1104,10 +1116,20 @@ HRESULT D3D11DeviceX<ABI>::CreatePlacementTexture3D(D3D11_TEXTURE3D_DESC const *
 
     for (int i = 0; i < initialData.size(); ++i)
     {
+        UINT Mip = i % pDesc2.MipLevels;
+        UINT Width = max(pDesc2.Width >> Mip, 1u);
+        UINT Height = max(pDesc2.Height >> Mip, 1u);
+        UINT RP = 0;
+        UINT SP = 0;
         initialData[i].pSysMem = pVirtualAddress;
-        CalculatePitch(pDesc2.Width, pDesc2.Height, pDesc2.Format, &RowPitch, &SlicePitch);
-        initialData[i].SysMemPitch = RowPitch;
-        initialData[i].SysMemSlicePitch = SlicePitch;
+        CalculatePitch(Width, Height, pDesc2.Format, &RP, &SP);
+        if (i == 0)
+        {
+            RowPitch = RP;
+            SlicePitch = SP;
+        }
+        initialData[i].SysMemPitch = RP;
+        initialData[i].SysMemSlicePitch = SP;
     }
 
     MEMORY_BASIC_INFORMATION mbi{};
@@ -1125,6 +1147,7 @@ HRESULT D3D11DeviceX<ABI>::CreatePlacementTexture3D(D3D11_TEXTURE3D_DESC const *
         if (mbi.AllocationBase) g_ResourceMap.insert({mbi.AllocationBase, (*ppTexture3D)});
         if (mbi.AllocationBase) g_AllocationBaseMap.insert({(*ppTexture3D), mbi.AllocationBase});
         initialData.clear();
+
         return hr;
     }
     else
@@ -1140,6 +1163,7 @@ HRESULT D3D11DeviceX<ABI>::CreatePlacementTexture3D(D3D11_TEXTURE3D_DESC const *
         g_ResourceMap.insert({mbi.AllocationBase, (*ppTexture3D)});
         g_AllocationBaseMap.insert({(*ppTexture3D), mbi.AllocationBase});
         initialData.clear();
+
         return hr;
     }
 
