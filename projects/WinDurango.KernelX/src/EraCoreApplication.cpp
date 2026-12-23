@@ -48,6 +48,7 @@ INT32 CoreApplicationEra::_abi_get_Properties(ABI::Windows::Foundation::Collecti
     #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->get_Properties(value);
     #else
+    OutputDebugStringA("get_Properties Stubbed");
     *value = nullptr;
     return E_NOTIMPL;
     #endif
@@ -58,6 +59,7 @@ INT32 CoreApplicationEra::_abi_GetCurrentView(ABI::Windows::ApplicationModel::Co
     #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->GetCurrentView(value);
     #else
+    OutputDebugStringA("GetCurrentView Stubbed");
     *value = nullptr;
     return E_NOTIMPL;
     #endif
@@ -69,6 +71,7 @@ INT32 CoreApplicationEra::_abi_Run(ABI::Windows::ApplicationModel::Core::IFramew
     FrameworkViewSourceEra *ViewSource = new FrameworkViewSourceEra(viewSource);
     return m_realCoreApplication->Run(ViewSource);
     #else
+    OutputDebugStringA("Run Stubbed");
     return E_NOTIMPL;
     #endif
 }
@@ -111,6 +114,7 @@ HRESULT CoreApplicationEra::set_DisableKinectGpuReservation(bool Value)
 
 HRESULT CoreApplicationEra::get_MainView(ABI::Windows::ApplicationModel::Core::ICoreApplicationView **value)
 {
+    OutputDebugStringA("MainView Stubbed");
     *value = nullptr;
     return S_OK;
 }
