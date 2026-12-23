@@ -29,7 +29,6 @@ add_library(WinDurango.KernelX SHARED ${FILES} "include/WinDurango.KernelX/EraCo
 
 target_link_libraries(WinDurango.KernelX PRIVATE 
     WinDurango.Common 
-    WinDurango.Implementation.WinRT 
     ntdll
     ${DETOURS_LIBRARY}
     ${AVCODEC_LIBRARY}
@@ -48,6 +47,13 @@ target_include_directories(WinDurango.KernelX PUBLIC
     ${DETOURS_INCLUDE_DIRS}
     ${FFMPEG_INCLUDE_DIRS}
 )
+
+if (WINRT_USE_CROSS_PLATFORM STREQUAL ON)
+    target_link_libraries(WinDurango.KernelX PUBLIC WinDurango.Implementation.Native)
+    target_compile_definitions(WinDurango.KernelX PUBLIC WINRT_CROSS_PLATFORM)
+else()
+    target_link_libraries(WinDurango.KernelX PUBLIC WinDurango.Implementation.WinRT)
+endif()
 
 set_target_properties(WinDurango.KernelX PROPERTIES
     OUTPUT_NAME "kernelx"
