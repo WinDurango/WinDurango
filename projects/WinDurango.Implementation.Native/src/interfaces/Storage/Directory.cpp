@@ -56,7 +56,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
  * TargetPath is the filename btw
  * any path will be ignored.
  */
-std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfaces::storage::NativeDirectory::CreateFile(
+std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfaces::storage::NativeDirectory::createFile(
     std::filesystem::path targetPath)
 {
     if (!m_init)
@@ -81,7 +81,7 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfa
 }
 
 std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::interfaces::storage::NativeDirectory::
-    CreateFolder(std::filesystem::path targetPath)
+    createFolder(std::filesystem::path targetPath)
 {
     if (!m_init)
     {

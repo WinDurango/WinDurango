@@ -24,10 +24,10 @@ namespace wd::common::interfaces::storage
         }
 
         virtual bool open() = 0;
-        virtual std::shared_ptr<File> CreateFile(
+        virtual std::shared_ptr<File> createFile(
             std::filesystem::path
                 path) = 0; // todo maybe return stream type, todo can we use this in uwp context??? I forgor
-        virtual std::shared_ptr<Directory> CreateFolder(std::filesystem::path path) = 0;
+        virtual std::shared_ptr<Directory> createFolder(std::filesystem::path path) = 0;
 
         virtual std::filesystem::path dirpath() = 0;
 

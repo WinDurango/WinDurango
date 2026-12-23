@@ -40,7 +40,7 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::open()
  * TargetPath is the filename btw
  * any path will be ignored.
  */
-std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfaces::storage::WinRTDirectory::CreateFile(
+std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfaces::storage::WinRTDirectory::createFile(
     std::filesystem::path targetPath)
 {
     if (dir == nullptr)
@@ -65,7 +65,7 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfac
  * TODO: Use Shared Pointers
  */
 std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::winrt::interfaces::storage::WinRTDirectory::
-    CreateFolder(std::filesystem::path targetPath)
+    createFolder(std::filesystem::path targetPath)
 {
     if (dir == nullptr)
     {

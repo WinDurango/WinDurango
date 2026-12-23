@@ -9,7 +9,6 @@
 #include <system_error>
 #include <shlobj_core.h>
 #include <direct.h>
-#undef CreateFile
 
 /*
  * I wonder if this is too confusing?
@@ -24,8 +23,8 @@ namespace wd::impl::native::interfaces::storage
         }
 
         virtual bool open() override;
-        virtual std::shared_ptr<wd::common::interfaces::storage::File> CreateFile(std::filesystem::path path) override;
-        virtual std::shared_ptr<wd::common::interfaces::storage::Directory> CreateFolder(
+        virtual std::shared_ptr<wd::common::interfaces::storage::File> createFile(std::filesystem::path path) override;
+        virtual std::shared_ptr<wd::common::interfaces::storage::Directory> createFolder(
             std::filesystem::path path) override;
 
         virtual std::filesystem::path dirpath() override;
