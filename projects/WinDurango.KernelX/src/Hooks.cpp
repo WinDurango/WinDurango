@@ -235,7 +235,6 @@ static void WdRoInitializeLibraries()
         L"Microsoft.Xbox.GameChat.dll",
         L"Microsoft.Xbox.Services.dll",
         L"Microsoft.XBox.Services.dll",
-        L"windows.media.devices.dll",
         L"SystemUI.Api.dll",
         L"XboxUI.Api.dll",
     };
