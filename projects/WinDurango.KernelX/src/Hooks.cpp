@@ -307,6 +307,7 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
 
     if (rss == std::string("Windows.ApplicationModel.Core.CoreApplication"))
     {
+        #ifndef WINRT_CROSS_PLATFORM
         ComPtr<IActivationFactory> realFactory;
 
         HRESULT hr = RoGetActivationFactory(Microsoft::WRL::Wrappers::HStringReference::HStringReference(
@@ -320,6 +321,10 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         ComPtr<CoreApplicationEra> wrappedFactory = Make<CoreApplicationEra>(realFactory);
 
         return wrappedFactory.CopyTo(iid, factory);
+        #else
+        Microsoft::WRL::ComPtr<CoreApplicationEra> app = Microsoft::WRL::Make<CoreApplicationEra>();
+        return app.CopyTo(iid, factory);
+        #endif
     }
 
     if (rss == std::string("Windows.Storage.ApplicationData"))

@@ -2,7 +2,11 @@
 
 INT32 CoreApplicationEra::_abi_get_Id(HSTRING *value)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->get_Id(value);
+    #else
+    return WindowsCreateString(L"WinDurangoGame", 14, value);
+    #endif
 }
 
 INT32 CoreApplicationEra::_abi_add_Suspending(
@@ -14,7 +18,11 @@ INT32 CoreApplicationEra::_abi_add_Suspending(
 
 INT32 CoreApplicationEra::_abi_remove_Suspending(EventRegistrationToken token)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->remove_Suspending(token);
+    #else
+    return S_OK;
+    #endif
 }
 
 INT32 CoreApplicationEra::_abi_add_Resuming(__FIEventHandler_1_IInspectable *handler, EventRegistrationToken *token)
@@ -25,23 +33,44 @@ INT32 CoreApplicationEra::_abi_add_Resuming(__FIEventHandler_1_IInspectable *han
 
 INT32 CoreApplicationEra::_abi_remove_Resuming(EventRegistrationToken token)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->remove_Resuming(token);
+    #else
+    return S_OK;
+    #endif
 }
 
+/**
+ * @todo Impl these using other hooks for wine
+ */
 INT32 CoreApplicationEra::_abi_get_Properties(ABI::Windows::Foundation::Collections::IPropertySet **value)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->get_Properties(value);
+    #else
+    *value = nullptr;
+    return E_NOTIMPL;
+    #endif
 }
 
 INT32 CoreApplicationEra::_abi_GetCurrentView(ABI::Windows::ApplicationModel::Core::ICoreApplicationView **value)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->GetCurrentView(value);
+    #else
+    *value = nullptr;
+    return E_NOTIMPL;
+    #endif
 }
 
 INT32 CoreApplicationEra::_abi_Run(ABI::Windows::ApplicationModel::Core::IFrameworkViewSource *viewSource)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     FrameworkViewSourceEra *ViewSource = new FrameworkViewSourceEra(viewSource);
     return m_realCoreApplication->Run(ViewSource);
+    #else
+    return E_NOTIMPL;
+    #endif
 }
 
 INT32 CoreApplicationEra::_abi_RunWithActivationFactories(
@@ -170,15 +199,31 @@ ULONG CoreApplicationEra::Release()
 
 HRESULT CoreApplicationEra::GetIids(ULONG *iidCount, IID **iids)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realFactory->GetIids(iidCount, iids);
+    #else
+    *iidCount = 0;
+    *iids = nullptr;
+    return S_OK;
+    #endif
 }
 
 HRESULT CoreApplicationEra::GetRuntimeClassName(HSTRING *className)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realFactory->GetRuntimeClassName(className);
+    #else
+    *className = nullptr;
+    return S_OK;
+    #endif
 }
 
 HRESULT CoreApplicationEra::GetTrustLevel(TrustLevel *trustLevel)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return m_realFactory->GetTrustLevel(trustLevel);
+    #else
+    *trustLevel = BaseTrust;
+    return S_OK;
+    #endif
 }
