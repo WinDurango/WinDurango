@@ -400,6 +400,7 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
 
     if (rss == std::string("Windows.ApplicationModel.Store.CurrentApp"))
     {
+        #ifndef WINRT_CROSS_PLATFORM
         HRESULT hr = g_RoGetActivationFactory(activatableClassId, iid, factory);
 
         if (FAILED(hr))
@@ -413,6 +414,14 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
             DetourAttach(reinterpret_cast<PVOID*>(&TrueActivateInstance), EraAppActivateInstance);
             DetourTransactionCommit();
         }
+        #else
+        EraCurrentAppWrapper* app = new EraCurrentAppWrapper(nullptr);
+
+        HRESULT hr = app->QueryInterface(iid, factory);
+        app->Release();
+
+        return hr;
+        #endif
     }
 
     if (rss == std::string("Windows.Devices.Input.MouseDevice"))
