@@ -8,15 +8,6 @@
 static DWORD ReasonForCall = 0;
 #define RETURN_IF_FAILED(hr) if (FAILED(hr)) return hr
 
-static HRESULT WINAPI EraRoCaptureErrorContext(HRESULT hr)
-{
-    char msg[128];
-    snprintf(msg, sizeof(msg), "WDHOOK hr=0x%08lX caller=%p\n",
-             static_cast<unsigned long>(hr), _ReturnAddress());
-    OutputDebugStringA(msg);
-    return S_OK;
-}
-
 void KernelxInitialize(HINSTANCE hinstDLL)
 {
     if (!GetConsoleWindow())
@@ -156,17 +147,6 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         DetourAttach(&reinterpret_cast<PVOID&>(TrueReadFile), EraReadFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueWriteFile), EraWriteFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueGetProcAddress), EraGetProcAddress);
-
-        /**
-         * @todo REMOVE THIS
-         *  I have no idea what im doing
-         */
-        static PVOID TrueRoCaptureErrorContext = reinterpret_cast<PVOID>(
-            GetProcAddress(GetModuleHandleW(L"combase.dll"), "RoCaptureErrorContext"));
-        if (TrueRoCaptureErrorContext)
-        {
-            DetourAttach(&TrueRoCaptureErrorContext, EraRoCaptureErrorContext);
-        }
         DetourTransactionCommit();
     }
     else if (ReasonForCall == DLL_PROCESS_DETACH || ReasonForCall == DLL_THREAD_DETACH)
