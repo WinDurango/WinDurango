@@ -33,6 +33,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
         }
 
         std::error_code ec;
+        std::filesystem::create_directories(m_path, ec);
         if (!std::filesystem::is_directory(m_path, ec)) 
         {
             return false;

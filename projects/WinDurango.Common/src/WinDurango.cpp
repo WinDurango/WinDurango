@@ -40,10 +40,20 @@ namespace wd::common
 
             std::string date(buf);
             WinDurangoRoot = rootDir->createFolder("WinDurango");
+            if (!WinDurangoRoot || !WinDurangoRoot->open())
+            {
+                std::cout << "[WinDurango::Common] Failed to create Folder\n";
+                return;
+            }
             WinDurangoRoot->open();
 
             std::shared_ptr<interfaces::storage::File> LogFile =
                 WinDurangoRoot->createFile("windurango_log_" + date + ".log");
+            if (!LogFile)
+            {
+                std::cout << "[WinDurango::Common] Failed to create logfile\n";
+                return;
+            }
 
             config = Config(WinDurangoRoot);
             log = Logging(LogFile);
