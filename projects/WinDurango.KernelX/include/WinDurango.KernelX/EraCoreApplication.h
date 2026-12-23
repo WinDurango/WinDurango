@@ -81,16 +81,21 @@ class CoreApplicationEra : public RuntimeClass<IActivationFactory, ICoreApplicat
                                                ICoreApplicationGpuPolicyEra, ICoreApplicationEra, ICoreImmersiveApplicationEra, ICoreApplicationExitEra>
 {
   public:
+    #ifndef WINRT_CROSS_PLATFORM
     CoreApplicationEra(ComPtr<IActivationFactory> realFactory)
     {
-        #ifndef WINRT_CROSS_PLATFORM
         m_realFactory = realFactory;
         HRESULT hr = m_realFactory.As(&m_realCoreApplication);
         if (FAILED(hr))
             throw E_FAIL;
-        #endif
         AddRef();
     }
+    #else
+    CoreApplicationEra()
+    {
+        AddRef();
+    }
+    #endif
 
     // for IActivationFactory
     HRESULT STDMETHODCALLTYPE ActivateInstance(__RPC__deref_out_opt IInspectable **instance) override
