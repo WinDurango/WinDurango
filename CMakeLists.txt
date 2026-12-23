@@ -9,8 +9,8 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
 set(CMAKE_PDB_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
 
 add_subdirectory(projects/WinDurango.Common)
-add_subdirectory(projects/WinDurango.Implementation.WinRT)
-#add_subdirectory(projects/WinDurango.Implementation.Native)
+#add_subdirectory(projects/WinDurango.Implementation.WinRT)
+add_subdirectory(projects/WinDurango.Implementation.Native)
 add_subdirectory(projects/WinDurango.WinRT)
 add_subdirectory(projects/WinDurango.Kinect)
 add_subdirectory(projects/WinDurango.etwplus)
@@ -25,8 +25,8 @@ add_subdirectory(projects/WinDurango.ToolHelpX)
 
 add_custom_target(WinDurango ALL DEPENDS
     WinDurango.Common
-    WinDurango.Implementation.WinRT
-    #WinDurango.Implementation.Native
+    #WinDurango.Implementation.WinRT
+    WinDurango.Implementation.Native
     WinDurango.WinRT
     WinDurango.Kinect
     WinDurango.etwplus

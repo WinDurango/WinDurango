@@ -5,6 +5,10 @@ set(VERSION_SUFFIX "-dev.0") # used for non-stable versions, otherwise blank
 set(CMAKE_CXX_STANDARD 20)
 
 set(FILES
+    include/WinDurango.Implementation.Native/Interfaces/Storage/Directory.h
+    include/WinDurango.Implementation.Native/Interfaces/Storage/File.h
+    src/interfaces/Storage/Directory.cpp
+    src/interfaces/Storage/File.cpp
     include/WinDurango.Implementation.Native/WinDurangoNative.h
 )
 
