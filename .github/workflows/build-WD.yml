@@ -2,9 +2,9 @@ name: Build WD
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "macos-testing" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "macos-testing" ]
 
 jobs:
   build:
