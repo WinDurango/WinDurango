@@ -231,3 +231,36 @@ HRESULT CoreApplicationEra::GetTrustLevel(TrustLevel *trustLevel)
     return S_OK;
     #endif
 }
+
+#ifdef WINRT_CROSS_PLATFORM
+HRESULT CoreApplicationView::get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value) 
+{
+    OutputDebugStringA("CoreWindow Stubbed");
+    *value = nullptr;
+    return E_NOTIMPL;
+}
+
+HRESULT CoreApplicationView::add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token)
+{
+    OutputDebugStringA("Activated Stubbed");
+    token->value = 1;
+    return S_OK;
+}
+
+HRESULT CoreApplicationView::remove_Activated(EventRegistrationToken token)
+{
+    return S_OK;
+}
+
+HRESULT CoreApplicationView::get_IsMain(boolean* value)
+{
+    *value = true;
+    return S_OK;
+}
+
+HRESULT CoreApplicationView::get_IsHosted(boolean* value)
+{
+    *value = false;
+    return S_OK;
+}
+#endif

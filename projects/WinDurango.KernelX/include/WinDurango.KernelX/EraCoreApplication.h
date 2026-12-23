@@ -76,6 +76,22 @@ public:
     virtual HRESULT STDMETHODCALLTYPE remove_Exiting(EventRegistrationToken token) = 0;
 };
 
+/**
+ * @todo Impl
+ */
+#ifdef WINRT_CROSS_PLATFORM
+class CoreApplicationView : public RuntimeClass<ICoreApplicationView>
+{
+    InspectableClass(L"Windows.ApplicationModel.Core.CoreApplicationView", BaseTrust)
+public:
+    HRESULT STDMETHODCALLTYPE get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value);
+    HRESULT STDMETHODCALLTYPE add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token);
+    HRESULT STDMETHODCALLTYPE remove_Activated(EventRegistrationToken token);
+    HRESULT STDMETHODCALLTYPE get_IsMain(boolean* value);
+    HRESULT STDMETHODCALLTYPE get_IsHosted(boolean* value);
+};
+#endif
+
 // Main Wrapper
 class CoreApplicationEra : public RuntimeClass<IActivationFactory, ICoreApplicationResourceAvailabilityEra,
                                                ICoreApplicationGpuPolicyEra, ICoreApplicationEra, ICoreImmersiveApplicationEra, ICoreApplicationExitEra>
