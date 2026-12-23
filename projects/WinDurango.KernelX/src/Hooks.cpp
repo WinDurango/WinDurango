@@ -461,7 +461,11 @@ HRESULT WINAPI WdRoGetActivationFactory(
     winDurango = wd::common::WinDurango::GetInstance();
     if (!winDurango->inited())
     {
-#ifndef CROSS_PLATFORM
+#ifdef WINRT_CROSS_PLATFORM
+        std::shared_ptr<wd::common::interfaces::storage::Directory> rootDir =
+            std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>("");
+        winDurango->Init(rootDir);
+#else
         std::shared_ptr<wd::common::interfaces::storage::Directory> rootDir =
             std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>("");
         winDurango->Init(rootDir);
