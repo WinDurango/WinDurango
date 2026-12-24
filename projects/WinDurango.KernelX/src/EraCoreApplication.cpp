@@ -89,7 +89,7 @@ INT32 CoreApplicationEra::_abi_Run(ABI::Windows::ApplicationModel::Core::IFramew
         return hr;
     }
 
-    HRESULT hr_1 = framework_view->Initialize(GetAppView());
+    HRESULT hr_1 = framework_view->Initialize(get_WDCoreApplicationView());
     
     if (FAILED(hr_1)) {
         OutputDebugStringA("Failed Run _2");
