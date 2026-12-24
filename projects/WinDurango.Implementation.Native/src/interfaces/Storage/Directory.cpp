@@ -69,6 +69,9 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfa
         std::shared_ptr<wd::impl::native::interfaces::storage::NativeFile> fileRT =
             std::make_shared<wd::impl::native::interfaces::storage::NativeFile>(m_path / targetPath);
         
+        /**
+         * @todo Dont create if it already exists
+         */
         if (!fileRT->create()) {
             return nullptr;
         }
@@ -100,6 +103,9 @@ std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::in
 
         std::shared_ptr<wd::impl::native::interfaces::storage::NativeDirectory> folderRT =
             std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>(m_path / targetPath);
+        
+        if (!folderRT->open()) return nullptr;
+
         return folderRT;
     }
     catch (...)

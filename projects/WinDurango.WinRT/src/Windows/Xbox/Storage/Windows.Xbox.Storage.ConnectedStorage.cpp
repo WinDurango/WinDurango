@@ -4,16 +4,23 @@
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateContainer(winrt::hstring name) const
 {
     winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(name.c_str())).c_str() };
-    
+    #ifndef WINRT_CROSS_PLATFORM
     if (!co_await DoesFolderExist(l_path))
     {
         auto folder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(m_storagePath);
         co_await folder.CreateFolderAsync(name);
     }
+    #else
+    if (m_storageDir) 
+    {
+        m_storageDir->createFolder(name.c_str());
+    }
+    #endif
 }
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt::hstring containerName, winrt::Windows::Foundation::Collections::IMapView<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer> data) const
 {
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(containerName.c_str())).c_str() };
     if (!DoesFolderExist(l_path))
     {
@@ -36,12 +43,38 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
         dataBufferByteAccess->Buffer(&dataBufferData);
         memcpy(dataBufferData, fileData, fileBuffer.Length());
     }
+    #else
+    if (!m_storageDir->dirExists(std::filesystem::path(containerName.c_str())))
+    {
+        co_await CreateContainer(containerName);
+    }
+
+    auto folder = m_storageDir->createFolder(std::filesystem::path(containerName.c_str()));
+
+    for (auto const &pair : data)
+    {
+        auto fileName = pair.Key();
+        auto file = folder->createFile(winrt::to_string(fileName));
+        if (file->open()) {
+            auto fileBuffer = file.read();
+            auto dataBuffer = pair.Value();
+            if (fileBuffer.size() > dataBuffer.Capacity())
+            {
+                OutputDebugStringA("Read overcap");
+                continue;
+            }
+            memcpy(dataBuffer.data(), fileBuffer.data(), fileBuffer.size());
+            dataBuffer.Length(static_cast<uint32_t>(fileBuffer.size()));
+        }
+    }
+    #endif
 
     co_return;
 }
 
 winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IMapView<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>> wd::WinRT::ConnectedStorage::Get(winrt::hstring containerName, winrt::Windows::Foundation::Collections::IIterable<winrt::hstring> blobsToRead) const
 {
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / containerName.c_str()).c_str() };
     if (!co_await DoesFolderExist(l_path)) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
 
@@ -58,10 +91,32 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
     }
 
     co_return Data.GetView();
+    #else
+    if (!m_storageDir->dirExists(containerName.c_str())) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
+
+    auto Folder = m_storageDir->createFolder(containerName.c_str());
+    auto Data = winrt::single_threaded_map<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>();
+
+    for (auto const& Name : blobsToRead)
+    {
+        if (!Folder->fileExists(winrt::to_string(name)))
+        {
+            throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
+        }
+        auto Item = co_await Folder.TryGetItemAsync(Name);
+        if (!Item) 
+
+        auto File = Item.as<winrt::Windows::Storage::StorageFile>();
+        Data.Insert(Name, co_await winrt::Windows::Storage::FileIO::ReadBufferAsync(File));
+    }
+
+    co_return Data.GetView();
+    #endif
 }
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(winrt::hstring containerName, winrt::Windows::Foundation::Collections::IMapView<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer> blobsToWrite, winrt::Windows::Foundation::Collections::IIterable<winrt::hstring> blobsToDelete, winrt::hstring displayName) const
 {
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(containerName.c_str())).c_str() };
     if (!co_await DoesFolderExist(l_path))
     {
@@ -96,6 +151,50 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(win
                 co_await item.DeleteAsync();
         }
     }
+    #else
+    co_await CreateContainer(containerName);
+
+    auto m_cont_folder = m_storageDir->createFolder(containerName.c_str());
+
+    if (!m_cont_folder) 
+    {
+        co_return;
+    }
+
+    if (!displayName.empty())
+    {
+        /**
+         * @todo tidy, couldnt be bothered to figure out the type
+         */
+        auto m_file = m_cont_folder->createFile("DisplayName.txt");
+        
+        if (m_file && m_file->open()) {
+            m_file->write(winrt::to_string(displayName));
+            m_file->close();
+        }
+    }
+
+    if (blobsToWrite != nullptr)
+    {
+        for (auto const &pair : blobsToWrite)
+        {
+            auto m_file = m_cont_folder->createFile(pair.Key().c_str());
+
+            if (m_file && m_file->open()) {
+                m_file->write(std::string(reinterpret_cast<char const *>(pair.Value().data()), pair.Value().Length()));
+                m_file->close();
+            }
+        }
+    }
+
+    if (blobsToDelete != nullptr)
+    {
+        for (auto const& blobName : blobsToDelete)
+        {
+            std::filesystem::remove(m_cont_folder->dirpath() / blobName.c_str());
+        }
+    }
+    #endif
 
     co_return;
 }
@@ -201,12 +300,19 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::DeleteContainer(winrt::hstring containerName)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring containerPath { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(containerName.c_str())).c_str() };
     if (co_await DoesFolderExist(containerPath))
     {
         auto folder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(containerPath);
         co_await folder.DeleteAsync();
     }
+    #else
+    if (m_storageDir->dirExists(winrt::to_string(containerName)))
+    {
+        m_storageDir->createFolder(containerName.c_str())->remove();
+    }
+    #endif
 }
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDirectories(const wchar_t *storageType,
@@ -214,6 +320,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
 {
     co_await winrt::resume_background();
 
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring packageName = ObtainPackageName();
     if (packageName.empty())
     {
@@ -238,6 +345,20 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
     }
 
     storagePath = folderPath;
+    #else
+    std::shared_ptr<wd::common::interfaces::storage::Directory> root = wd::common::WinDurango::GetInstance()->rootDir;
+    if (!root) 
+    {
+        co_return;
+    }
+
+    auto storage_path_fold = root->createFolder(storageType);
+
+    if (storage_path_fold)
+    {
+        storagePath = storage_path_fold->dirpath().c_str();
+    }
+    #endif
 }
 
 winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::DoesFolderExist(winrt::hstring path)
@@ -275,10 +396,23 @@ winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::D
 
 winrt::hstring wd::WinRT::ConnectedStorage::ObtainPackageName()
 {
+    #ifndef WINRT_CROSS_PLATFORM
     return winrt::Windows::ApplicationModel::Package::Current().Id().FamilyName();
+    #else
+    return L"WinDurango";
+    #endif
 }
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::InitializeStorage(const wchar_t *name)
 {
     co_await CreateDirectories(name, m_storagePath);
+
+    #ifdef WINRT_CROSS_PLATFORM
+    auto m_base_folder = wd::common::WinDurango::GetInstance()->rootDir;
+
+    if (m_base_folder) 
+    {
+        m_storageDir = m_base_folder->createFolder(name);
+    }
+    #endif
 }

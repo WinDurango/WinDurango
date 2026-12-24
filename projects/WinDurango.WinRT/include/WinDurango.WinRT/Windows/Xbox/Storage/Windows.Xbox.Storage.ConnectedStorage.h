@@ -6,6 +6,7 @@
 #include "WinDurangoWinRT.h"
 #include "Windows.Xbox.Storage.ConnectedStorageContainer.h"
 #include "Windows.Xbox.Storage.ContainerInfoQueryResult.h"
+#include "WinDurango.Common/WinDurango.h"
 #include "winrt/Windows.Storage.h"
 #include <robuffer.h>
 #include <shlobj.h>
@@ -40,6 +41,7 @@ namespace wd::WinRT
 
       private:
         static winrt::hstring ObtainPackageName();
+        std::shared_ptr<wd::common::interfaces::storage::Directory> m_storageDir;
     };
 
     inline ConnectedStorage *g_UserStorage;
