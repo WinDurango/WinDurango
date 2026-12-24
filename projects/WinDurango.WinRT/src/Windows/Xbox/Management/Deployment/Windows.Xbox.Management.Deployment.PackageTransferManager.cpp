@@ -68,7 +68,7 @@ namespace winrt::Windows::Xbox::Management::Deployment::implementation
     }
     uint32_t PackageTransferManager::FindChunkFromFile(hstring const& unk)
     {
-        return 0;
+        return 1;
     }
     winrt::Windows::Xbox::Management::Deployment::PackageTransferStatus PackageTransferManager::TransferStatus()
     {

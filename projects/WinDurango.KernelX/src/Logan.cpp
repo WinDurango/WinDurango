@@ -112,6 +112,7 @@ inline void DispatchACPCommand(ACP_COMMAND_TYPE_INTERNAL cmdType, AcpState *acpS
     }
     else if (cmdType == INTERNAL_ACP_COMMAND_TYPE_DISCONNECT)
     {
+        g_LoganHeap._disconnectedInstance = Cmd.disconnect.instance;
         printf("Received Internal ACP command (INTERNAL_ACP_COMMAND_TYPE_DISCONNECT)\n");
     }
     else if (cmdType == INTERNAL_ACP_COMMAND_TYPE_REGISTER_CONTEXT_ARRAYS)
@@ -151,6 +152,7 @@ inline void DispatchACPCommandOld(ACP_COMMAND_TYPE_INTERNAL cmdType, AcpState_Ol
     }
     else if (cmdType == INTERNAL_ACP_COMMAND_TYPE_DISCONNECT)
     {
+        g_LoganHeap._disconnectedInstance = Cmd.disconnect.instance - 1;
         printf("Received Internal ACP command (INTERNAL_ACP_COMMAND_TYPE_DISCONNECT)\n");
     }
     else if (cmdType == INTERNAL_ACP_COMMAND_TYPE_REGISTER_CONTEXT_ARRAYS)

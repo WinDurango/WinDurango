@@ -23,14 +23,12 @@ namespace winrt::Windows::Xbox::Speech::Recognition::implementation
 
     winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilderSemanticsFormat SpeechGrammarBuilder::SemanticsFormat()
     {
-        p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::Speech::Recognition", "Unimplemented: SemanticsFormat");
-        throw hresult_not_implemented();
+        return m_SemanticsFormat;
     }
 
     void SpeechGrammarBuilder::SemanticsFormat(winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilderSemanticsFormat const& value)
     {
-        p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::Speech::Recognition", "Unimplemented: SemanticsFormat");
-        throw hresult_not_implemented();
+        m_SemanticsFormat = value;
     }
 
     winrt::Windows::Xbox::Speech::Recognition::ISpeechRule SpeechGrammarBuilder::RootRule()
@@ -126,12 +124,6 @@ namespace winrt::Windows::Xbox::Speech::Recognition::implementation
     void SpeechGrammarBuilderRuleSet::Split(winrt::Windows::Foundation::Collections::IMapView<hstring, winrt::Windows::Xbox::Speech::Recognition::ISpeechRule>& first, winrt::Windows::Foundation::Collections::IMapView<hstring, winrt::Windows::Xbox::Speech::Recognition::ISpeechRule>& second)
     {
         p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::Speech::Recognition", "Unimplemented: Split");
-        throw hresult_not_implemented();
-    }
-
-    winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilder SpeechGrammarBuilderFactory::CreateSpeechGrammarBuilder(hstring const& language)
-    {
-        p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::Speech::Recognition", "Unimplemented: CreateSpeechGrammarBuilder");
         throw hresult_not_implemented();
     }
 

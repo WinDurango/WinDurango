@@ -196,8 +196,7 @@ template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetLastPresentCount(uint32_t *
 //
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetDesc1(DXGI_SWAP_CHAIN_DESC1 *pDesc)
 {
-    IMPLEMENT_STUB();
-    return E_NOTIMPL;
+    return m_pFunction->GetDesc1(pDesc);
 }
 
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetFullscreenDesc(DXGI_SWAP_CHAIN_FULLSCREEN_DESC *pDesc)
@@ -272,14 +271,12 @@ template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetBackgroundColor(DXGI_RGBA *
 
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::SetRotation(DXGI_MODE_ROTATION Rotation)
 {
-    IMPLEMENT_STUB();
-    return E_NOTIMPL;
+    return m_pFunction->SetRotation(Rotation);
 }
 
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetRotation(DXGI_MODE_ROTATION *pRotation)
 {
-    IMPLEMENT_STUB();
-    return E_NOTIMPL;
+    return m_pFunction->GetRotation(pRotation);
 }
 
 #undef ABI_INTERFACE

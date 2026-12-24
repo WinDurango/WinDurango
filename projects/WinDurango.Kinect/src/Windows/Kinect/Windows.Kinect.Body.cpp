@@ -14,7 +14,7 @@ namespace winrt::Windows::Kinect::implementation
     winrt::Windows::Kinect::Vector4 BodyFrame::FloorClipPlane()
     {
         ::Vector4 pVector4{};
-        m_pBodyFrame->get_FloorClipPlane(&pVector4);
+        if (m_pBodyFrame) m_pBodyFrame->get_FloorClipPlane(&pVector4);
         
         winrt::Windows::Kinect::Vector4 Return{};
         Return.X = pVector4.x;
@@ -25,13 +25,15 @@ namespace winrt::Windows::Kinect::implementation
     }
     winrt::Windows::Foundation::TimeSpan BodyFrame::RelativeTime()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::BodyFrame", "Unimplemented: RelativeTime");
-        throw hresult_not_implemented();
+        TIMESPAN RelativeTime = 0;
+        if (m_pBodyFrame) m_pBodyFrame->get_RelativeTime(&RelativeTime);
+        return winrt::Windows::Foundation::TimeSpan(RelativeTime);
     }
     winrt::Windows::Kinect::BodyFrameSource BodyFrame::BodyFrameSource()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::BodyFrame", "Unimplemented: BodyFrameSource");
-        throw hresult_not_implemented();
+        ::IBodyFrameSource *pBodyFrameSource = nullptr;
+        if (m_pBodyFrame) m_pBodyFrame->get_BodyFrameSource(&pBodyFrameSource);
+        return winrt::make<implementation::BodyFrameSource>(pBodyFrameSource);
     }
     winrt::Windows::Kinect::BodyFrameReference BodyFrameArrivedEventArgs::FrameReference()
     {
@@ -40,18 +42,18 @@ namespace winrt::Windows::Kinect::implementation
     }
     winrt::event_token BodyFrameReader::FrameArrived(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::BodyFrameReader, winrt::Windows::Kinect::BodyFrameArrivedEventArgs> const& handler)
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::BodyFrameReader", "Unimplemented: FrameArrived");
-        throw hresult_not_implemented();
+        return e_BodyFrameArrived.add(handler);
     }
     void BodyFrameReader::FrameArrived(winrt::event_token const& token) noexcept
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::BodyFrameReader", "Unimplemented: FrameArrived");
-        throw hresult_not_implemented();
+        return e_BodyFrameArrived.remove(token);
     }
     winrt::Windows::Kinect::BodyFrame BodyFrameReader::AcquireLatestFrame()
     {
-        //p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::BodyFrame", "Unimplemented: AcquireLatestFrame");
-        throw hresult_not_implemented();
+        ::IBodyFrame *pBodyFrame = nullptr;
+        HRESULT hr = m_pBodyFrameReader->AcquireLatestFrame(&pBodyFrame); //Rodrigo Todescatto: Body Frame can be null here, as there can be no frames.
+        if (FAILED(hr)) return nullptr;
+        return winrt::make<implementation::BodyFrame>(pBodyFrame);
     }
     bool BodyFrameReader::IsPaused()
     {
@@ -212,8 +214,9 @@ namespace winrt::Windows::Kinect::implementation
     }
     winrt::Windows::Kinect::BodyIndexFrameReader BodyIndexFrameSource::OpenReader()
     {
-        p_wd->log.Warn("WinDurango::Kinect::Windows::Kinect::BodyIndexFrameSource", "Unimplemented: OpenReader");
-        throw hresult_not_implemented();
+        ::IBodyIndexFrameReader *pBodyIndexFrameReader = nullptr;
+        m_pBodyIndexFrameSource->OpenReader(&pBodyIndexFrameReader);
+        return winrt::make<implementation::BodyIndexFrameReader>(pBodyIndexFrameReader);
     }
     winrt::Windows::Kinect::FrameDescription BodyIndexFrameSource::FrameDescription()
     {

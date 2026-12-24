@@ -189,6 +189,7 @@ namespace winrt::Windows::Kinect::implementation
     struct ColorCameraSettings : ColorCameraSettingsT<ColorCameraSettings>
     {
         ColorCameraSettings() = default;
+        ColorCameraSettings(::IColorCameraSettings *pColorCameraSettings) : m_pColorCameraSettings(pColorCameraSettings) {}
 
         winrt::Windows::Foundation::TimeSpan ExposureTime();
         winrt::Windows::Foundation::TimeSpan FrameInterval();
@@ -198,6 +199,7 @@ namespace winrt::Windows::Kinect::implementation
     private:
         winrt::Windows::Foundation::TimeSpan m_exposureTime;
 		winrt::Windows::Foundation::TimeSpan m_frameInterval;
+        ::IColorCameraSettings *m_pColorCameraSettings = nullptr;
 
         float m_gain;
 		float m_gamma;
@@ -206,6 +208,7 @@ namespace winrt::Windows::Kinect::implementation
     struct ColorFrame : ColorFrameT<ColorFrame>
     {
         ColorFrame() = default;
+        ColorFrame(::IColorFrame *pColorFrame) : m_pColorFrame(pColorFrame) {}
 
         winrt::Windows::Kinect::ColorImageFormat RawColorImageFormat();
         winrt::Windows::Kinect::FrameDescription FrameDescription();
@@ -220,12 +223,10 @@ namespace winrt::Windows::Kinect::implementation
         winrt::Windows::Kinect::ColorFrameSource ColorFrameSource();
 
     private:
+        ::IColorFrame *m_pColorFrame = nullptr;
         ColorImageFormat m_rawColorImageFormat = ColorImageFormat::Rgba;
-		winrt::Windows::Kinect::FrameDescription m_frameDescription;
         winrt::Windows::Storage::Streams::IBuffer m_rawImageBuffer;
-        winrt::Windows::Kinect::ColorCameraSettings m_colorCameraSettings;
         winrt::Windows::Foundation::TimeSpan m_relativeTime;
-        winrt::Windows::Kinect::ColorFrameSource m_colorFrameSource;
     };
 
     struct ColorFrameArrivedEventArgs : ColorFrameArrivedEventArgsT<ColorFrameArrivedEventArgs>
@@ -241,6 +242,7 @@ namespace winrt::Windows::Kinect::implementation
     struct ColorFrameReader : ColorFrameReaderT<ColorFrameReader>
     {
         ColorFrameReader() = default;
+        ColorFrameReader(::IColorFrameReader *pColorFrameReader) : m_pColorFrameReader(pColorFrameReader) {}
 
         winrt::event_token FrameArrived(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::ColorFrameReader, winrt::Windows::Kinect::ColorFrameArrivedEventArgs> const& handler);
         void FrameArrived(winrt::event_token const& token) noexcept;
@@ -250,8 +252,9 @@ namespace winrt::Windows::Kinect::implementation
         winrt::Windows::Kinect::ColorFrameSource ColorFrameSource();
 
     private:
+        ::IColorFrameReader *m_pColorFrameReader = nullptr;
         bool m_isPaused = false;
-		winrt::Windows::Kinect::ColorFrameSource m_colorFrameSource;
+        winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::ColorFrameReader, winrt::Windows::Kinect::ColorFrameArrivedEventArgs>> e_ColorFrameArrived;
     };
 
     struct ColorFrameReference : ColorFrameReferenceT<ColorFrameReference>
@@ -314,6 +317,7 @@ namespace winrt::Windows::Kinect::implementation
     struct DepthFrameReader : DepthFrameReaderT<DepthFrameReader>
     {
         DepthFrameReader() = default;
+        DepthFrameReader(::IDepthFrameReader *pDepthFrameReader) : m_pDepthFrameReader(pDepthFrameReader) {}
 
         winrt::event_token FrameArrived(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::DepthFrameReader, winrt::Windows::Kinect::DepthFrameArrivedEventArgs> const& handler);
         void FrameArrived(winrt::event_token const& token) noexcept;
@@ -324,6 +328,7 @@ namespace winrt::Windows::Kinect::implementation
 
     private:
         bool m_isPaused = false;
+        ::IDepthFrameReader *m_pDepthFrameReader = nullptr;
     };
 
     struct DepthFrameReference : DepthFrameReferenceT<DepthFrameReference>
@@ -337,6 +342,7 @@ namespace winrt::Windows::Kinect::implementation
     struct DepthFrameSource : DepthFrameSourceT<DepthFrameSource>
     {
         DepthFrameSource() = default;
+        DepthFrameSource(::IDepthFrameSource *pDepthFrameSource) : m_pDepthFrameSource(pDepthFrameSource) {}
 
         winrt::event_token FrameCaptured(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::DepthFrameSource, winrt::Windows::Kinect::FrameCapturedEventArgs> const& handler);
         void FrameCaptured(winrt::event_token const& token) noexcept;
@@ -346,6 +352,9 @@ namespace winrt::Windows::Kinect::implementation
         uint16_t DepthMaxReliableDistance();
         winrt::Windows::Kinect::FrameDescription FrameDescription();
         winrt::Windows::Kinect::KinectSensor KinectSensor();
+
+    private:
+        ::IDepthFrameSource *m_pDepthFrameSource = nullptr;
     };
 
     struct InfraredFrame : InfraredFrameT<InfraredFrame>
@@ -370,6 +379,7 @@ namespace winrt::Windows::Kinect::implementation
     struct InfraredFrameReader : InfraredFrameReaderT<InfraredFrameReader>
     {
         InfraredFrameReader() = default;
+        InfraredFrameReader(::IInfraredFrameReader *pInfraredFrameReader) : m_pInfraredFrameReader(pInfraredFrameReader) {}
 
         winrt::event_token FrameArrived(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::InfraredFrameReader, winrt::Windows::Kinect::InfraredFrameArrivedEventArgs> const& handler);
         void FrameArrived(winrt::event_token const& token) noexcept;
@@ -377,6 +387,9 @@ namespace winrt::Windows::Kinect::implementation
         bool IsPaused();
         void IsPaused(bool value);
         winrt::Windows::Kinect::InfraredFrameSource InfraredFrameSource();
+
+    private:
+        ::IInfraredFrameReader *m_pInfraredFrameReader = nullptr;
     };
 
     struct InfraredFrameReference : InfraredFrameReferenceT<InfraredFrameReference>
@@ -390,6 +403,7 @@ namespace winrt::Windows::Kinect::implementation
     struct InfraredFrameSource : InfraredFrameSourceT<InfraredFrameSource>
     {
         InfraredFrameSource() = default;
+        InfraredFrameSource(::IInfraredFrameSource *pInfraredFrameSource) : m_pInfraredFrameSource(pInfraredFrameSource) {}
 
         winrt::event_token FrameCaptured(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::InfraredFrameSource, winrt::Windows::Kinect::FrameCapturedEventArgs> const& handler);
         void FrameCaptured(winrt::event_token const& token) noexcept;
@@ -397,6 +411,9 @@ namespace winrt::Windows::Kinect::implementation
         winrt::Windows::Kinect::InfraredFrameReader OpenReader();
         winrt::Windows::Kinect::FrameDescription FrameDescription();
         winrt::Windows::Kinect::KinectSensor KinectSensor();
+
+    private:
+        ::IInfraredFrameSource *m_pInfraredFrameSource = nullptr;
     };
 
     struct LongExposureInfraredFrame : LongExposureInfraredFrameT<LongExposureInfraredFrame>

@@ -1,9 +1,9 @@
 #pragma once
 #include "Windows.Xbox.Speech.Recognition.SpeechGrammarBuilderRuleSet.g.h"
-#include "Windows.Xbox.Speech.Recognition.SpeechGrammarBuilderFactory.g.h"
 #include "Windows.Xbox.Speech.Recognition.SpeechGrammarSet.g.h"
 #include "Windows.Xbox.Speech.Recognition.SpeechGrammar.g.h"
 #include "Windows.Xbox.Speech.Recognition.SpeechGrammarBuilder.g.h"
+#include <Windows.h>
 
 namespace winrt::Windows::Xbox::Speech::Recognition::implementation
 {
@@ -23,13 +23,6 @@ namespace winrt::Windows::Xbox::Speech::Recognition::implementation
         uint32_t Size();
         bool HasKey(hstring const& key);
         void Split(winrt::Windows::Foundation::Collections::IMapView<hstring, winrt::Windows::Xbox::Speech::Recognition::ISpeechRule>& first, winrt::Windows::Foundation::Collections::IMapView<hstring, winrt::Windows::Xbox::Speech::Recognition::ISpeechRule>& second);
-    };
-
-    struct SpeechGrammarBuilderFactory : SpeechGrammarBuilderFactoryT<SpeechGrammarBuilderFactory>
-    {
-        SpeechGrammarBuilderFactory() = default;
-
-        winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilder CreateSpeechGrammarBuilder(hstring const& language);
     };
 
     struct SpeechGrammarSet : SpeechGrammarSetT<SpeechGrammarSet>
@@ -64,6 +57,7 @@ namespace winrt::Windows::Xbox::Speech::Recognition::implementation
     struct SpeechGrammarBuilder : SpeechGrammarBuilderT<SpeechGrammarBuilder>
     {
         SpeechGrammarBuilder() = default;
+        SpeechGrammarBuilder(hstring const& language) {}
 
         static winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilder> CreateFromSpeechGrammarAsync(winrt::Windows::Xbox::Speech::Recognition::SpeechGrammar speechGrammar);
         static winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilder> CreateFromStreamAsync(winrt::Windows::Storage::Streams::IRandomAccessStream stream);
@@ -74,6 +68,9 @@ namespace winrt::Windows::Xbox::Speech::Recognition::implementation
         void SetRootRule(hstring const& ruleKey);
         void PronunciationFormat(winrt::Windows::Xbox::Speech::Recognition::SpeechPronunciationFormat const& value);
         winrt::Windows::Xbox::Speech::Recognition::SpeechPronunciationFormat PronunciationFormat();
+
+    private:
+        winrt::Windows::Xbox::Speech::Recognition::SpeechGrammarBuilderSemanticsFormat m_SemanticsFormat;
     };
 }
 namespace winrt::Windows::Xbox::Speech::Recognition::factory_implementation

@@ -11,6 +11,8 @@
 #include "Windows.Kinect.BodyIndexFrameReference.g.h"
 #include "Windows.Kinect.BodyIndexFrameSource.g.h"
 #include "Windows.Kinect.Body.g.h"
+#include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Foundation.Collections.h>
 
 namespace winrt::Windows::Kinect::implementation
 {
@@ -48,6 +50,7 @@ namespace winrt::Windows::Kinect::implementation
 
     private:
         ::IBodyFrameReader *m_pBodyFrameReader = nullptr;
+        winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::BodyFrameReader, winrt::Windows::Kinect::BodyFrameArrivedEventArgs>> e_BodyFrameArrived;
     };
 
     struct BodyFrameReference : BodyFrameReferenceT<BodyFrameReference>
@@ -97,6 +100,7 @@ namespace winrt::Windows::Kinect::implementation
     struct BodyIndexFrameReader : BodyIndexFrameReaderT<BodyIndexFrameReader>
     {
         BodyIndexFrameReader() = default;
+        BodyIndexFrameReader(::IBodyIndexFrameReader *pBodyIndexFrameReader) : m_pBodyIndexFrameReader(pBodyIndexFrameReader) {}
 
         winrt::event_token FrameArrived(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::BodyIndexFrameReader, winrt::Windows::Kinect::BodyIndexFrameArrivedEventArgs> const& handler);
         void FrameArrived(winrt::event_token const& token) noexcept;
@@ -104,6 +108,9 @@ namespace winrt::Windows::Kinect::implementation
         bool IsPaused();
         void IsPaused(bool value);
         winrt::Windows::Kinect::BodyIndexFrameSource BodyIndexFrameSource();
+
+    private:
+        ::IBodyIndexFrameReader *m_pBodyIndexFrameReader = nullptr;
     };
 
     struct BodyIndexFrameReference : BodyIndexFrameReferenceT<BodyIndexFrameReference>
@@ -117,6 +124,7 @@ namespace winrt::Windows::Kinect::implementation
     struct BodyIndexFrameSource : BodyIndexFrameSourceT<BodyIndexFrameSource>
     {
         BodyIndexFrameSource() = default;
+        BodyIndexFrameSource(::IBodyIndexFrameSource *pBodyIndexFrameSource) : m_pBodyIndexFrameSource(pBodyIndexFrameSource) {}
 
         winrt::event_token FrameCaptured(winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Kinect::BodyIndexFrameSource, winrt::Windows::Kinect::FrameCapturedEventArgs> const& handler);
         void FrameCaptured(winrt::event_token const& token) noexcept;
@@ -124,6 +132,9 @@ namespace winrt::Windows::Kinect::implementation
         winrt::Windows::Kinect::BodyIndexFrameReader OpenReader();
         winrt::Windows::Kinect::FrameDescription FrameDescription();
         winrt::Windows::Kinect::KinectSensor KinectSensor();
+
+    private:
+        ::IBodyIndexFrameSource *m_pBodyIndexFrameSource = nullptr;
     };
 
     struct Body : BodyT<Body>
