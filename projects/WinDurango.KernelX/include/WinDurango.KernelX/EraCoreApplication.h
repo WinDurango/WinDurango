@@ -115,7 +115,6 @@ class CoreApplicationEra : public RuntimeClass<IActivationFactory, ICoreApplicat
                                                ICoreApplicationGpuPolicyEra, ICoreApplicationEra, ICoreImmersiveApplicationEra, ICoreApplicationExitEra>
 {
   public:
-    #ifndef WINRT_CROSS_PLATFORM
     CoreApplicationEra(ComPtr<IActivationFactory> realFactory)
     {
         m_realFactory = realFactory;
@@ -124,7 +123,7 @@ class CoreApplicationEra : public RuntimeClass<IActivationFactory, ICoreApplicat
             throw E_FAIL;
         AddRef();
     }
-    #else
+    #ifdef WINRT_CROSS_PLATFORM
     CoreApplicationEra()
     {
         AddRef();
