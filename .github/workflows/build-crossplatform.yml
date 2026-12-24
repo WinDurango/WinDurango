@@ -49,12 +49,14 @@ jobs:
         key: vcpkg-bin-latest
         restore-keys: vcpkg-bin-
 
-    - name: Cache Cmake
-      uses: actions/cache@v5
+    - name: Restore Cmake Cache
+      uses: actions/cache/restore@v5
       with: 
-        path: build
-        key: cmake-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.sha }}-v2
-        restore-keys: cmake-${{ hashFiles('**/CMakeLists.txt') }}-v2-
+        path: |
+          build
+          projects/*/Generated Files
+        key: cmake-rel-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: cmake-rel-${{ hashFiles('**/CMakeLists.txt') }}-
     
     - name: Configure CMake
       run: |
@@ -72,6 +74,15 @@ jobs:
 
     - name: Build WinDurango
       run: cmake --build build --config Release 
+    
+    - name: Save build cache
+      if: ${{ !cancelled() }}
+      uses: actions/cache/save@v5
+      with:
+        path: |
+          build
+          projects/*/Generated Files
+        key: cmake-rel-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
