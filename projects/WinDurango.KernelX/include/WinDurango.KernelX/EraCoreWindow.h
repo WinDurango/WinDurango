@@ -4,6 +4,9 @@
 #include <windows.ui.core.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <wrl.h>
+#ifdef WINRT_CROSS_PLATFORM
+#include "WDCoreWindow.h"
+#endif
 
 using namespace Microsoft::WRL;
 using namespace ABI::Windows::Foundation;
@@ -82,7 +85,7 @@ public:
     #ifdef WINRT_CROSS_PLATFORM
     CoreWindowEra()
     {
-        //m_realWindow = reinterpret_cast<ICoreWindow*>(realWind);
+        m_realWindow = Make<WDCoreWindow>().Detach();
         InterlockedIncrement(&m_RefCount);
     }
     #endif
