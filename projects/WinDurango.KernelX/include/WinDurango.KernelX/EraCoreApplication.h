@@ -76,19 +76,37 @@ public:
     virtual HRESULT STDMETHODCALLTYPE remove_Exiting(EventRegistrationToken token) = 0;
 };
 
-/**
- * @todo Impl
- */
 #ifdef WINRT_CROSS_PLATFORM
+class WDLaunchActivatedEventArgs : public RuntimeClass<IActivatedEventArgs, ILaunchActivatedEventArgs>
+{
+public:
+    HRESULT STDMETHODCALLTYPE get_Kind(ActivationKind* value);
+    HRESULT STDMETHODCALLTYPE get_PreviousExecutionState(ApplicationExecutionState* value);
+    HRESULT STDMETHODCALLTYPE get_SplashScreen(ISplashScreen** value);
+
+    HRESULT STDMETHODCALLTYPE get_Arguments(HSTRING* value);
+    HRESULT STDMETHODCALLTYPE get_TileId(HSTRING* value);
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className);
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel);
+};
+
 class WDCoreApplicationView : public RuntimeClass<ICoreApplicationView>
 {
-    InspectableClass(L"Windows.ApplicationModel.Core.CoreApplicationView", BaseTrust)
 public:
     HRESULT STDMETHODCALLTYPE get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value);
     HRESULT STDMETHODCALLTYPE add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token);
     HRESULT STDMETHODCALLTYPE remove_Activated(EventRegistrationToken token);
     HRESULT STDMETHODCALLTYPE get_IsMain(boolean* value);
     HRESULT STDMETHODCALLTYPE get_IsHosted(boolean* value);
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING *className);
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel *trustLevel);
+public:
+    /**
+     * @note I think Im supposed to use a ComPtr, which I think is like shared_ptrs? idk
+     */
+    ComPtr<__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs> m_activated;
 };
 #endif
 

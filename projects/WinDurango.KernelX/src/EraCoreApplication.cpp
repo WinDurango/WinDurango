@@ -6,6 +6,12 @@ static WDCoreApplicationView* get_WDCoreApplicationView()
     static ComPtr<WDCoreApplicationView> core_app_view = Make<WDCoreApplicationView>();
     return core_app_view.Get();
 }
+
+static ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra() 
+{
+    static CoreWindowEra* core_window = new CoreWindowEra();
+    return reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(core_window);
+}
 #endif
 
 INT32 CoreApplicationEra::_abi_get_Id(HSTRING *value)
@@ -74,6 +80,9 @@ INT32 CoreApplicationEra::_abi_GetCurrentView(ABI::Windows::ApplicationModel::Co
     #endif
 }
 
+/**
+ * @todo We need to Create a View, Initialise, Set Window, Load and Activated
+ */
 INT32 CoreApplicationEra::_abi_Run(ABI::Windows::ApplicationModel::Core::IFrameworkViewSource *viewSource)
 {
     #ifndef WINRT_CROSS_PLATFORM
@@ -84,20 +93,65 @@ INT32 CoreApplicationEra::_abi_Run(ABI::Windows::ApplicationModel::Core::IFramew
     ComPtr<IFrameworkView> framework_view;
     HRESULT hr = viewSource->CreateView(&framework_view);
     
-    if (FAILED(hr)) {
+    if (FAILED(hr)) 
+    {
         OutputDebugStringA("Failed Run _1");
         return hr;
     }
 
     HRESULT hr_1 = framework_view->Initialize(get_WDCoreApplicationView());
     
-    if (FAILED(hr_1)) {
+    if (FAILED(hr_1)) 
+    {
         OutputDebugStringA("Failed Run _2");
         return hr_1;
-    } else {
+    } else 
+    {
         OutputDebugStringA("Init Run _2");
     }
-    return E_NOTIMPL;
+
+    HRESULT hr_2 = framework_view->SetWindow(get_CoreWindowEra());
+    
+    if (FAILED(hr_2)) 
+    {
+        OutputDebugStringA("Failed Run _3");
+        return hr_2;
+    } else 
+    {
+        OutputDebugStringA("SetWindow Run _3");
+    }
+
+    HRESULT hr_3 = framework_view->Load(nullptr);
+    
+    if (FAILED(hr_3)) 
+    {
+        OutputDebugStringA("Failed Run _4");
+        return hr_3;
+    } else 
+    {
+        OutputDebugStringA("Load Run _4");
+    }
+
+    if (get_WDCoreApplicationView()->m_activated)
+    {
+        get_WDCoreApplicationView()->m_activated->Invoke(get_WDCoreApplicationView(), 
+            Make<WDLaunchActivatedEventArgs>().Get());
+    }
+
+    OutputDebugStringA("Actual Run");
+    HRESULT hr_4 = framework_view->Run();
+    
+    if (FAILED(hr_4)) 
+    {
+        OutputDebugStringA("Failed Run _5");
+        return hr_4;
+    } else 
+    {
+        OutputDebugStringA("Load Run _5");
+    }
+
+    framework_view->Uninitialize();
+    return hr_4;
     #endif
 }
 
@@ -265,20 +319,27 @@ HRESULT CoreApplicationEra::GetTrustLevel(TrustLevel *trustLevel)
 #ifdef WINRT_CROSS_PLATFORM
 HRESULT WDCoreApplicationView::get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value) 
 {
-    OutputDebugStringA("CoreWindow Stubbed");
-    *value = nullptr;
-    return E_NOTIMPL;
+    OutputDebugStringA("CoreWindow");
+    *value = get_CoreWindowEra();
+    (*value)->AddRef();
+    return S_OK;
 }
 
 HRESULT WDCoreApplicationView::add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token)
 {
-    OutputDebugStringA("Activated Stubbed");
+    OutputDebugStringA("Activated");
+    m_activated = handler;
     token->value = 1;
     return S_OK;
 }
 
+/**
+ * @note Docs for later use:
+ * https://learn.microsoft.com/en-us/cpp/cppcx/wrl/comptr-class?view=msvc-180
+ */
 HRESULT WDCoreApplicationView::remove_Activated(EventRegistrationToken token)
 {
+    m_activated.Reset();
     return S_OK;
 }
 
@@ -291,6 +352,61 @@ HRESULT WDCoreApplicationView::get_IsMain(boolean* value)
 HRESULT WDCoreApplicationView::get_IsHosted(boolean* value)
 {
     *value = false;
+    return S_OK;
+}
+
+HRESULT WDCoreApplicationView::GetRuntimeClassName(HSTRING *className)
+{
+    return WindowsCreateString(L"Windows.ApplicationModel.Core.CoreApplicationView", 49, className);
+}
+
+HRESULT WDCoreApplicationView::GetTrustLevel(TrustLevel *trustLevel)
+{
+    *trustLevel = BaseTrust;
+    return S_OK;
+}
+
+HRESULT WDLaunchActivatedEventArgs::get_Kind(ActivationKind* value)
+{
+    *value = ActivationKind_Launch;
+    return S_OK;
+}
+
+HRESULT WDLaunchActivatedEventArgs::get_PreviousExecutionState(ApplicationExecutionState* value)
+{
+    *value = ApplicationExecutionState_NotRunning;
+    return S_OK;
+}
+
+HRESULT WDLaunchActivatedEventArgs::get_SplashScreen(ISplashScreen** value)
+{
+    OutputDebugStringA("get_SplashScreen Stubbed");
+    *value = nullptr;
+    return S_OK;
+}
+
+HRESULT WDLaunchActivatedEventArgs::get_Arguments(HSTRING* value)
+{
+    OutputDebugStringA("get_Arguments Stubbed");
+    *value = nullptr;
+    return S_OK;
+}
+
+HRESULT WDLaunchActivatedEventArgs::get_TileId(HSTRING* value)
+{
+    OutputDebugStringA("get_TileId Stubbed");
+    *value = nullptr;
+    return S_OK;
+}
+
+HRESULT WDLaunchActivatedEventArgs::GetRuntimeClassName(HSTRING* className)
+{
+    return WindowsCreateString(L"Windows.ApplicationModel.Activation.LaunchActivatedEventArgs", 60, className);
+}
+
+HRESULT WDLaunchActivatedEventArgs::GetTrustLevel(TrustLevel* trustLevel)
+{
+    *trustLevel = BaseTrust;
     return S_OK;
 }
 #endif
