@@ -1,5 +1,5 @@
 #include "WDCoreWindow.h"
-#include "EraCoreWindow.h"
+#include "EraCoreApplication.h"
 
 #ifdef WINRT_CROSS_PLATFORM
 WDCoreWindow::WDCoreWindow() 
