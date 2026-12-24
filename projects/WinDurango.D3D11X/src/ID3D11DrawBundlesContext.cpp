@@ -1676,22 +1676,26 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
         UINT64 *ResourcePtr = nullptr;
         UINT v13 = 0;
         UINT Slot = 0;
-        UINT64 Stride = 0;
-        gfx::D3D11_STAGE D3D11X_SET_FAST_VALUE = gfx::D3D11_STAGE::D3D11_STAGE_VS;
-        gfx::ID3D11ShaderResourceView<ABI> *SRV{};
-        gfx::ID3D11Buffer<ABI> *Buffer{};
-        gfx::ID3D11SamplerState<ABI> *Sampler{};
+        UINT Stride = 0;
+        gfx::D3D11_STAGE D3D11X_SET_FAST_VALUE;
+        gfx::ID3D11ShaderResourceView<ABI> *SRV = nullptr;
+        gfx::ID3D11UnorderedAccessView<ABI> *UAV = nullptr;
+        gfx::ID3D11Buffer<ABI> *Buffer = nullptr;
+        gfx::ID3D11SamplerState<ABI> *Sampler = nullptr;
+        UINT v77 = 0;
+        int v89 = 0;
 
         for (bool i = pTableStart < pTableEnd; i; i = pTableStart < pTableEnd)
         {
             v10 = *pTableStart++;
-            v11 = (*((WORD *)&(v10) + 0)) & 0x7FF;
+            v11 = ((WORD)((((DWORD_PTR)(v10)) >> 16) & 0xffff)) & 0x7FF;
             v12 = (UINT8)v10;
             v16 = (v10 >> 28) & 7;
             v13 = v10 >> 8;
             Slot = (UINT8)v13;
             v14 = (v10 >> 27) & 1;
             v17 = v10 >> 31;
+            v77 = v12;
             D3D11X_SET_FAST_VALUE = (gfx::D3D11_STAGE)(((BYTE *)&v10)[2] & 0xF);
 
             if (v12)
@@ -1701,9 +1705,9 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                     v23 = *((UINT64 *)pTableStart + 1);
                     ResourcePtr = *(UINT64 **)pTableStart;
                     pTableStart += 4;
-                    Stride = (v23 >> 48) & 0xFFFF;
-                    UINT64 Offset = v23 & 0xFFFFFFFFFFFF;
-                    v26 = v23 - ((UINT64)(UINT)Stride << 48);
+                    Stride = (UINT)((v23 >> 48) & 0xFFFF);
+                    if (v23 & 0x0000800000000000ULL) Stride = (UINT16)(Stride + 1);
+                    UINT64 Offset = v23 - ((UINT64)(Stride) << 48);
 
                     if (ResourcePtr)
                     {
@@ -1716,9 +1720,10 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                 {
                                     if ((v11 & 0x40) != 0)
                                     {
+                                        UAV = reinterpret_cast<gfx::ID3D11UnorderedAccessView<ABI> *>(ResourcePtr);
+                                        CSSetUnorderedAccessViews(0, 1, &UAV, nullptr);
                                         break;
                                     }
-                                    BaseAddress = (void*)Offset;
                                     if (v27)
                                     {
                                         switch (D3D11X_SET_FAST_VALUE)
@@ -1787,15 +1792,12 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                     }
                                 }
                             }
-
-                            return;
                         }
                         if (v16 == 1)
                         {
                             if (v17 == 1)
                             {
                                 v51 = v11 & 0x100;
-                                BaseAddress = (void*)Offset;
                                 if (v51)
                                 {
                                     if (D3D11X_SET_FAST_VALUE)
@@ -1827,7 +1829,7 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                             BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
                                             CSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
-                                        case gfx::D3D11_STAGE::D3D11_STAGE_VS:
+                                        case 6: //This is meant to be IA????
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
                                             BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
                                             IASetPlacementVertexBuffer(Slot, Buffer, BaseAddress, Stride);
@@ -1865,7 +1867,7 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                         Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
                                         CSSetFastConstantBuffer(Slot, Buffer);
                                         break;
-                                    case gfx::D3D11_STAGE::D3D11_STAGE_VS:
+                                    case 6: //This is meant to be IA????
                                         Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
                                         IASetFastVertexBuffer(Slot, Buffer, Stride);
                                         break;
@@ -1877,10 +1879,8 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                     VSSetFastConstantBuffer(Slot, Buffer);
                                 }
                             }
-
-                            return;
                         }
-                        if (v17 == 1)
+                        if (v16 == 2)
                         {
                             if (D3D11X_SET_FAST_VALUE)
                             {
@@ -1913,12 +1913,12 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                 Sampler = reinterpret_cast<gfx::ID3D11SamplerState<ABI> *>(ResourcePtr);
                                 VSSetFastSampler(Slot, Sampler);
                             }
-
-                            return;
                         }
                     }
 
-                    return;
+                    ++Slot;
+                    if (++v89 >= v77)
+                        break;
                 }
             }
         }
