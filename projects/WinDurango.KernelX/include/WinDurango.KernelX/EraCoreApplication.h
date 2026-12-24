@@ -80,7 +80,7 @@ public:
  * @todo Impl
  */
 #ifdef WINRT_CROSS_PLATFORM
-class CoreApplicationView : public RuntimeClass<ICoreApplicationView>
+class WDCoreApplicationView : public RuntimeClass<ICoreApplicationView>
 {
     InspectableClass(L"Windows.ApplicationModel.Core.CoreApplicationView", BaseTrust)
 public:

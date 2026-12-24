@@ -1,5 +1,13 @@
 #include "EraCoreApplication.h"
 
+#ifdef WINRT_CROSS_PLATFORM
+static WDCoreApplicationView* get_WDCoreApplicationView() 
+{
+    static ComPtr<WDCoreApplicationView> core_app_view = Make<WDCoreApplicationView>();
+    return core_app_view.Get();
+}
+#endif
+
 INT32 CoreApplicationEra::_abi_get_Id(HSTRING *value)
 {
     #ifndef WINRT_CROSS_PLATFORM
@@ -59,9 +67,10 @@ INT32 CoreApplicationEra::_abi_GetCurrentView(ABI::Windows::ApplicationModel::Co
     #ifndef WINRT_CROSS_PLATFORM
     return m_realCoreApplication->GetCurrentView(value);
     #else
-    OutputDebugStringA("GetCurrentView Stubbed");
-    *value = nullptr;
-    return E_NOTIMPL;
+    OutputDebugStringA("GetCurrentView");
+    *value = get_WDCoreApplicationView();
+    (*value)->AddRef();
+    return S_OK;
     #endif
 }
 
@@ -71,7 +80,23 @@ INT32 CoreApplicationEra::_abi_Run(ABI::Windows::ApplicationModel::Core::IFramew
     FrameworkViewSourceEra *ViewSource = new FrameworkViewSourceEra(viewSource);
     return m_realCoreApplication->Run(ViewSource);
     #else
-    OutputDebugStringA("Run Stubbed");
+    OutputDebugStringA("Run");
+    ComPtr<IFrameworkView> framework_view;
+    HRESULT hr = viewSource->CreateView(&framework_view);
+    
+    if (FAILED(hr)) {
+        OutputDebugStringA("Failed Run _1");
+        return hr;
+    }
+
+    HRESULT hr_1 = framework_view->Initialize(GetAppView());
+    
+    if (FAILED(hr_1)) {
+        OutputDebugStringA("Failed Run _2");
+        return hr_1;
+    } else {
+        OutputDebugStringA("Init Run _2");
+    }
     return E_NOTIMPL;
     #endif
 }
@@ -114,8 +139,13 @@ HRESULT CoreApplicationEra::set_DisableKinectGpuReservation(bool Value)
 
 HRESULT CoreApplicationEra::get_MainView(ABI::Windows::ApplicationModel::Core::ICoreApplicationView **value)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     OutputDebugStringA("MainView Stubbed");
     *value = nullptr;
+    #else
+    *value = get_WDCoreApplicationView();
+    (*value)->AddRef();
+    #endif
     return S_OK;
 }
 
@@ -233,32 +263,32 @@ HRESULT CoreApplicationEra::GetTrustLevel(TrustLevel *trustLevel)
 }
 
 #ifdef WINRT_CROSS_PLATFORM
-HRESULT CoreApplicationView::get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value) 
+HRESULT WDCoreApplicationView::get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value) 
 {
     OutputDebugStringA("CoreWindow Stubbed");
     *value = nullptr;
     return E_NOTIMPL;
 }
 
-HRESULT CoreApplicationView::add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token)
+HRESULT WDCoreApplicationView::add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token)
 {
     OutputDebugStringA("Activated Stubbed");
     token->value = 1;
     return S_OK;
 }
 
-HRESULT CoreApplicationView::remove_Activated(EventRegistrationToken token)
+HRESULT WDCoreApplicationView::remove_Activated(EventRegistrationToken token)
 {
     return S_OK;
 }
 
-HRESULT CoreApplicationView::get_IsMain(boolean* value)
+HRESULT WDCoreApplicationView::get_IsMain(boolean* value)
 {
     *value = true;
     return S_OK;
 }
 
-HRESULT CoreApplicationView::get_IsHosted(boolean* value)
+HRESULT WDCoreApplicationView::get_IsHosted(boolean* value)
 {
     *value = false;
     return S_OK;
