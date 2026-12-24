@@ -7,14 +7,14 @@ WDCoreWindow::WDCoreWindow()
      * @note from:
      * https://learn.microsoft.com/en-us/windows/win32/learnwin32/creating-a-window
      */
-    WNDCLASS wc = { };
+    WNDCLASSW wc = { };
     wc.lpfnWndProc   = DefWindowProcW;
     wc.hInstance     = GetModuleHandleW(nullptr);
     wc.lpszClassName = L"WinDurango";
 
-    RegisterClass(&wc);
+    RegisterClassW(&wc);
 
-    m_hwnd = CreateWindowEx(
+    m_hwnd = CreateWindowExW(
         0,                              // Optional window styles.
         wc.lpszClassName,               // Window class
         L"WinDurango",                  // Window text
