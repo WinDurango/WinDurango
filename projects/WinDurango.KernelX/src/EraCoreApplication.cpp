@@ -7,7 +7,7 @@ static WDCoreApplicationView* get_WDCoreApplicationView()
     return core_app_view.Get();
 }
 
-static ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra() 
+ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra() 
 {
     static CoreWindowEra* core_window = new CoreWindowEra();
     return reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(core_window);

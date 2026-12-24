@@ -1,4 +1,5 @@
-#include "EraCoreApplication.h"
+#include "WDCoreWindow.h"
+#include "EraCoreWindow.h"
 
 #ifdef WINRT_CROSS_PLATFORM
 WDCoreWindow::WDCoreWindow() 
@@ -442,6 +443,42 @@ HRESULT WDCoreDispatcher::GetRuntimeClassName(HSTRING* className)
 }
 
 HRESULT WDCoreDispatcher::GetTrustLevel(TrustLevel* trustLevel) 
+{
+    *trustLevel = BaseTrust;
+    return S_OK;
+}
+
+HRESULT WDCoreWindowStatics::ActivateInstance(IInspectable** instance) 
+{
+    if (!instance) 
+    {
+        return E_POINTER;
+    }
+
+    *instance = nullptr;
+
+    return E_NOTIMPL;
+}
+
+HRESULT WDCoreWindowStatics::GetForCurrentThread(ICoreWindow** instance) 
+{
+    if (!window) 
+    {
+        return E_POINTER;
+    }
+
+    *window = get_CoreWindowEra();
+    (*window)->AddRef();
+
+    return S_OK;
+}
+
+HRESULT WDCoreWindowStatics::GetRuntimeClassName(HSTRING* className)
+{
+    return WindowsCreateString(L"Windows.UI.Core.CoreWindow", 26, className);
+}
+
+HRESULT WDCoreWindowStatics::GetTrustLevel(TrustLevel* trustLevel)
 {
     *trustLevel = BaseTrust;
     return S_OK;

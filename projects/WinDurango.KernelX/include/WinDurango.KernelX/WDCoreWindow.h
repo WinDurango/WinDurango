@@ -87,4 +87,14 @@ public:
 private:
     HWND m_hwnd = nullptr;
 };
+
+class WDCoreWindowStatics : public RuntimeClass<IActivationFactory, ICoreWindowStatic>
+{
+public:
+    HRESULT STDMETHODCALLTYPE ActivateInstance(IInspectable** instance) override;
+    HRESULT STDMETHODCALLTYPE GetForCurrentThread(ICoreWindow** instance) override;
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
+};
 #endif

@@ -77,6 +77,8 @@ public:
 };
 
 #ifdef WINRT_CROSS_PLATFORM
+ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra();
+
 class WDLaunchActivatedEventArgs : public RuntimeClass<IActivatedEventArgs, ILaunchActivatedEventArgs>
 {
 public:

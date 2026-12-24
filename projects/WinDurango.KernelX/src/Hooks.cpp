@@ -380,7 +380,7 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
 
     if (rss == std::string("Windows.UI.Core.CoreWindow"))
     {
-        //#ifndef WINRT_CROSS_PLATFORM
+        #ifndef WINRT_CROSS_PLATFORM
         ComPtr<ICoreWindowStatic> coreWindowStatic;
         HRESULT hr = RoGetActivationFactory(
             Microsoft::WRL::Wrappers::HStringReference::HStringReference(RuntimeClass_Windows_UI_Core_CoreWindow).Get(),
@@ -402,10 +402,9 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         }
 
         return coreWindowStatic.CopyTo(iid, factory);
-        //#else //  This wouldnt work since it needs a real windows CoreWindow, so we need so make our own.
-        //Microsoft::WRL::ComPtr<CoreWindowEra> app = Microsoft::WRL::Make<CoreWindowEra>();
-        //return app.CopyTo(iid, factory);
-        ///#endif
+        #else
+        return Microsoft::WRL::Make<WDCoreWindowStatics>().CopyTo(iid, factory);
+        #endif
     }
 
     if (rss == std::string("Windows.ApplicationModel.Store.CurrentApp"))
