@@ -44,6 +44,7 @@ target_include_directories(WinDurango.KernelX PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include/WinDurango.KernelX/
     ${CMAKE_SOURCE_DIR}/projects/WinDurango.Common/include
     ${CMAKE_SOURCE_DIR}/projects/WinDurango.Implementation.WinRT/include
+    ${CMAKE_SOURCE_DIR}/projects/WinDurango.Implementation.Native/include
     ${DETOURS_INCLUDE_DIRS}
     ${FFMPEG_INCLUDE_DIRS}
 )
