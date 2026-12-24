@@ -352,6 +352,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::DeleteCont
         m_storageDir->createFolder(containerName.c_str())->remove();
     }
     #endif
+    co_return;
 }
 
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDirectories(const wchar_t *storageType,
