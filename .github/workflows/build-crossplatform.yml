@@ -60,7 +60,7 @@ jobs:
       run: |
           New-Item -ItemType Directory -Force -Path build
           cd build
-          cmake .. -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake -DWINRT_USE_CROSS_PLATFORM=ON
+          cmake .. -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-release -DVCPKG_HOST_TRIPLET=x64-windows-release -DWINRT_USE_CROSS_PLATFORM=ON
           cd ../
 
     - name: Save VCPkg packages
