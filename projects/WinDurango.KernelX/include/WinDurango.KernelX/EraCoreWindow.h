@@ -74,11 +74,19 @@ class CoreWindowEra : public ICoreWindowEra
 public:
     ICoreWindow *m_realWindow = nullptr;
 
+    #ifndef WINRT_CROSS_PLATFORM
     CoreWindowEra(CoreWindow *realWind)
     {
         m_realWindow = reinterpret_cast<ICoreWindow*>(realWind);
         InterlockedIncrement(&m_RefCount);
     }
+    #else
+    CoreWindowEra()
+    {
+        //m_realWindow = reinterpret_cast<ICoreWindow*>(realWind);
+        InterlockedIncrement(&m_RefCount);
+    }
+    #endif
 
     HRESULT _abi_get_Bounds(Rect *rect) override;
     HRESULT _abi_get_Dispatcher(ICoreDispatcher **dispatcher) override;
