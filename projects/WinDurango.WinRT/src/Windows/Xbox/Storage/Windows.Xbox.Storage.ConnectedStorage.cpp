@@ -44,7 +44,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
         memcpy(dataBufferData, fileData, fileBuffer.Length());
     }
     #else
-    if (!m_storageDir->dirExists(std::filesystem::path(containerName.c_str())))
+    if (!m_storageDir->dirExists(winrt::to_string(containerName)))
     {
         co_await CreateContainer(containerName);
     }
@@ -56,7 +56,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
         auto fileName = pair.Key();
         auto file = folder->createFile(winrt::to_string(fileName));
         if (file->open()) {
-            auto fileBuffer = file.read();
+            auto fileBuffer = file->read();
             auto dataBuffer = pair.Value();
             if (fileBuffer.size() > dataBuffer.Capacity())
             {
@@ -92,22 +92,33 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
     co_return Data.GetView();
     #else
-    if (!m_storageDir->dirExists(containerName.c_str())) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
+    if (!m_storageDir->dirExists(winrt::to_string(containerName))) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
 
     auto Folder = m_storageDir->createFolder(containerName.c_str());
     auto Data = winrt::single_threaded_map<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>();
 
     for (auto const& Name : blobsToRead)
     {
-        if (!Folder->fileExists(winrt::to_string(name)))
+        if (!Folder->fileExists(winrt::to_string(Name)))
         {
             throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
         }
-        auto Item = co_await Folder.TryGetItemAsync(Name);
-        if (!Item) 
 
-        auto File = Item.as<winrt::Windows::Storage::StorageFile>();
-        Data.Insert(Name, co_await winrt::Windows::Storage::FileIO::ReadBufferAsync(File));
+        auto File = Folder->createFile(Name.c_str());
+        if (!File->open())
+        {
+            throw winrt::hresult_error(E_FAIL);
+        }
+
+        std::string bytes = File->read();
+        File->close();
+
+        uint32_t size = static_cast<uint32_t>(bytes.size());
+        winrt::Windows::Storage::Streams::Buffer buffer(size);
+        buffer.Length(size);
+        memcpy(buffer.data(), bytes.data(), size);
+
+        Data.Insert(Name, buffer);
     }
 
     co_return Data.GetView();
@@ -204,6 +215,7 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
     winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Xbox::Storage::BlobInfo> blobInfoVector = winrt::single_threaded_vector<winrt::Windows::Xbox::Storage::BlobInfo>();
     winrt::hstring s_prefix = blobNamePrefix;
 
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring storagePath { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(parentContainerName.c_str())).c_str() };
 
     if (!co_await DoesFolderExist(storagePath)) 
@@ -228,6 +240,29 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
         blobInfoVector.Append({file.Name(), size});
     }
+    #else
+    if (!m_storageDir->dirExists(winrt::to_string(parentContainerName)))
+    {
+        co_return blobInfoVector.GetView();
+    }
+
+    auto storageFolder = m_storageDir->createFolder(parentContainerName.c_str());
+
+    for (auto file : std::filesystem::directory_iterator(storageFolder->dirpath()))
+    {
+        if (!file.is_regular_file())
+        {
+            continue;
+        }
+
+        if (!file.path().filename().wstring().starts_with(std::wstring_view{ blobNamePrefix }))
+        {
+            continue;
+        }
+
+        blobInfoVector.Append({winrt::hstring{ file.path().filename().wstring() }, static_cast<uint32_t>(file.file_size())});
+    }
+    #endif
 
     co_return blobInfoVector.GetView();
 }
@@ -235,6 +270,8 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Xbox::Storage::ContainerInfo2>> wd::WinRT::ConnectedStorage::GetContainerInfo2Async()
 {
     winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Xbox::Storage::ContainerInfo2> containerInfoVector = winrt::single_threaded_vector<winrt::Windows::Xbox::Storage::ContainerInfo2>();
+
+    OutputDebugStringA("GetContainerInfo2Async Stubbed");
 
     winrt::hstring storagePath = m_storagePath;
     auto storageFolder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(storagePath);
@@ -268,6 +305,8 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Xbox::Storage::ContainerInfo>> wd::WinRT::ConnectedStorage::GetContainerInfoAsync()
 {
     winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Xbox::Storage::ContainerInfo> containerInfoVector = winrt::single_threaded_vector<winrt::Windows::Xbox::Storage::ContainerInfo>();
+
+    OutputDebugStringA("GetContainerInfoAsync Stubbed");
 
     winrt::hstring storagePath = m_storagePath;
     auto storageFolder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(storagePath);
@@ -363,6 +402,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
 
 winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::DoesFolderExist(winrt::hstring path)
 {
+    OutputDebugStringA("DoesFolderExist Stubbed");
     try
     {
         std::wstring Path = std::filesystem::path(path.c_str()).make_preferred().native();
@@ -382,6 +422,7 @@ winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::D
 
 winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::DoesFileExist(winrt::Windows::Storage::StorageFolder folder, winrt::hstring path)
 {
+    OutputDebugStringA("DoesFileExist Stubbed");
     try
     {
         co_await folder.GetFileAsync(path);
