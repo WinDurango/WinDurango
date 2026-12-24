@@ -263,7 +263,7 @@ void D3D11ComputeContextX<ABI>::GpuSendPipelinedEvent(gfx::D3D11X_GPU_PIPELINED_
 template<abi_t ABI>
 void D3D11ComputeContextX<ABI>::SetComputeShaderLimits(const gfx::D3D11X_COMPUTE_SHADER_LIMITS* a1)
 {
-    IMPLEMENT_STUB();
+
 }
 
 template<abi_t ABI>

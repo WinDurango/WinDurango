@@ -4594,7 +4594,7 @@ void D3D11DeviceContextX<ABI>::SetGraphicsShaderLimits(gfx::D3D11X_GRAPHICS_SHAD
 template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::SetComputeShaderLimits(gfx::D3D11X_COMPUTE_SHADER_LIMITS const *pShaderLimits)
 {
-    IMPLEMENT_STUB();
+
 }
 
 template <abi_t ABI>

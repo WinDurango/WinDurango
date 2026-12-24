@@ -1627,7 +1627,7 @@ void D3D11DrawBundlesContext<ABI>::SetGraphicsShaderLimits(gfx::D3D11X_GRAPHICS_
 template <abi_t ABI>
 void D3D11DrawBundlesContext<ABI>::SetComputeShaderLimits(gfx::D3D11X_COMPUTE_SHADER_LIMITS const *pShaderLimits)
 {
-    IMPLEMENT_STUB();
+
 }
 
 template <abi_t ABI>

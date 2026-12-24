@@ -126,8 +126,7 @@ HRESULT DXGIAdapter1<ABI>::CheckInterfaceSupport(_GUID const &InterfaceName, LAR
 //
 template <abi_t ABI> HRESULT DXGIAdapter1<ABI>::GetDesc1(DXGI_ADAPTER_DESC1 *pDesc)
 {
-    IMPLEMENT_STUB();
-    return E_NOTIMPL;
+    return m_pFunction->GetDesc1(pDesc);
 }
 
 #undef ABI_INTERFACE
