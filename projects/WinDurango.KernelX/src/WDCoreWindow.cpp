@@ -462,13 +462,13 @@ HRESULT WDCoreWindowStatics::ActivateInstance(IInspectable** instance)
 
 HRESULT WDCoreWindowStatics::GetForCurrentThread(ICoreWindow** instance) 
 {
-    if (!window) 
+    if (!instance) 
     {
         return E_POINTER;
     }
 
-    *window = get_CoreWindowEra();
-    (*window)->AddRef();
+    *instance = get_CoreWindowEra();
+    (*instance)->AddRef();
 
     return S_OK;
 }

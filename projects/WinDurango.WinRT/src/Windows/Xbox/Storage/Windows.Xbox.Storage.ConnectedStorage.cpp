@@ -4,6 +4,7 @@
 winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateContainer(winrt::hstring name) const
 {
     winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(name.c_str())).c_str() };
+    
     if (!co_await DoesFolderExist(l_path))
     {
         auto folder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(m_storagePath);
