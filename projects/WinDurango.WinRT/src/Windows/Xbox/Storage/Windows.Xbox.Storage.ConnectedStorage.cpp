@@ -49,12 +49,12 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
         co_await CreateContainer(containerName);
     }
 
-    auto folder = m_storageDir->createFolder(std::filesystem::path(containerName.c_str()));
+    auto folder = m_storageDir->openFolder(std::filesystem::path(containerName.c_str()));
 
     for (auto const &pair : data)
     {
         auto fileName = pair.Key();
-        auto file = folder->createFile(winrt::to_string(fileName));
+        auto file = folder->openFile(winrt::to_string(fileName));
         if (file->open()) {
             auto fileBuffer = file->read();
             auto dataBuffer = pair.Value();
@@ -94,7 +94,7 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
     #else
     if (!m_storageDir->dirExists(winrt::to_string(containerName))) throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
 
-    auto Folder = m_storageDir->createFolder(containerName.c_str());
+    auto Folder = m_storageDir->openFolder(containerName.c_str());
     auto Data = winrt::single_threaded_map<winrt::hstring, winrt::Windows::Storage::Streams::IBuffer>();
 
     for (auto const& Name : blobsToRead)
@@ -104,7 +104,7 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
             throw winrt::hresult_error(0x80830008); //E_GS_BLOB_NOT_FOUND
         }
 
-        auto File = Folder->createFile(Name.c_str());
+        auto File = Folder->openFile(Name.c_str());
         if (!File->open())
         {
             throw winrt::hresult_error(E_FAIL);
@@ -165,7 +165,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(win
     #else
     co_await CreateContainer(containerName);
 
-    auto m_cont_folder = m_storageDir->createFolder(containerName.c_str());
+    auto m_cont_folder = m_storageDir->openFolder(containerName.c_str());
 
     if (!m_cont_folder) 
     {
@@ -246,7 +246,7 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
         co_return blobInfoVector.GetView();
     }
 
-    auto storageFolder = m_storageDir->createFolder(parentContainerName.c_str());
+    auto storageFolder = m_storageDir->openFolder(parentContainerName.c_str());
 
     for (auto file : std::filesystem::directory_iterator(storageFolder->dirpath()))
     {
@@ -349,7 +349,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::DeleteCont
     #else
     if (m_storageDir->dirExists(winrt::to_string(containerName)))
     {
-        m_storageDir->createFolder(containerName.c_str())->remove();
+        m_storageDir->openFolder(containerName.c_str())->remove();
     }
     #endif
     co_return;
@@ -386,18 +386,31 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
 
     storagePath = folderPath;
     #else
+    winrt::hstring packageName = ObtainPackageName();
+    if (packageName.empty())
+    {
+        co_return;
+    }
+
     std::shared_ptr<wd::common::interfaces::storage::Directory> root = wd::common::WinDurango::GetInstance()->rootDir;
     if (!root) 
     {
         co_return;
     }
 
-    auto storage_path_fold = root->createFolder(storageType);
-
-    if (storage_path_fold)
+    if (!root->dirExists("WinDurango"))
     {
-        storagePath = storage_path_fold->dirpath().c_str();
+        root->createFolder("WinDurango");
     }
+
+    std::shared_ptr<wd::common::interfaces::storage::Directory> wd_folder = root->openFolder("WinDurango");
+
+    if (!wd_folder->dirExists(winrt::to_string(storageType)))
+    {
+        wd_folder->createFolder(winrt::to_string(storageType));
+    }
+
+    storagePath = wd_folder.path().native();
     #endif
 }
 
