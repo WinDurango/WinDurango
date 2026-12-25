@@ -38,7 +38,7 @@ public:
     HRESULT STDMETHODCALLTYPE GetArray(IJsonArray** value) override;
     HRESULT STDMETHODCALLTYPE GetObject(IJsonObject** value) override;
 
-    HRESULT STDMETHODCALLTYPE Lookup(HSTRING key, IJsonObject** value) override;
+    HRESULT STDMETHODCALLTYPE Lookup(HSTRING key, IJsonValue** value) override;
     HRESULT STDMETHODCALLTYPE get_Size(uint32_t* value) override;
     HRESULT STDMETHODCALLTYPE HasKey(HSTRING key, boolean* value) override;
     HRESULT STDMETHODCALLTYPE GetView(__FIMapView_2_HSTRING_Windows__CData__CJson__CIJsonValue** value) override;
