@@ -202,7 +202,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(win
     {
         for (auto const& blobName : blobsToDelete)
         {
-            std::filesystem::remove(m_cont_folder->dirpath() / blobName.c_str());
+            std::filesystem::remove(m_cont_folder->path() / blobName.c_str());
         }
     }
     #endif
@@ -410,7 +410,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
         wd_folder->createFolder(winrt::to_string(storageType));
     }
 
-    storagePath = wd_folder.path().native();
+    storagePath = wd_folder->path().native();
     #endif
 }
 
