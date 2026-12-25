@@ -3,8 +3,8 @@
 #ifdef WINRT_CROSS_PLATFORM
 HRESULT WDJsonObject::GetNamedValue(HSTRING name, IJsonValue** value)
 {
-    OutputDebugStringA("GetNamedValue stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("GetNamedValue");
+    return Lookup(name, value);
 }
 
 HRESULT WDJsonObject::SetNamedValue(HSTRING name, IJsonValue* value)
@@ -87,8 +87,22 @@ HRESULT WDJsonObject::GetObject(IJsonObject** value)
 
 HRESULT WDJsonObject::Lookup(HSTRING key, IJsonValue** value)
 {
-    OutputDebugStringA("Lookup stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("Lookup");
+    if (!value_1)
+    {
+        return E_POINTER;
+    }
+
+    *value = nullptr;
+
+    auto iterator = m_values.find(WindowsGetStringRawBuffer(key, nullptr));
+
+    if (iterator == m_values.end()) 
+    {
+        return E_BOUNDS;
+    }
+
+    return iterator->second.CopyTo(value);
 }
 
 HRESULT WDJsonObject::get_Size(uint32_t* value)
@@ -111,8 +125,15 @@ HRESULT WDJsonObject::GetView(__FIMapView_2_HSTRING_Windows__CData__CJson__CIJso
 
 HRESULT WDJsonObject::Insert(HSTRING key, IJsonValue* value, boolean* value_1)
 {
-    OutputDebugStringA("Insert stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("Insert");
+    if (!value_1)
+    {
+        return E_POINTER;
+    }
+
+    auto result = m_values.insert_or_assign(WindowsGetStringRawBuffer(key, nullptr), value);
+    *value_1 = !result.second;
+    return S_OK;
 }
 
 HRESULT WDJsonObject::Remove(HSTRING key)

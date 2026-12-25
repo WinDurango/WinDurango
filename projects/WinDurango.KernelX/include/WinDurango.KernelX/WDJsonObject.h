@@ -48,6 +48,8 @@ public:
 
     HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
     HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
+private:
+    std::map<std::wstring, ComPtr<IJsonValue>> m_values;
 };
 
 class WDJsonObjectStatics : public RuntimeClass<RuntimeClassFlags<WinRtClassicComMix>, IActivationFactory>
