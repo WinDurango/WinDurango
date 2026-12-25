@@ -163,14 +163,14 @@ std::vector<std::shared_ptr<wd::common::interfaces::storage::File>> wd::impl::wi
     {
         for (const auto& file : dir.GetFilesAsync().get())
         {
-            auto file = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTFile>(m_path / item.Name().c_str());
+            auto file = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTFile>(m_path / file.Name().c_str());
 
             if (!file->open())
             {
                 continue;
             }
 
-            result.push_back(result);
+            result.push_back(file);
         }
         
         return result;
@@ -196,7 +196,7 @@ std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> wd::imp
     {
         for (const auto& file : dir.GetFoldersAsync().get())
         {
-            auto folder = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(m_path / item.Name().c_str());
+            auto folder = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(m_path / file.Name().c_str());
         
             if (!folder->open())
             {
@@ -210,7 +210,7 @@ std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> wd::imp
     }
     catch (const hresult_error &ex)
     {
-        result.clear():
+        result.clear();
         return result;
     }
     
