@@ -262,7 +262,7 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
             continue;
         }
 
-        blobInfoVector.Append({winrt::hstring{ file.path().filename().wstring() }, static_cast<uint32_t>(file_size)});
+        blobInfoVector.Append({winrt::hstring{ file->path().filename().wstring() }, static_cast<uint32_t>(file_size)});
     }
     #endif
 
