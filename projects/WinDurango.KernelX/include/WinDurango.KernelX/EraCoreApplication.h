@@ -4,6 +4,7 @@
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <wrl.h>
+#include <objidl.h>
 #include "EraCoreWindow.h"
 #include "WinDurango.h"
 
@@ -77,6 +78,9 @@ public:
 };
 
 #ifdef WINRT_CROSS_PLATFORM
+static decltype(&CoGetObjectContext) TrueCoGetObjectContext = nullptr;
+
+static HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** ppv);
 ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra();
 
 class WDLaunchActivatedEventArgs : public RuntimeClass<IActivatedEventArgs, ILaunchActivatedEventArgs>
@@ -109,6 +113,16 @@ public:
      * @note I think Im supposed to use a ComPtr, which I think is like shared_ptrs? idk
      */
     ComPtr<__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs> m_activated;
+};
+
+/**
+ * @note Docs:
+ * https://learn.microsoft.com/en-us/windows/win32/api/ctxtcall/nf-ctxtcall-icontextcallback-contextcallback
+ */
+class WDContextCallback : public RuntimeClass<RuntimeClassFlags<ClassicCom>, IContextCallback>
+{
+public:
+    HRESULT STDMETHODCALLTYPE ContextCallback(PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk) override;
 };
 #endif
 

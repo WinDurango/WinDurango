@@ -3,6 +3,7 @@
 #include "Logan.h"
 #include "ForzaThreadHook.h"
 #include "D3D11Peggle2Hook.h"
+#include "EraCoreApplication.h"
 #include <intrin.h>
 
 static DWORD ReasonForCall = 0;
@@ -147,6 +148,11 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         DetourAttach(&reinterpret_cast<PVOID&>(TrueReadFile), EraReadFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueWriteFile), EraWriteFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueGetProcAddress), EraGetProcAddress);
+        #ifdef WINRT_CROSS_PLATFORM
+        TrueCoGetObjectContext = reinterpret_cast<decltype(&CoGetObjectContext)>(
+            GetProcAddress(GetModuleHandleW(L"combase.dll"), "CoGetObjectContext"));
+        DetourAttach(&reinterpret_cast<PVOID&>(TrueCoGetObjectContext), WDCoGetObjectContext);
+        #endif
         DetourTransactionCommit();
     }
     else if (ReasonForCall == DLL_PROCESS_DETACH || ReasonForCall == DLL_THREAD_DETACH)
