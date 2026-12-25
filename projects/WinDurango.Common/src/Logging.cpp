@@ -11,7 +11,7 @@ void wd::common::Logging::Initialize()
     {
         pFile->open();
         auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
-        auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(pFile->fullfilepath().string(), true);
+        auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(pFile->absolute_path().string(), true);
 
         console_sink->set_pattern("[%n] [%H:%M:%S] [thread %t] - %^%l%$: %v");
         file_sink->set_pattern("[%n] [%H:%M:%S] [thread %t] - %^%l%$: %v");
@@ -21,7 +21,7 @@ void wd::common::Logging::Initialize()
 
         log["WinDurango"] = logg;
         log["WinDurango"]->set_pattern("[%n] [%H:%M:%S] [thread %t] - %^%l%$: %v");
-        log["WinDurango"]->info("Setting Log File: {}", pFile->fullfilepath().string());
+        log["WinDurango"]->info("Setting Log File: {}", pFile->absolute_path().string());
         log["WinDurango"]->flush_on(spdlog::level::info);
         isInitialized = true;
     }
@@ -49,7 +49,7 @@ void wd::common::Logging::AddLogger(std::string codespace)
     try
     {
         auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
-        auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(pFile->fullfilepath().string(), true);
+        auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(pFile->absolute_path().string(), true);
 
         console_sink->set_pattern("[%n] [%H:%M:%S] [thread %t] - %^%l%$: %v");
         file_sink->set_pattern("[%n] [%H:%M:%S] [thread %t] - %^%l%$: %v");
