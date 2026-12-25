@@ -85,7 +85,7 @@ HRESULT WDJsonObject::GetObject(IJsonObject** value)
     return E_NOTIMPL;
 }
 
-HRESULT WDJsonObject::Lookup(HSTRING key, IJsonObject** value)
+HRESULT WDJsonObject::Lookup(HSTRING key, IJsonValue** value)
 {
     OutputDebugStringA("Lookup stubbed");
     return E_NOTIMPL;
