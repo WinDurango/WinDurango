@@ -42,7 +42,7 @@ namespace wd::common
             WinDurangoRoot = rootDir->createFolder("WinDurango");
             if (!WinDurangoRoot || !WinDurangoRoot->open())
             {
-                std::cout << "[WinDurango::Common] Failed to create Folder\n";
+                std::cout << "[WinDurango::Common] Failed to create Folder" << (WinDurangoRoot ? WinDurangoRoot->path().string() : "unk") << "\n";
                 return;
             }
             WinDurangoRoot->open();
