@@ -17,10 +17,12 @@ decltype(&CoGetObjectContext) TrueCoGetObjectContext = nullptr;
 
 HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** Ppv)
 {
+    OutputDebugStringA("WDCoGetObjectContext 2");
     if (riid == __uuidof(IContextCallback))
     {
         return Make<WDContextCallback>().CopyTo(riid, Ppv);
     }
+    OutputDebugStringA("WDCoGetObjectContext 3");
 
     return TrueCoGetObjectContext(riid, Ppv);
 }

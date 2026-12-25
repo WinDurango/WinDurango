@@ -149,9 +149,11 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         DetourAttach(&reinterpret_cast<PVOID&>(TrueWriteFile), EraWriteFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueGetProcAddress), EraGetProcAddress);
         #ifdef WINRT_CROSS_PLATFORM
-        TrueCoGetObjectContext = reinterpret_cast<decltype(&CoGetObjectContext)>(
-            GetProcAddress(GetModuleHandleW(L"combase.dll"), "CoGetObjectContext"));
-        DetourAttach(&reinterpret_cast<PVOID&>(TrueCoGetObjectContext), WDCoGetObjectContext);
+        OutputDebugStringA("WDCoGetObjectContext");
+        HMODULE hCombase;
+        hCombase = LoadLibraryW(L"combase.dll");
+        reinterpret_cast<PVOID&>(TrueCoGetObjectContext) = GetProcAddress(hCombase, "CoGetObjectContext");
+        DetourAttach(reinterpret_cast<PVOID*>(&TrueCoGetObjectContext), &WDCoGetObjectContext);
         #endif
         DetourTransactionCommit();
     }
