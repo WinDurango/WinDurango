@@ -4,7 +4,7 @@
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <wrl.h>
-#include <objidl.h>
+#include <ctxtcall.h>
 #include "EraCoreWindow.h"
 #include "WinDurango.h"
 
@@ -78,9 +78,9 @@ public:
 };
 
 #ifdef WINRT_CROSS_PLATFORM
-static decltype(&CoGetObjectContext) TrueCoGetObjectContext = nullptr;
+extern decltype(&CoGetObjectContext) TrueCoGetObjectContext;
 
-static HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** ppv);
+HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** ppv);
 ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra();
 
 class WDLaunchActivatedEventArgs : public RuntimeClass<IActivatedEventArgs, ILaunchActivatedEventArgs>

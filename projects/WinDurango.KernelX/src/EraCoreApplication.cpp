@@ -13,6 +13,8 @@ ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra()
     return reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(core_window);
 }
 
+decltype(&CoGetObjectContext) TrueCoGetObjectContext = nullptr;
+
 HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** Ppv)
 {
     if (riid == __uuidof(IContextCallback))
