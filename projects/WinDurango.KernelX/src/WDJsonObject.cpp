@@ -88,7 +88,7 @@ HRESULT WDJsonObject::GetObject(IJsonObject** value)
 HRESULT WDJsonObject::Lookup(HSTRING key, IJsonValue** value)
 {
     OutputDebugStringA("Lookup");
-    if (!value_1)
+    if (!value)
     {
         return E_POINTER;
     }
