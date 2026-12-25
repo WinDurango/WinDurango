@@ -250,13 +250,13 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
     for (const auto& file : storageFolder->files())
     {
-        if (!blob->path().filename().wstring().starts_with(std::wstring_view{ blobNamePrefix }))
+        if (!file->path().filename().wstring().starts_with(std::wstring_view{ blobNamePrefix }))
         {
             continue;
         }
 
         std::error_code ec;
-        std::uintmax_t file_size = std::filesystem::file_size(blob->absolute_path(), ec);
+        std::uintmax_t file_size = std::filesystem::file_size(file->absolute_path(), ec);
         if (ec)
         {
             continue;
