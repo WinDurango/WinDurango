@@ -5,6 +5,7 @@
 #include <winternl.h>
 #include "EraCoreApplication.h"
 #include <Psapi.h>
+#include <algorithm>
 
 EXTERN_C CONSOLE_TYPE __stdcall GetConsoleType()
 {
@@ -643,7 +644,7 @@ EXTERN_C PVOID __stdcall XMemAllocDefault(SIZE_T dwSize, ULONGLONG dwAttributes)
         return EraVirtualAlloc(nullptr, dwSize, flAllocationType, PAGE_READWRITE);
     }
 
-    void *ptr = _aligned_malloc(dwSize, 1ULL << max(4, attr.s.dwAlignment));
+    void *ptr = _aligned_malloc(dwSize, 1ULL << std::max<size_t>(4, attr.s.dwAlignment));
 
     if (ptr)
         memset(ptr, 0, dwSize);

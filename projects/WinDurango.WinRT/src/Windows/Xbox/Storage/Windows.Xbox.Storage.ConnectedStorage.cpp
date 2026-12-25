@@ -248,19 +248,21 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
     auto storageFolder = m_storageDir->openFolder(parentContainerName.c_str());
 
-    for (auto file : std::filesystem::directory_iterator(storageFolder->dirpath()))
+    for (const auto& file : storageFolder->files())
     {
-        if (!file.is_regular_file())
+        if (!blob->path().filename().wstring().starts_with(std::wstring_view{ blobNamePrefix }))
         {
             continue;
         }
 
-        if (!file.path().filename().wstring().starts_with(std::wstring_view{ blobNamePrefix }))
+        std::error_code ec;
+        std::uintmax_t file_size = std::filesystem::file_size(blob->absolute_path(), ec);
+        if (ec)
         {
             continue;
         }
 
-        blobInfoVector.Append({winrt::hstring{ file.path().filename().wstring() }, static_cast<uint32_t>(file.file_size())});
+        blobInfoVector.Append({winrt::hstring{ file.path().filename().wstring() }, static_cast<uint32_t>(file_size)});
     }
     #endif
 
