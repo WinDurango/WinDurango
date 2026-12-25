@@ -45,8 +45,13 @@ HRESULT WDJsonObject::GetNamedBoolean(HSTRING name, boolean* value)
 
 HRESULT WDJsonObject::get_ValueType(JsonValueType* value)
 {
-    OutputDebugStringA("get_ValueType stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("get_ValueType");
+    if (!value) 
+    {
+        return E_POINTER;
+    }
+    *value = JsonValueType_Object;
+    return S_OK;
 }
 
 HRESULT WDJsonObject::Stringify(HSTRING* value)
