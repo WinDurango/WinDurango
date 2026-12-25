@@ -14,6 +14,8 @@ find_path(FFMPEG_INCLUDE_DIRS "libavcodec/avcodec.h" REQUIRED)
 find_library(AVCODEC_LIBRARY avcodec REQUIRED)
 find_library(AVUTIL_LIBRARY avutil REQUIRED)
 
+find_package(nlohmann_json CONFIG REQUIRED)
+
 set(FILES
     src/kernelx.cpp
     src/dllmain.cpp
@@ -33,6 +35,7 @@ target_link_libraries(WinDurango.KernelX PRIVATE
     ${DETOURS_LIBRARY}
     ${AVCODEC_LIBRARY}
     ${AVUTIL_LIBRARY}
+    nlohmann_json::nlohmann_json
 )
 
 target_link_options(WinDurango.KernelX

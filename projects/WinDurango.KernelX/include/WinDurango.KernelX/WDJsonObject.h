@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <wrl.h>
 #include <CoreWindow.h>
+#include <nlohmann/json.hpp>
 
 using namespace Microsoft::WRL;
 using namespace ABI::Windows::Foundation;

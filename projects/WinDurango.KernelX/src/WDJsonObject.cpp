@@ -51,8 +51,92 @@ HRESULT WDJsonObject::get_ValueType(JsonValueType* value)
 
 HRESULT WDJsonObject::Stringify(HSTRING* value)
 {
-    OutputDebugStringA("Stringify stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("Stringify");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    nlohmann::json result = nlohmann::json::object();
+
+    for (const auto& [key, item] : m_values) 
+    {
+        if (!item) 
+        {
+            continue;
+        }
+
+        JsonValueType type;
+        HRESULT hr = item->get_ValueType(&type);
+
+        if (FAILED(hr))
+        {
+            return hr;
+        }
+
+        nlohmann::json& out = result[winrt::to_string(key)];
+
+        if (type == JsonValueType_Boolean)
+        {
+            boolean val = false;
+            hr = item->GetBoolean(&val);
+
+            if (FAILED(hr))
+            {
+                return hr;
+            }
+
+            out = (val != 0);
+        }
+        else if (type == JsonValueType_Number)
+        {
+            double val = 0;
+            hr = item->GetNumber(&val);
+
+            if (FAILED(hr))
+            {
+                return hr;
+            }
+
+            out = val;
+        }
+        else if (type == JsonValueType_String)
+        {
+            HSTRING val;
+            hr = item->GetString(&val);
+
+            if (FAILED(hr))
+            {
+                return hr;
+            }
+
+            std::string text = winrt::to_string(WindowsGetStringRawBuffer(val, nullptr));
+            WindowsDeleteString(val);
+
+            out = text;
+        }
+        else if (type != JsonValueType_Null)
+        {
+            HSTRING val;
+            hr = item->Stringify(&val);
+
+            if (FAILED(hr))
+            {
+                return hr;
+            }
+
+            std::string text = winrt::to_string(WindowsGetStringRawBuffer(val, nullptr));
+            WindowsDeleteString(val);
+
+            if (nlohmann::json::accept(text))
+            {
+                out = nlohmann::json::parse(text);
+            }
+        }
+    }
+
+    winrt::hstring h_result = winrt::to_hstring(result.dump());
+    return WindowsCreateString(h_result.c_str(), h_result.size(), value);
 }
 
 HRESULT WDJsonObject::GetString(HSTRING* value)
