@@ -17,6 +17,7 @@
 #include "EraCoreWindow.h"
 #include "EraCoreApplication.h"
 #include "EraNetworking.h"
+#include "WDJsonObject.h"
 #include <threads.h>
 
 using namespace Microsoft::WRL;

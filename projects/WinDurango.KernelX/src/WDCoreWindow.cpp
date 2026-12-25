@@ -472,6 +472,7 @@ HRESULT WDCoreDispatcher::GetTrustLevel(TrustLevel* trustLevel)
 
 HRESULT WDCoreWindowStatics::ActivateInstance(IInspectable** instance) 
 {
+    OutputDebugStringA("ActivateInstance stubbed");
     if (!instance) 
     {
         return E_POINTER;

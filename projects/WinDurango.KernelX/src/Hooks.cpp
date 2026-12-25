@@ -472,6 +472,13 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         return S_OK;
     }
 
+    #ifdef WINRT_CROSS_PLATFORM
+    if (rss == std::string("Windows.Data.Json.JsonObject"))
+    {
+        return Microsoft::WRL::Make<WDJsonObjectStatics>().CopyTo(iid, factory);
+    }
+    #endif
+
     for (auto pfn : g_RoEntryPoints)
     {
         ComPtr<IActivationFactory> temp;
