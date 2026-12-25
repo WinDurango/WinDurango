@@ -5,6 +5,7 @@
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <windows.h>
 #include <wrl.h>
+#include <CoreWindow.h>
 
 using namespace Microsoft::WRL;
 using namespace ABI::Windows::Foundation;
@@ -24,7 +25,11 @@ public:
     HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
 };
 
-class WDCoreWindow : public RuntimeClass<ICoreWindow>
+/**
+ * @note I couldnt find ICoreWindowInterop, so I just had to use these docs
+ * https://learn.microsoft.com/en-us/windows/win32/api/corewindow/nn-corewindow-icorewindowinterop
+ */
+class WDCoreWindow : public RuntimeClass<RuntimeClassFlags<WinRtClassicComMix>, ICoreWindow, ICoreWindowInterop>
 {
 public:
     WDCoreWindow();
@@ -81,6 +86,9 @@ public:
     HRESULT STDMETHODCALLTYPE remove_SizeChanged(EventRegistrationToken token) override;
     HRESULT STDMETHODCALLTYPE add_VisibilityChanged(ITypedEventHandler<CoreWindow*, VisibilityChangedEventArgs*>* handler, EventRegistrationToken* token) override;
     HRESULT STDMETHODCALLTYPE remove_VisibilityChanged(EventRegistrationToken token) override;
+
+    HRESULT STDMETHODCALLTYPE get_WindowHandle(HWND* hwnd) override;
+    HRESULT STDMETHODCALLTYPE put_MessageHandled(boolean value) override;
 
     HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
     HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;

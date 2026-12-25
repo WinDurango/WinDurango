@@ -376,6 +376,28 @@ HRESULT WDCoreWindow::remove_VisibilityChanged(EventRegistrationToken token)
     return S_OK;
 }
 
+HRESULT WDCoreWindow::get_WindowHandle(HWND* hwnd) 
+{
+    if (!hwnd) 
+    {
+        return E_POINTER;
+    }
+    
+    if (!m_hwnd)
+    {
+        return E_FAIL;
+    }
+
+    *hwnd = m_hwnd;
+    return S_OK;
+}
+
+HRESULT WDCoreWindow::put_MessageHandled(boolean value) 
+{
+    OutputDebugStringA("put_MessageHandled stubbed");
+    return S_OK;
+}
+
 HRESULT WDCoreWindow::GetRuntimeClassName(HSTRING* className) 
 {
     return WindowsCreateString(L"Windows.UI.Core.CoreWindow", 26, className);
