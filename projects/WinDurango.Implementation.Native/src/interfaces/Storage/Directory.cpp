@@ -9,7 +9,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
 {
     if (m_init)
     {
-        return false;
+        return true;
     }
 
     try
@@ -69,10 +69,13 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfa
         std::shared_ptr<wd::impl::native::interfaces::storage::NativeFile> fileRT =
             std::make_shared<wd::impl::native::interfaces::storage::NativeFile>(m_path / targetPath);
         
-        /**
-         * @todo Dont create if it already exists
-         */
-        if (!fileRT->create()) {
+        if (!fileRT->create()) 
+        {
+            return nullptr;
+        }
+        
+        if (!fileRT->open()) 
+        {
             return nullptr;
         }
 
@@ -104,7 +107,10 @@ std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::in
         std::shared_ptr<wd::impl::native::interfaces::storage::NativeDirectory> folderRT =
             std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>(m_path / targetPath);
         
-        if (!folderRT->open()) return nullptr;
+        if (!folderRT->open()) 
+        {
+            return nullptr;
+        }
 
         return folderRT;
     }
@@ -114,7 +120,125 @@ std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::in
     }
 }
 
-std::filesystem::path wd::impl::native::interfaces::storage::NativeDirectory::dirpath()
+std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::native::interfaces::storage::NativeDirectory::openFile(
+    std::filesystem::path targetPath)
+{
+    if (!m_init)
+    {
+        return nullptr;
+    }
+    try
+    {
+        std::shared_ptr<wd::impl::native::interfaces::storage::NativeFile> fileRT =
+            std::make_shared<wd::impl::native::interfaces::storage::NativeFile>(m_path / targetPath);
+        
+        if (!fileRT->open()) 
+        {
+            return nullptr;
+        }
+
+        return fileRT;
+    }
+    catch (...)
+    {
+        return nullptr;
+    }
+}
+
+std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::interfaces::storage::NativeDirectory::
+    openFolder(std::filesystem::path targetPath)
+{
+    if (!m_init)
+    {
+        return nullptr;
+    }
+    try
+    {
+        std::shared_ptr<wd::impl::native::interfaces::storage::NativeDirectory> folderRT =
+            std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>(m_path / targetPath);
+        
+        if (!folderRT->open()) 
+        {
+            return nullptr;
+        }
+
+        return folderRT;
+    }
+    catch (...)
+    {
+        return nullptr;
+    }
+}
+
+std::vector<std::shared_ptr<wd::common::interfaces::storage::File>> wd::impl::native::interfaces::storage::NativeDirectory::files() 
+{
+    if (!m_init)
+    {
+        return {};
+    }
+    try
+    {
+        std::vector<std::shared_ptr<wd::common::interfaces::storage::File>> files;
+
+        for (const auto& entry : std::filesystem::directory_iterator(m_path))
+        {
+            if (entry.is_regular_file())
+            {
+                std::shared_ptr<wd::impl::native::interfaces::storage::NativeFile> fileRT =
+                    std::make_shared<wd::impl::native::interfaces::storage::NativeFile>(m_path / entry);
+                
+                if (!fileRT->open())
+                {
+                    continue;
+                }
+                
+                files.push_back(fileRT);
+            }
+        }
+
+        return files;
+    }
+    catch (...)
+    {
+        return {};
+    }
+}
+
+std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> wd::impl::native::interfaces::storage::NativeDirectory::folders()
+{
+    if (!m_init)
+    {
+        return {};
+    }
+    try
+    {
+        std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> folders;
+
+        for (const auto& entry : std::filesystem::directory_iterator(m_path))
+        {
+            if (entry.is_directory())
+            {
+                std::shared_ptr<wd::impl::native::interfaces::storage::NativeDirectory> folderRT =
+                    std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>(m_path / entry);
+                
+                if (!folderRT->open())
+                {
+                    continue;
+                }
+                
+                folders.push_back(folderRT);
+            }
+        }
+
+        return folders;
+    }
+    catch (...)
+    {
+        return {};
+    }
+}
+
+std::filesystem::path wd::impl::native::interfaces::storage::NativeDirectory::path()
 {
     return m_path;
 }
@@ -293,4 +417,77 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::fileExists(std::str
         return false;
     }
     return false;
+}
+
+std::string wd::impl::native::interfaces::storage::NativeDirectory::name() 
+{
+    if (!m_init)
+    {
+        return "";
+    }
+    return m_path.filename().string();
+}
+
+std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::native::interfaces::storage::NativeDirectory::parent()
+{
+    if (!m_init)
+    {
+        return nullptr;
+    }
+    return openFolder(m_path.parent_path());
+}
+
+bool wd::impl::native::interfaces::storage::NativeDirectory::exists()
+{
+    if (!m_init)
+    {
+        return false;
+    }
+    try
+    {
+        std::error_code ec;
+        return std::filesystem::is_directory(m_path, ec);
+    }
+    catch (...)
+    {
+        return false;
+    }
+    return false;
+}
+
+bool wd::impl::native::interfaces::storage::NativeDirectory::isEmpty() 
+{
+    if (!m_init)
+    {
+        return false;
+    }
+    try
+    {
+        std::error_code ec;
+        bool empty = std::filesystem::is_empty(m_path, ec);
+        
+        return !ec && empty;
+    }
+    catch (...)
+    {
+        return false;
+    }
+    return false;
+}
+
+std::filesystem::file_time_type wd::impl::native::interfaces::storage::NativeDirectory::lastModified() 
+{
+    if (!m_init)
+    {
+        return std::filesystem::file_time_type::min();
+    }
+    try
+    {
+        return std::filesystem::last_write_time(m_path);
+    }
+    catch (...)
+    {
+        return std::filesystem::file_time_type::min();
+    }
+    return std::filesystem::file_time_type::min();
 }

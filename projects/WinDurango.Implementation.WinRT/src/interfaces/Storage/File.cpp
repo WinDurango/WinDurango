@@ -6,13 +6,13 @@ namespace wd::impl::winrt::interfaces::storage
     {
         if (file != nullptr)
         {
-            return false;
+            return true;
         }
         try
         {
             StorageFolder sf = ApplicationData::Current().LocalFolder();
 
-            for (const auto &part : path.parent_path())
+            for (const auto &part : m_path.parent_path())
             {
                 hstring partStr = hstring(part.wstring());
                 sf = sf.GetFolderAsync(partStr).get();
@@ -22,12 +22,13 @@ namespace wd::impl::winrt::interfaces::storage
                 return false;
             }
 
-            StorageFile npFile = sf.GetFileAsync(hstring(path.filename().wstring())).get();
+            StorageFile npFile = sf.GetFileAsync(hstring(m_path.filename().wstring())).get();
             file = npFile;
             if (!npFile)
             {
                 return false;
             }
+            return true;
         }
         catch (const hresult_error &ex)
         {
@@ -46,7 +47,7 @@ namespace wd::impl::winrt::interfaces::storage
         {
             StorageFolder sf = ApplicationData::Current().LocalFolder();
 
-            for (const auto &part : path.parent_path())
+            for (const auto &part : m_path.parent_path())
             {
                 hstring partStr = hstring(part.wstring());
                 sf = sf.GetFolderAsync(partStr).get();
@@ -56,7 +57,7 @@ namespace wd::impl::winrt::interfaces::storage
                 return false;
             }
 
-            file = sf.CreateFileAsync(hstring(path.filename().wstring()), CreationCollisionOption::OpenIfExists).get();
+            file = sf.CreateFileAsync(hstring(m_path.filename().wstring()), CreationCollisionOption::OpenIfExists).get();
             if (!file)
             {
                 return false;
@@ -113,20 +114,20 @@ namespace wd::impl::winrt::interfaces::storage
             return false;
         }
         file = nullptr;
-        return false;
+        return true;
     }
 
-    std::filesystem::path WinRTFile::filepath()
+    std::filesystem::path WinRTFile::path()
     {
-        return path;
+        return m_path;
     }
 
-    std::filesystem::path WinRTFile::fullfilepath()
+    std::filesystem::path WinRTFile::absolute_path()
     {
         StorageFolder sf = ApplicationData::Current().LocalFolder();
         std::filesystem::path rootPath{sf.Path().c_str()};
 
-        return rootPath / path;
+        return rootPath / m_path;
     }
 
     bool WinRTFile::rename(std::string name)
@@ -138,7 +139,7 @@ namespace wd::impl::winrt::interfaces::storage
         try
         {
             file.RenameAsync(to_hstring(name), NameCollisionOption::GenerateUniqueName).get();
-            path.replace_filename(name);
+            m_path.replace_filename(name);
             return true;
         }
         catch (const hresult_error &ex)
@@ -188,9 +189,9 @@ namespace wd::impl::winrt::interfaces::storage
 
             file.MoveAsync(target).get();
 
-            std::filesystem::path filename = path.filename();
-            path = targetPath;
-            path.replace_filename(filename);
+            std::filesystem::path filename = m_path.filename();
+            m_path = targetPath;
+            m_path.replace_filename(filename);
             return true;
         }
         catch (const hresult_error &ex)
@@ -228,5 +229,49 @@ namespace wd::impl::winrt::interfaces::storage
             return false;
         }
         return false;
+    }
+
+    std::string WinRTFile::name() 
+    {
+        if (file == nullptr)
+        {
+            return "";
+        }
+        return m_path.filename().string();
+    }
+
+    bool WinRTFile::exists() 
+    {
+        if (file == nullptr)
+        {
+            return false;
+        }
+        try
+        {
+            std::error_code ec;
+            return std::filesystem::is_regular_file(file.Path().c_str(), ec);
+        }
+        catch (...)
+        {
+            return false;
+        }
+        return false;
+    }
+
+    std::filesystem::file_time_type WinRTFile::lastModified()
+    {
+        if (file == nullptr)
+        {
+            return std::filesystem::file_time_type::min();
+        }
+        try
+        {
+            return std::filesystem::last_write_time(file.Path().c_str());
+        }
+        catch (...)
+        {
+            return std::filesystem::file_time_type::min();
+        }
+        return std::filesystem::file_time_type::min();
     }
 } // namespace wd::impl::winrt::interfaces::storage

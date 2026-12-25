@@ -1,4 +1,5 @@
 #include "WinDurango.Implementation.Native/Interfaces/Storage/File.h"
+#include <filesystem>
 
 namespace wd::impl::native::interfaces::storage
 {
@@ -6,7 +7,7 @@ namespace wd::impl::native::interfaces::storage
     {
         if (m_init)
         {
-            return false;
+            return true;
         }
         try
         {
@@ -136,12 +137,12 @@ namespace wd::impl::native::interfaces::storage
         return true;
     }
 
-    std::filesystem::path NativeFile::filepath()
+    std::filesystem::path NativeFile::path()
     {
         return og_path;
     }
 
-    std::filesystem::path NativeFile::fullfilepath()
+    std::filesystem::path NativeFile::absolute_path()
     {
         return m_path;
     }
@@ -247,5 +248,49 @@ namespace wd::impl::native::interfaces::storage
             return false;
         }
         return false;
+    }
+
+    std::string NativeFile::name()
+    {
+        if (!m_init)
+        {
+            return "";
+        }
+        return m_path.filename().string();
+    }
+
+    bool NativeFile::exists() 
+    {
+        if (!m_init)
+        {
+            return false;
+        }
+        try
+        {
+            std::error_code ec;
+            return std::filesystem::is_regular_file(m_path, ec);
+        }
+        catch (...)
+        {
+            return false;
+        }
+        return false;
+    }
+
+    std::filesystem::file_time_type NativeFile::lastModified()
+    {
+        if (!m_init)
+        {
+            return std::filesystem::file_time_type::min();
+        }
+        try
+        {
+            return std::filesystem::last_write_time(m_path);
+        }
+        catch (...)
+        {
+            return std::filesystem::file_time_type::min();
+        }
+        return std::filesystem::file_time_type::min();
     }
 }
