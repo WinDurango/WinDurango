@@ -3,7 +3,7 @@
 #include "kernelx.h"
 #include "Logan.h"
 #include "CurrentApp.h"
-#include "WDDataWroter.h"
+#include "WDDataWriter.h"
 #include <detours/detours.h>
 #include <wrl.h>
 #include <windows.h>
