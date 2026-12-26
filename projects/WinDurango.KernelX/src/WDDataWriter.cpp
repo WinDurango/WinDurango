@@ -68,9 +68,9 @@ HRESULT WDDataWriter::WriteBuffer(IBuffer* buffer)
     return E_NOTIMPL;
 }
 
-HRESULT WDDataWriter::WriteBuffer(IBuffer* buffer, UINT32 start, UINT32 count) 
+HRESULT WDDataWriter::WriteBufferRange(IBuffer* buffer, UINT32 start, UINT32 count) 
 {
-    OutputDebugStringA("WriteBuffer(IBuffer, UINT32, UINT32) stubbed");
+    OutputDebugStringA("WriteBufferRange stubbed");
     return E_NOTIMPL;
 }
 
@@ -146,13 +146,13 @@ HRESULT WDDataWriter::WriteTimeSpan(TimeSpan value)
     return E_NOTIMPL;
 }
 
-HRESULT WDDataWriter::WriteString(HSTRING* value, UINT32* value_1) 
+HRESULT WDDataWriter::WriteString(HSTRING value, UINT32* value_1) 
 {
     OutputDebugStringA("WriteString stubbed");
     return E_NOTIMPL;
 }
 
-HRESULT WDDataWriter::MeasureString(HSTRING* value, UINT32* value_1) 
+HRESULT WDDataWriter::MeasureString(HSTRING value, UINT32* value_1) 
 {
     OutputDebugStringA("MeasureString");
     if (!value_1)
@@ -163,7 +163,7 @@ HRESULT WDDataWriter::MeasureString(HSTRING* value, UINT32* value_1)
     return S_OK;
 }
 
-HRESULT WDDataWriter::StoreAsync(IDataWriterStoreOperation** value) 
+HRESULT WDDataWriter::StoreAsync(IAsyncOperation<UINT32>** value) 
 {
     OutputDebugStringA("StoreAsync stubbed");
     return E_NOTIMPL;

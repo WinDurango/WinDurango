@@ -7,6 +7,9 @@
 #include <windows.h>
 #include <wrl.h>
 #include <CoreWindow.h>
+#include <roapi.h>
+#include <robuffer.h>
+#include <string>
 #include <nlohmann/json.hpp>
 
 using namespace Microsoft::WRL;
@@ -28,7 +31,7 @@ public:
     HRESULT STDMETHODCALLTYPE WriteByte(BYTE value) override;
     HRESULT STDMETHODCALLTYPE WriteBytes(UINT32 size, BYTE* value) override;
     HRESULT STDMETHODCALLTYPE WriteBuffer(IBuffer* buffer) override;
-    HRESULT STDMETHODCALLTYPE WriteBuffer(IBuffer* buffer, UINT32 start, UINT32 count) override;
+    HRESULT STDMETHODCALLTYPE WriteBufferRange(IBuffer* buffer, UINT32 start, UINT32 count) override;
     HRESULT STDMETHODCALLTYPE WriteBoolean(boolean value) override;
     HRESULT STDMETHODCALLTYPE WriteGuid(GUID value) override;
     HRESULT STDMETHODCALLTYPE WriteInt16(INT16 value) override;
@@ -41,9 +44,9 @@ public:
     HRESULT STDMETHODCALLTYPE WriteDouble(DOUBLE value) override;
     HRESULT STDMETHODCALLTYPE WriteDateTime(DateTime value) override;
     HRESULT STDMETHODCALLTYPE WriteTimeSpan(TimeSpan value) override;
-    HRESULT STDMETHODCALLTYPE WriteString(HSTRING* value, UINT32* value_1) override;
-    HRESULT STDMETHODCALLTYPE MeasureString(HSTRING* value, UINT32* value_1) override;
-    HRESULT STDMETHODCALLTYPE StoreAsync(IDataWriterStoreOperation** value) override;
+    HRESULT STDMETHODCALLTYPE WriteString(HSTRING value, UINT32* value_1) override;
+    HRESULT STDMETHODCALLTYPE MeasureString(HSTRING value, UINT32* value_1) override;
+    HRESULT STDMETHODCALLTYPE StoreAsync(IAsyncOperation<UINT32>** value) override;
     HRESULT STDMETHODCALLTYPE FlushAsync(IAsyncOperation<bool>** value) override;
     HRESULT STDMETHODCALLTYPE DetachBuffer(IBuffer** value) override;
     HRESULT STDMETHODCALLTYPE DetachStream(IOutputStream** value) override;
