@@ -310,7 +310,7 @@ static void WdRoInitializeLibraries()
     {
         for (auto name : s_RoLibraryNames)
         {
-            HMODULE f_dll = GetModuleHandleA(name);
+            HMODULE f_dll = GetModuleHandleA(name.c_str());
             if (!f_dll)
             {
                 XWinePatchImport(dll, f_dll, "CreateFileW", EraCreateFileW);
