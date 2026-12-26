@@ -13,18 +13,11 @@ ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra()
     return reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(core_window);
 }
 
-decltype(&CoGetObjectContext) TrueCoGetObjectContext = nullptr;
-
-HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** Ppv)
+HRESULT WDContextCallback(IContextCallback* class, PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk)
 {
-    OutputDebugStringA("WDCoGetObjectContext 2");
-    if (riid == __uuidof(IContextCallback))
-    {
-        return Make<WDContextCallback>().CopyTo(riid, Ppv);
-    }
-    OutputDebugStringA("WDCoGetObjectContext 3");
+    OutputDebugStringA("WDCoGetObjectContext 1");
 
-    return TrueCoGetObjectContext(riid, Ppv);
+    return pfnCallback(pParam);
 }
 #endif
 
@@ -422,10 +415,5 @@ HRESULT WDLaunchActivatedEventArgs::GetTrustLevel(TrustLevel* trustLevel)
 {
     *trustLevel = BaseTrust;
     return S_OK;
-}
-
-HRESULT WDContextCallback::ContextCallback(PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk)
-{
-    return pfnCallback(pParam);
 }
 #endif

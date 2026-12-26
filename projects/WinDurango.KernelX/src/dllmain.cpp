@@ -29,6 +29,30 @@ void KernelxInitialize(HINSTANCE hinstDLL)
     if (ReasonForCall == DLL_PROCESS_ATTACH || ReasonForCall == DLL_THREAD_ATTACH)
     {
         DetourRestoreAfterWith();
+        #ifdef WINRT_CROSS_PLATFORM
+        HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+
+        IContextCallback* realContextCallback = nullptr;
+        HRESULT hr_1 = CoGetObjectContext(IID_PPV_ARGS(&realContextCallback));
+
+        if (SUCCEEDED(hr_1))
+        {
+            /**
+             * @note 0 - QueryInterface
+             * @note 1 - AddRef
+             * @note 2 - Release
+             * @note 3 - ContextCallback
+             */
+            TrueContextCallback = reinterpret_cast<ContextCallbackHook>(
+                (*reinterpret_cast<void***>(realContextCallback))[3]);
+            realContextCallback->Release();
+        }
+
+        if (SUCCEEDED(hr)) 
+        {
+            CoUninitialize();
+        }
+        #endif
         DetourTransactionBegin();
         DetourUpdateThread(GetCurrentThread());
         XWinePatchImport(GetModuleHandleW(nullptr), GetRuntimeModule(),
@@ -150,10 +174,10 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         DetourAttach(&reinterpret_cast<PVOID&>(TrueGetProcAddress), EraGetProcAddress);
         #ifdef WINRT_CROSS_PLATFORM
         OutputDebugStringA("WDCoGetObjectContext");
-        HMODULE hCombase;
-        hCombase = LoadLibraryW(L"combase.dll");
-        reinterpret_cast<PVOID&>(TrueCoGetObjectContext) = GetProcAddress(hCombase, "CoGetObjectContext");
-        DetourAttach(reinterpret_cast<PVOID*>(&TrueCoGetObjectContext), &WDCoGetObjectContext);
+        if (TrueContextCallback)
+        {
+            DetourAttach(reinterpret_cast<PVOID*>(&TrueContextCallback), &WDContextCallback);
+        }
         #endif
         DetourTransactionCommit();
     }
