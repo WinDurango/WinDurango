@@ -296,6 +296,30 @@ static void WdRoInitializeLibraries()
             XWinePatchImport(dll, GetRuntimeModule(), "?GetActivationFactoryByPCWSTR@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z", GetActivationFactoryRedirect);
         }
     }
+    #ifdef WINRT_CROSS_PLATFORM
+    static std::vector<std::wstring> acphal_RoLibraryNames = {
+        L"kernelx.dll",
+        L"kernel32.dll",
+        L"api-ms-win-core-file-l1-1-0.dll",
+        L"api-ms-win-core-file-l1-2-0.dll",
+        L"api-ms-win-core-io-l1-1-0.dll",
+        L"api-ms-win-core-io-l1-1-1.dll",
+    };
+    
+    if (auto dll = LoadLibraryW(L"AcpHal.dll"); dll != nullptr)
+    {
+        for (auto name : s_RoLibraryNames)
+        {
+            HMODULE f_dll = GetModuleHandleA(name);
+            if (!f_dll)
+            {
+                XWinePatchImport(dll, f_dll, "CreateFileW", EraCreateFileW);
+                XWinePatchImport(dll, f_dll, "DeviceIoControl", EraDeviceIoControl);
+                OutputDebugStringA("patched");
+            }
+        }
+    }
+    #endif
 }
 
 static void WdRoInitializeClasses()
