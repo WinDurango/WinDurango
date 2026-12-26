@@ -23,7 +23,8 @@ BOOL WDCheckTokenCapability(HANDLE TokenHandle, PSID CapabilitySidToCheck, PBOOL
 {
     OutputDebugStringA("WDCheckTokenCapability stubbed");
 
-    if (HasCapability == NULL) {
+    if (HasCapability == NULL) 
+    {
         SetLastError(ERROR_INVALID_PARAMETER);
         return FALSE;
     }
