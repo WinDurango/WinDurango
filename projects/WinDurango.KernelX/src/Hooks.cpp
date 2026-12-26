@@ -1,6 +1,7 @@
 #pragma comment(lib, "runtimeobject.lib")
 #include "Hooks.h"
 #include "kernelx.h"
+#include "Logan.h"
 #include "CurrentApp.h"
 #include <detours/detours.h>
 #include <wrl.h>
@@ -308,10 +309,10 @@ static void WdRoInitializeLibraries()
     
     if (auto dll = LoadLibraryW(L"AcpHal.dll"); dll != nullptr)
     {
-        for (auto name : s_RoLibraryNames)
+        for (auto name : acphal_RoLibraryNames)
         {
-            HMODULE f_dll = GetModuleHandleA(name.c_str());
-            if (!f_dll)
+            HMODULE f_dll = GetModuleHandleW(name.c_str());
+            if (f_dll)
             {
                 XWinePatchImport(dll, f_dll, "CreateFileW", EraCreateFileW);
                 XWinePatchImport(dll, f_dll, "DeviceIoControl", EraDeviceIoControl);
