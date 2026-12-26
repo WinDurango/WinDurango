@@ -172,8 +172,44 @@ HRESULT WDDataWriter::FlushAsync(IAsyncOperation<bool>** value)
 
 HRESULT WDDataWriter::DetachBuffer(IBuffer** value) 
 {
-    OutputDebugStringA("DetachBuffer stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("DetachBuffer");
+    if (!value) 
+    {
+        return E_POINTER;
+    }
+
+    ComPtr<IBufferFactory> factory;
+    HRESULT hr = RoGetActivationFactory(Wrappers::HStringReference(L"Windows.Storage.Streams.Buffer").Get(), IID_PPV_ARGS(&factory));
+    if (FAILED(hr)) 
+    {
+        return hr;
+    }
+
+    ComPtr<IBuffer> buffer;
+    HRESULT hr_1 = factory->Create((UINT32)m_data.size(), &buffer);
+    if (FAILED(hr_1)) 
+    {
+        return hr_1;
+    }
+
+    ComPtr<::Windows::Storage::Streams::IBufferByteAccess> access;
+    HRESULT hr_2 = buffer.As(&access);
+    if (FAILED(hr_2)) 
+    {
+        return hr_2;
+    }
+
+    BYTE* result = nullptr;
+    HRESULT hr_3 = access->Buffer(&result);
+    if (FAILED(hr_3)) 
+    {
+        return hr_3;
+    }
+
+    memcpy(result, m_data.data(), m_data.size());
+    buffer->put_Length((UINT32)m_data.size());
+    m_data.clear();
+    return buffer.CopyTo(value);
 }
 
 HRESULT WDDataWriter::DetachStream(IOutputStream** value) 

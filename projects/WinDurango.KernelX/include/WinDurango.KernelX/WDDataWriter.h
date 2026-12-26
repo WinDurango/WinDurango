@@ -6,6 +6,7 @@
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <windows.h>
 #include <wrl.h>
+#include <wrl/wrappers/corewrappers.h>
 #include <CoreWindow.h>
 #include <roapi.h>
 #include <robuffer.h>
