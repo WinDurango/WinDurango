@@ -255,7 +255,7 @@ static void WdRoInitializeLibraries()
     };
 
     #ifdef WINRT_CROSS_PLATFORM
-    HMODULE kinect_dll = LoadLibraryW((L"KinectService.exe").c_str());
+    HMODULE kinect_dll = LoadLibraryW(L"KinectService.exe");
     XWinePatchImport(kinect_dll, GetModuleHandleW(L"KERNEL32.dll"), "CheckTokenCapability", WDCheckTokenCapability);
     #endif
 
