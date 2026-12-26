@@ -154,13 +154,8 @@ HRESULT WDDataWriter::WriteString(HSTRING value, UINT32* value_1)
 
 HRESULT WDDataWriter::MeasureString(HSTRING value, UINT32* value_1) 
 {
-    OutputDebugStringA("MeasureString");
-    if (!value_1)
-    {
-        return E_POINTER;
-    }
-    *value_1 = (UINT32)Utf8(value).size();
-    return S_OK;
+    OutputDebugStringA("MeasureString stubbed");
+    return E_NOTIMPL;
 }
 
 HRESULT WDDataWriter::StoreAsync(IAsyncOperation<UINT32>** value) 
