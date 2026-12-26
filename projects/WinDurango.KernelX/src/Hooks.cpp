@@ -244,6 +244,9 @@ static void WdRoInitializeLibraries()
         HMODULE dll = LoadLibraryW(name.c_str());
         if (dll != nullptr)
         {
+            #ifdef WINRT_CROSS_PLATFORM
+            XWinePatchImport(dll, GetModuleHandleW(L"combase.dll"), "CoGetObjectContext", WDCoGetObjectContext);
+            #endif
             if (auto pfn = GetProcAddress(dll, "DllGetActivationFactory"); pfn != nullptr)
             {
                 g_RoEntryPoints.push_back(reinterpret_cast<PFNGETACTIVATIONFACTORY>(pfn));
@@ -254,6 +257,9 @@ static void WdRoInitializeLibraries()
     }
     if (auto dll = LoadLibraryW(L"winrt_x.dll"); dll != nullptr)
     {
+        #ifdef WINRT_CROSS_PLATFORM
+        XWinePatchImport(dll, GetModuleHandleW(L"api-ms-win-core-com-l1-1-0.dll"), "CoGetObjectContext", WDCoGetObjectContext);
+        #endif
         if (auto pfn = GetProcAddress(dll, "GetActivationFactory"); pfn != nullptr)
         {
             g_RoEntryPoints.push_back(reinterpret_cast<PFNGETACTIVATIONFACTORY>(pfn));

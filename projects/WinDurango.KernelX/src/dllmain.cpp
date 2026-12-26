@@ -9,22 +9,6 @@
 static DWORD ReasonForCall = 0;
 #define RETURN_IF_FAILED(hr) if (FAILED(hr)) return hr
 
-#ifdef WINRT_CROSS_PLATFORM
-using ContextCallbackHook = HRESULT(STDMETHODCALLTYPE*)(IContextCallback*, PFNCONTEXTCALL, ComCallData*, REFIID, int, IUnknown*);
-static ContextCallbackHook TrueContextCallback = nullptr;
-
-/**
- * @note Docs:
- * https://learn.microsoft.com/en-us/windows/win32/api/ctxtcall/nf-ctxtcall-icontextcallback-contextcallback
- */
-static HRESULT STDMETHODCALLTYPE WDContextCallback(IContextCallback* m_class, PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk)
-{
-    OutputDebugStringA("WDCoGetObjectContext 1");
-
-    return pfnCallback(pParam);
-}
-#endif
-
 void KernelxInitialize(HINSTANCE hinstDLL)
 {
     if (!GetConsoleWindow())
@@ -45,35 +29,15 @@ void KernelxInitialize(HINSTANCE hinstDLL)
     if (ReasonForCall == DLL_PROCESS_ATTACH || ReasonForCall == DLL_THREAD_ATTACH)
     {
         DetourRestoreAfterWith();
-        #ifdef WINRT_CROSS_PLATFORM
-        HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-
-        IContextCallback* realContextCallback = nullptr;
-        HRESULT hr_1 = CoGetObjectContext(IID_PPV_ARGS(&realContextCallback));
-
-        if (SUCCEEDED(hr_1))
-        {
-            /**
-             * @note 0 - QueryInterface
-             * @note 1 - AddRef
-             * @note 2 - Release
-             * @note 3 - ContextCallback
-             */
-            TrueContextCallback = reinterpret_cast<ContextCallbackHook>(
-                (*reinterpret_cast<void***>(realContextCallback))[3]);
-            realContextCallback->Release();
-        }
-
-        if (SUCCEEDED(hr)) 
-        {
-            CoUninitialize();
-        }
-        #endif
         DetourTransactionBegin();
         DetourUpdateThread(GetCurrentThread());
         XWinePatchImport(GetModuleHandleW(nullptr), GetRuntimeModule(),
                          "?GetActivationFactoryByPCWSTR@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z",
                          GetActivationFactoryRedirect);
+        
+        #ifdef WINRT_CROSS_PLATFORM
+        XWinePatchImport(GetModuleHandleW(nullptr), GetModuleHandleW(L"combase.dll"), "CoGetObjectContext", WDCoGetObjectContext);
+        #endif
 
         //This is needed for DXVK.
         if (!User32) User32 = LoadLibraryA("user32.dll");
@@ -188,13 +152,6 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         DetourAttach(&reinterpret_cast<PVOID&>(TrueReadFile), EraReadFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueWriteFile), EraWriteFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueGetProcAddress), EraGetProcAddress);
-        #ifdef WINRT_CROSS_PLATFORM
-        OutputDebugStringA("WDCoGetObjectContext");
-        if (TrueContextCallback)
-        {
-            DetourAttach(reinterpret_cast<PVOID*>(&TrueContextCallback), &WDContextCallback);
-        }
-        #endif
         DetourTransactionCommit();
     }
     else if (ReasonForCall == DLL_PROCESS_DETACH || ReasonForCall == DLL_THREAD_DETACH)
