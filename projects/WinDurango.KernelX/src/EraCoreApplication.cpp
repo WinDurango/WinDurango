@@ -21,7 +21,7 @@ HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** Ppv)
         return Make<WDContextCallback>().CopyTo(riid, Ppv);
     }
 
-    return TrueCoGetObjectContext(riid, Ppv);
+    return CoGetObjectContext(riid, Ppv);
 }
 #endif
 
