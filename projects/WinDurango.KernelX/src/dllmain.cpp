@@ -3,6 +3,8 @@
 #include "Logan.h"
 #include "ForzaThreadHook.h"
 #include "D3D11Peggle2Hook.h"
+#include "EraCoreApplication.h"
+#include <intrin.h>
 
 static DWORD ReasonForCall = 0;
 #define RETURN_IF_FAILED(hr) if (FAILED(hr)) return hr
@@ -32,6 +34,10 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         XWinePatchImport(GetModuleHandleW(nullptr), GetRuntimeModule(),
                          "?GetActivationFactoryByPCWSTR@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z",
                          GetActivationFactoryRedirect);
+        
+        #ifdef WINRT_CROSS_PLATFORM
+        XWinePatchImport(GetModuleHandleW(nullptr), GetModuleHandleW(L"combase.dll"), "CoGetObjectContext", WDCoGetObjectContext);
+        #endif
 
         //This is needed for DXVK.
         if (!User32) User32 = LoadLibraryA("user32.dll");

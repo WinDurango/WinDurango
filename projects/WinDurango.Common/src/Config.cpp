@@ -37,11 +37,11 @@ bool wd::common::Config::parse()
          * @note oop, forgot to open it - CT5
          */
         if (!pDirectory->fileExists("winDurango.json")) {
-            pFile = pDirectory->CreateFile("winDurango.json");
+            pFile = pDirectory->createFile("winDurango.json");
             pFile->open();
             pFile->write(jsonTemplate);
         } else {
-            pFile = pDirectory->CreateFile("winDurango.json");
+            pFile = pDirectory->createFile("winDurango.json");
             pFile->open();
         }
         

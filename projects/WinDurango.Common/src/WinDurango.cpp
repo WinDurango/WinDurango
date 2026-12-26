@@ -3,8 +3,6 @@
 //
 #include "WinDurango.Common/WinDurango.h"
 
-#undef CreateFile
-
 void *g_pWindow = nullptr;
 
 namespace wd::common
@@ -41,11 +39,21 @@ namespace wd::common
             std::strftime(buf, sizeof(buf), "%d.%m.%Y", &datetm);
 
             std::string date(buf);
-            WinDurangoRoot = rootDir->CreateFolder("WinDurango");
+            WinDurangoRoot = rootDir->createFolder("WinDurango");
+            if (!WinDurangoRoot || !WinDurangoRoot->open())
+            {
+                std::cout << "[WinDurango::Common] Failed to create Folder" << (WinDurangoRoot ? WinDurangoRoot->path().string() : "unk") << "\n";
+                return;
+            }
             WinDurangoRoot->open();
 
             std::shared_ptr<interfaces::storage::File> LogFile =
-                WinDurangoRoot->CreateFile("windurango_log_" + date + ".log");
+                WinDurangoRoot->createFile("windurango_log_" + date + ".log");
+            if (!LogFile)
+            {
+                std::cout << "[WinDurango::Common] Failed to create logfile\n";
+                return;
+            }
 
             config = Config(WinDurangoRoot);
             log = Logging(LogFile);

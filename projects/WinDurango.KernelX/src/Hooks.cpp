@@ -1,9 +1,12 @@
 #pragma comment(lib, "runtimeobject.lib")
 #include "Hooks.h"
 #include "kernelx.h"
+#include "Logan.h"
 #include "CurrentApp.h"
+#include "WDDataWriter.h"
 #include <detours/detours.h>
 #include <wrl.h>
+#include <windows.h>
 #include "MMDeviceEnumerator.h"
 
 using namespace ABI::Windows::ApplicationModel::Store;
@@ -17,6 +20,20 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(_In_ HSTRING activatableClassId, _In
 static PFNROGETACTIVATIONFACTORY g_RoGetActivationFactory = RoGetActivationFactory;
 
 static std::vector<PFNGETACTIVATIONFACTORY> g_RoEntryPoints;
+
+BOOL WDCheckTokenCapability(HANDLE TokenHandle, PSID CapabilitySidToCheck, PBOOL HasCapability)
+{
+    OutputDebugStringA("WDCheckTokenCapability stubbed");
+
+    if (HasCapability == NULL) 
+    {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return FALSE;
+    }
+
+    *HasCapability = TRUE;
+    return TRUE;
+}
 
 HRESULT XWineGetImport(_In_opt_ HMODULE Module, _In_ HMODULE ImportModule, _In_ LPCSTR Import,
                        _Out_ PIMAGE_THUNK_DATA *pThunk)
@@ -235,16 +252,23 @@ static void WdRoInitializeLibraries()
         L"Microsoft.Xbox.GameChat.dll",
         L"Microsoft.Xbox.Services.dll",
         L"Microsoft.XBox.Services.dll",
-        L"windows.media.devices.dll",
         L"SystemUI.Api.dll",
         L"XboxUI.Api.dll",
     };
+
+    #ifdef WINRT_CROSS_PLATFORM
+    HMODULE kinect_dll = LoadLibraryW(L"KinectService.exe");
+    XWinePatchImport(kinect_dll, GetModuleHandleW(L"KERNEL32.dll"), "CheckTokenCapability", WDCheckTokenCapability);
+    #endif
 
     for (auto name : s_RoLibraryNames)
     {
         HMODULE dll = LoadLibraryW(name.c_str());
         if (dll != nullptr)
         {
+            #ifdef WINRT_CROSS_PLATFORM
+            XWinePatchImport(dll, GetModuleHandleW(L"combase.dll"), "CoGetObjectContext", WDCoGetObjectContext);
+            #endif
             if (auto pfn = GetProcAddress(dll, "DllGetActivationFactory"); pfn != nullptr)
             {
                 g_RoEntryPoints.push_back(reinterpret_cast<PFNGETACTIVATIONFACTORY>(pfn));
@@ -255,6 +279,9 @@ static void WdRoInitializeLibraries()
     }
     if (auto dll = LoadLibraryW(L"winrt_x.dll"); dll != nullptr)
     {
+        #ifdef WINRT_CROSS_PLATFORM
+        XWinePatchImport(dll, GetModuleHandleW(L"api-ms-win-core-com-l1-1-0.dll"), "CoGetObjectContext", WDCoGetObjectContext);
+        #endif
         if (auto pfn = GetProcAddress(dll, "GetActivationFactory"); pfn != nullptr)
         {
             g_RoEntryPoints.push_back(reinterpret_cast<PFNGETACTIVATIONFACTORY>(pfn));
@@ -271,6 +298,30 @@ static void WdRoInitializeLibraries()
             XWinePatchImport(dll, GetRuntimeModule(), "?GetActivationFactoryByPCWSTR@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z", GetActivationFactoryRedirect);
         }
     }
+    #ifdef WINRT_CROSS_PLATFORM
+    static std::vector<std::wstring> acphal_RoLibraryNames = {
+        L"kernelx.dll",
+        L"kernel32.dll",
+        L"api-ms-win-core-file-l1-1-0.dll",
+        L"api-ms-win-core-file-l1-2-0.dll",
+        L"api-ms-win-core-io-l1-1-0.dll",
+        L"api-ms-win-core-io-l1-1-1.dll",
+    };
+    
+    if (auto dll = LoadLibraryW(L"AcpHal.dll"); dll != nullptr)
+    {
+        for (auto name : acphal_RoLibraryNames)
+        {
+            HMODULE f_dll = GetModuleHandleW(name.c_str());
+            if (f_dll)
+            {
+                XWinePatchImport(dll, f_dll, "CreateFileW", EraCreateFileW);
+                XWinePatchImport(dll, f_dll, "DeviceIoControl", EraDeviceIoControl);
+                OutputDebugStringA("patched");
+            }
+        }
+    }
+    #endif
 }
 
 static void WdRoInitializeClasses()
@@ -308,6 +359,7 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
 
     if (rss == std::string("Windows.ApplicationModel.Core.CoreApplication"))
     {
+        #ifndef WINRT_CROSS_PLATFORM
         ComPtr<IActivationFactory> realFactory;
 
         HRESULT hr = RoGetActivationFactory(Microsoft::WRL::Wrappers::HStringReference::HStringReference(
@@ -321,6 +373,10 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         ComPtr<CoreApplicationEra> wrappedFactory = Make<CoreApplicationEra>(realFactory);
 
         return wrappedFactory.CopyTo(iid, factory);
+        #else
+        Microsoft::WRL::ComPtr<CoreApplicationEra> app = Microsoft::WRL::Make<CoreApplicationEra>();
+        return app.CopyTo(iid, factory);
+        #endif
     }
 
     if (rss == std::string("Windows.Storage.ApplicationData"))
@@ -376,6 +432,7 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
 
     if (rss == std::string("Windows.UI.Core.CoreWindow"))
     {
+        #ifndef WINRT_CROSS_PLATFORM
         ComPtr<ICoreWindowStatic> coreWindowStatic;
         HRESULT hr = RoGetActivationFactory(
             Microsoft::WRL::Wrappers::HStringReference::HStringReference(RuntimeClass_Windows_UI_Core_CoreWindow).Get(),
@@ -397,10 +454,14 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         }
 
         return coreWindowStatic.CopyTo(iid, factory);
+        #else
+        return Microsoft::WRL::Make<WDCoreWindowStatics>().CopyTo(iid, factory);
+        #endif
     }
 
     if (rss == std::string("Windows.ApplicationModel.Store.CurrentApp"))
     {
+        #ifndef WINRT_CROSS_PLATFORM
         HRESULT hr = g_RoGetActivationFactory(activatableClassId, iid, factory);
 
         if (FAILED(hr))
@@ -414,6 +475,14 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
             DetourAttach(reinterpret_cast<PVOID*>(&TrueActivateInstance), EraAppActivateInstance);
             DetourTransactionCommit();
         }
+        #else
+        EraCurrentAppWrapper* app = new EraCurrentAppWrapper(nullptr);
+
+        HRESULT hr = app->QueryInterface(iid, factory);
+        app->Release();
+
+        return hr;
+        #endif
     }
 
     if (rss == std::string("Windows.Devices.Input.MouseDevice"))
@@ -455,6 +524,18 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
         return S_OK;
     }
 
+    #ifdef WINRT_CROSS_PLATFORM
+    if (rss == std::string("Windows.Data.Json.JsonObject"))
+    {
+        return Microsoft::WRL::Make<WDJsonObjectStatics>().CopyTo(iid, factory);
+    }
+
+    if (rss == std::string("Windows.Storage.Streams.DataWriter"))
+    {
+        return Microsoft::WRL::Make<WDDataWriterStatics>().CopyTo(iid, factory);
+    }
+    #endif
+
     for (auto pfn : g_RoEntryPoints)
     {
         ComPtr<IActivationFactory> temp;
@@ -477,7 +558,11 @@ HRESULT WINAPI WdRoGetActivationFactory(
     winDurango = wd::common::WinDurango::GetInstance();
     if (!winDurango->inited())
     {
-#ifndef CROSS_PLATFORM
+#ifdef WINRT_CROSS_PLATFORM
+        std::shared_ptr<wd::common::interfaces::storage::Directory> rootDir =
+            std::make_shared<wd::impl::native::interfaces::storage::NativeDirectory>("");
+        winDurango->Init(rootDir);
+#else
         std::shared_ptr<wd::common::interfaces::storage::Directory> rootDir =
             std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>("");
         winDurango->Init(rootDir);

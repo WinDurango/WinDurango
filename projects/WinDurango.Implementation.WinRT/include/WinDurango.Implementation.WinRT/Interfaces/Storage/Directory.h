@@ -18,16 +18,22 @@ namespace wd::impl::winrt::interfaces::storage
     class WDIMPL_API WinRTDirectory : public wd::common::interfaces::storage::Directory
     {
       public:
-        WinRTDirectory(std::filesystem::path dirpath) : path(dirpath), dir(nullptr)
+        WinRTDirectory(std::filesystem::path dirpath) : m_path(dirpath), dir(nullptr)
         {
         }
 
         virtual bool open() override;
-        virtual std::shared_ptr<wd::common::interfaces::storage::File> CreateFile(std::filesystem::path path) override;
-        virtual std::shared_ptr<wd::common::interfaces::storage::Directory> CreateFolder(
+        virtual std::shared_ptr<wd::common::interfaces::storage::File> createFile(std::filesystem::path path) override;
+        virtual std::shared_ptr<wd::common::interfaces::storage::Directory> createFolder(
             std::filesystem::path path) override;
 
-        virtual std::filesystem::path dirpath() override;
+        virtual std::shared_ptr<wd::common::interfaces::storage::File> openFile(std::filesystem::path path) override;
+        virtual std::shared_ptr<wd::common::interfaces::storage::Directory> openFolder(std::filesystem::path path) override;
+
+        virtual std::vector<std::shared_ptr<wd::common::interfaces::storage::File>> files() override;
+        virtual std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> folders() override;
+
+        virtual std::filesystem::path path() override;
 
         virtual bool rename(std::string) override;
         virtual bool remove() override;
@@ -36,8 +42,14 @@ namespace wd::impl::winrt::interfaces::storage
         virtual bool dirExists(std::string) override;
         virtual bool fileExists(std::string) override;
 
+        virtual std::string name() override;
+        virtual std::shared_ptr<wd::common::interfaces::storage::Directory> parent() override;
+        virtual bool exists() override;
+        virtual bool isEmpty() override;
+        virtual std::filesystem::file_time_type lastModified() override;
+
       private:
-        std::filesystem::path path;
+        std::filesystem::path m_path;
         StorageFolder dir;
     };
 } // namespace wd::impl::winrt::interfaces::storage

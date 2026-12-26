@@ -4,6 +4,7 @@
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <wrl.h>
+#include <ctxtcall.h>
 #include "EraCoreWindow.h"
 #include "WinDurango.h"
 
@@ -76,6 +77,53 @@ public:
     virtual HRESULT STDMETHODCALLTYPE remove_Exiting(EventRegistrationToken token) = 0;
 };
 
+#ifdef WINRT_CROSS_PLATFORM
+ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra();
+HRESULT WINAPI WDCoGetObjectContext(REFIID riid, void** ppv);
+
+class WDLaunchActivatedEventArgs : public RuntimeClass<IActivatedEventArgs, ILaunchActivatedEventArgs>
+{
+public:
+    HRESULT STDMETHODCALLTYPE get_Kind(ActivationKind* value);
+    HRESULT STDMETHODCALLTYPE get_PreviousExecutionState(ApplicationExecutionState* value);
+    HRESULT STDMETHODCALLTYPE get_SplashScreen(ISplashScreen** value);
+
+    HRESULT STDMETHODCALLTYPE get_Arguments(HSTRING* value);
+    HRESULT STDMETHODCALLTYPE get_TileId(HSTRING* value);
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className);
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel);
+};
+
+class WDCoreApplicationView : public RuntimeClass<ICoreApplicationView>
+{
+public:
+    HRESULT STDMETHODCALLTYPE get_CoreWindow(ABI::Windows::UI::Core::ICoreWindow** value);
+    HRESULT STDMETHODCALLTYPE add_Activated(__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs* handler, EventRegistrationToken* token);
+    HRESULT STDMETHODCALLTYPE remove_Activated(EventRegistrationToken token);
+    HRESULT STDMETHODCALLTYPE get_IsMain(boolean* value);
+    HRESULT STDMETHODCALLTYPE get_IsHosted(boolean* value);
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING *className);
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel *trustLevel);
+public:
+    /**
+     * @note I think Im supposed to use a ComPtr, which I think is like shared_ptrs? idk
+     */
+    ComPtr<__FITypedEventHandler_2_Windows__CApplicationModel__CCore__CCoreApplicationView_Windows__CApplicationModel__CActivation__CIActivatedEventArgs> m_activated;
+};
+
+/**
+ * @note Docs:
+ * https://learn.microsoft.com/en-us/windows/win32/api/ctxtcall/nf-ctxtcall-icontextcallback-contextcallback
+ */
+class WDContextCallback : public RuntimeClass<RuntimeClassFlags<ClassicCom>, IContextCallback>
+{
+public:
+    HRESULT STDMETHODCALLTYPE ContextCallback(PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk) override;
+};
+#endif
+
 // Main Wrapper
 class CoreApplicationEra : public RuntimeClass<IActivationFactory, ICoreApplicationResourceAvailabilityEra,
                                                ICoreApplicationGpuPolicyEra, ICoreApplicationEra, ICoreImmersiveApplicationEra, ICoreApplicationExitEra>
@@ -89,11 +137,22 @@ class CoreApplicationEra : public RuntimeClass<IActivationFactory, ICoreApplicat
             throw E_FAIL;
         AddRef();
     }
+    #ifdef WINRT_CROSS_PLATFORM
+    CoreApplicationEra()
+    {
+        AddRef();
+    }
+    #endif
 
     // for IActivationFactory
     HRESULT STDMETHODCALLTYPE ActivateInstance(__RPC__deref_out_opt IInspectable **instance) override
     {
+        #ifndef WINRT_CROSS_PLATFORM
         return m_realFactory->ActivateInstance(instance);
+        #else
+        *instance = nullptr;
+        return E_NOTIMPL;
+        #endif
     }
 
     // ICoreApplication

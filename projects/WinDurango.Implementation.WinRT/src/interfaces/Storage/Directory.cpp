@@ -8,13 +8,13 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::open()
 {
     if (dir != nullptr)
     {
-        return false;
+        return true;
     }
     try
     {
         StorageFolder sf = ApplicationData::Current().LocalFolder();
 
-        for (const auto &part : path)
+        for (const auto &part : m_path)
         {
             hstring partStr = hstring(part.wstring());
             sf = sf.GetFolderAsync(partStr).get();
@@ -40,7 +40,7 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::open()
  * TargetPath is the filename btw
  * any path will be ignored.
  */
-std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfaces::storage::WinRTDirectory::CreateFile(
+std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfaces::storage::WinRTDirectory::createFile(
     std::filesystem::path targetPath)
 {
     if (dir == nullptr)
@@ -52,7 +52,18 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfac
         auto file =
             dir.CreateFileAsync(hstring(targetPath.filename().wstring()), CreationCollisionOption::OpenIfExists).get();
         std::shared_ptr<wd::impl::winrt::interfaces::storage::WinRTFile> fileRT =
-            std::make_shared<wd::impl::winrt::interfaces::storage::WinRTFile>(path / targetPath.filename());
+            std::make_shared<wd::impl::winrt::interfaces::storage::WinRTFile>(m_path / targetPath.filename());
+        
+        if (!fileRT->create())
+        {
+            return nullptr;
+        }
+
+        if (!fileRT->open())
+        {
+            return nullptr;
+        }
+
         return fileRT;
     }
     catch (const hresult_error &ex)
@@ -61,11 +72,8 @@ std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfac
     }
 }
 
-/*
- * TODO: Use Shared Pointers
- */
 std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::winrt::interfaces::storage::WinRTDirectory::
-    CreateFolder(std::filesystem::path targetPath)
+    createFolder(std::filesystem::path targetPath)
 {
     if (dir == nullptr)
     {
@@ -77,7 +85,13 @@ std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::winrt::int
             dir.CreateFolderAsync(hstring(targetPath.filename().wstring()), CreationCollisionOption::OpenIfExists)
                 .get();
         std::shared_ptr<wd::impl::winrt::interfaces::storage::WinRTDirectory> folderRT =
-            std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(path / targetPath.filename());
+            std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(m_path / targetPath.filename());
+        
+        if (!folderRT->open())
+        {
+            return nullptr;
+        }
+        
         return folderRT;
     }
     catch (const hresult_error &ex)
@@ -86,9 +100,126 @@ std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::winrt::int
     }
 }
 
-std::filesystem::path wd::impl::winrt::interfaces::storage::WinRTDirectory::dirpath()
+
+std::shared_ptr<wd::common::interfaces::storage::File> wd::impl::winrt::interfaces::storage::WinRTDirectory::openFile(
+    std::filesystem::path targetPath)
 {
-    return path;
+    if (dir == nullptr)
+    {
+        return nullptr;
+    }
+    try
+    {
+        std::shared_ptr<wd::impl::winrt::interfaces::storage::WinRTFile> fileRT =
+            std::make_shared<wd::impl::winrt::interfaces::storage::WinRTFile>(m_path / targetPath.filename());
+        
+        if (!fileRT->open())
+        {
+            return nullptr;
+        }
+
+        return fileRT;
+    }
+    catch (const hresult_error &ex)
+    {
+        return nullptr;
+    }
+}
+
+std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::winrt::interfaces::storage::WinRTDirectory::
+    openFolder(std::filesystem::path targetPath)
+{
+    if (dir == nullptr)
+    {
+        return nullptr;
+    }
+    try
+    {
+        std::shared_ptr<wd::impl::winrt::interfaces::storage::WinRTDirectory> folderRT =
+            std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(m_path / targetPath.filename());
+        
+        if (!folderRT->open())
+        {
+            return nullptr;
+        }
+        
+        return folderRT;
+    }
+    catch (const hresult_error &ex)
+    {
+        return nullptr;
+    }
+}
+
+std::vector<std::shared_ptr<wd::common::interfaces::storage::File>> wd::impl::winrt::interfaces::storage::WinRTDirectory::files()
+{
+    std::vector<std::shared_ptr<wd::common::interfaces::storage::File>> result;
+
+    if (dir == nullptr)
+    {
+        return result;
+    }
+    try
+    {
+        for (const auto& entry : dir.GetFilesAsync().get())
+        {
+            auto fileRT = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTFile>(m_path / entry.Name().c_str());
+
+            if (!fileRT->open())
+            {
+                continue;
+            }
+
+            result.push_back(fileRT);
+        }
+        
+        return result;
+    }
+    catch (const hresult_error &ex)
+    {
+        result.clear();
+        return result;
+    }
+    
+    return result;
+}
+
+std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> wd::impl::winrt::interfaces::storage::WinRTDirectory::folders()
+{
+    std::vector<std::shared_ptr<wd::common::interfaces::storage::Directory>> result;
+
+    if (dir == nullptr)
+    {
+        return result;
+    }
+    try
+    {
+        for (const auto& file : dir.GetFoldersAsync().get())
+        {
+            auto folder = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(m_path / file.Name().c_str());
+        
+            if (!folder->open())
+            {
+                continue;
+            }
+            
+            result.push_back(folder);
+        }
+        
+        return result;
+    }
+    catch (const hresult_error &ex)
+    {
+        result.clear();
+        return result;
+    }
+    
+    return result;
+}
+
+std::filesystem::path wd::impl::winrt::interfaces::storage::WinRTDirectory::path()
+{
+    return m_path;
 }
 
 bool wd::impl::winrt::interfaces::storage::WinRTDirectory::rename(std::string newName)
@@ -100,7 +231,7 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::rename(std::string ne
     try
     {
         dir.RenameAsync(to_hstring(newName)).get();
-        path.replace_filename(newName);
+        m_path.replace_filename(newName);
         return true;
     }
     catch (const hresult_error &ex)
@@ -170,7 +301,7 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::move(std::filesystem:
 
         if (MoveFolder(dir, target))
         {
-            path = targetPath;
+            m_path = targetPath;
             return true;
         }
     }
@@ -223,7 +354,7 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::copy(std::filesystem:
 
         if (CopyFolder(dir, target))
         {
-            path = targetPath;
+            m_path = targetPath;
             return true;
         }
     }
@@ -268,4 +399,82 @@ bool wd::impl::winrt::interfaces::storage::WinRTDirectory::fileExists(std::strin
         return false;
     }
     return false;
+}
+
+std::string wd::impl::winrt::interfaces::storage::WinRTDirectory::name() 
+{
+    if (dir == nullptr)
+    {
+        return "";
+    }
+    return m_path.filename().string();
+}
+
+std::shared_ptr<wd::common::interfaces::storage::Directory> wd::impl::winrt::interfaces::storage::WinRTDirectory::parent() 
+{
+    if (dir == nullptr)
+    {
+        return nullptr;
+    }
+    if (m_path.empty())
+    {
+        return nullptr;
+    }
+    auto folder = std::make_shared<wd::impl::winrt::interfaces::storage::WinRTDirectory>(m_path.parent_path());
+    if (!folder->open())
+    {
+        return nullptr;
+    }
+    return folder;
+}
+
+bool wd::impl::winrt::interfaces::storage::WinRTDirectory::exists() 
+{
+    if (dir == nullptr)
+    {
+        return false;
+    }
+    try
+    {
+        std::error_code ec;
+        return std::filesystem::is_directory(dir.Path().c_str(), ec);
+    }
+    catch (...)
+    {
+        return false;
+    }
+    return false;
+}
+
+bool wd::impl::winrt::interfaces::storage::WinRTDirectory::isEmpty() 
+{
+    if (dir == nullptr)
+    {
+        return false;
+    }
+    try
+    {
+        return dir.GetItemsAsync().get().Size() == 0;
+    }
+    catch (const ::winrt::hresult_error&)
+    {
+        return false;
+    }
+}
+
+std::filesystem::file_time_type wd::impl::winrt::interfaces::storage::WinRTDirectory::lastModified() 
+{
+    if (dir == nullptr)
+    {
+        return std::filesystem::file_time_type::min();
+    }
+    try
+    {
+        return std::filesystem::last_write_time(dir.Path().c_str());
+    }
+    catch (...)
+    {
+        return std::filesystem::file_time_type::min();
+    }
+    return std::filesystem::file_time_type::min();
 }

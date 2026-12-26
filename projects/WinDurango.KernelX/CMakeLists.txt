@@ -14,6 +14,8 @@ find_path(FFMPEG_INCLUDE_DIRS "libavcodec/avcodec.h" REQUIRED)
 find_library(AVCODEC_LIBRARY avcodec REQUIRED)
 find_library(AVUTIL_LIBRARY avutil REQUIRED)
 
+find_package(nlohmann_json CONFIG REQUIRED)
+
 set(FILES
     src/kernelx.cpp
     src/dllmain.cpp
@@ -25,15 +27,15 @@ set(FILES
     include/WinDurango.KernelX/Hooks.h
 )
 
-add_library(WinDurango.KernelX SHARED ${FILES} "include/WinDurango.KernelX/EraCoreApplication.h" "src/EraCoreApplication.cpp" "include/WinDurango.KernelX/EraCoreWindow.h" "src/EraCoreWindow.cpp" "include/WinDurango.KernelX/MMDeviceEnumerator.h" "src/MMDeviceEnumerator.cpp" "include/WinDurango.KernelX/ForzaThreadHook.h" "include/WinDurango.KernelX/D3D11Peggle2Hook.h" "src/Logan.cpp" "include/WinDurango.KernelX/ACPLoganTypes.h" "src/XmaDecoder.cpp" "include/WinDurango.KernelX/XmaDecoder.h" "include/WinDurango.KernelX/EraNetworking.h" "src/EraNetworking.cpp")
+add_library(WinDurango.KernelX SHARED ${FILES} "include/WinDurango.KernelX/EraCoreApplication.h" "src/EraCoreApplication.cpp" "include/WinDurango.KernelX/EraCoreWindow.h" "src/EraCoreWindow.cpp" "include/WinDurango.KernelX/MMDeviceEnumerator.h" "src/MMDeviceEnumerator.cpp" "include/WinDurango.KernelX/ForzaThreadHook.h" "include/WinDurango.KernelX/D3D11Peggle2Hook.h" "src/Logan.cpp" "include/WinDurango.KernelX/ACPLoganTypes.h" "src/XmaDecoder.cpp" "include/WinDurango.KernelX/XmaDecoder.h" "include/WinDurango.KernelX/EraNetworking.h" "src/EraNetworking.cpp" "include/WinDurango.KernelX/WDCoreWindow.h" "src/WDCoreWindow.cpp" "include/WinDurango.KernelX/WDJsonObject.h" "src/WDJsonObject.cpp" "include/WinDurango.KernelX/WDDataWriter.h" "src/WDDataWriter.cpp")
 
 target_link_libraries(WinDurango.KernelX PRIVATE 
     WinDurango.Common 
-    WinDurango.Implementation.WinRT 
     ntdll
     ${DETOURS_LIBRARY}
     ${AVCODEC_LIBRARY}
     ${AVUTIL_LIBRARY}
+    nlohmann_json::nlohmann_json
 )
 
 target_link_options(WinDurango.KernelX
@@ -45,9 +47,17 @@ target_include_directories(WinDurango.KernelX PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include/WinDurango.KernelX/
     ${CMAKE_SOURCE_DIR}/projects/WinDurango.Common/include
     ${CMAKE_SOURCE_DIR}/projects/WinDurango.Implementation.WinRT/include
+    ${CMAKE_SOURCE_DIR}/projects/WinDurango.Implementation.Native/include
     ${DETOURS_INCLUDE_DIRS}
     ${FFMPEG_INCLUDE_DIRS}
 )
+
+if (WINRT_USE_CROSS_PLATFORM STREQUAL ON)
+    target_link_libraries(WinDurango.KernelX PUBLIC WinDurango.Implementation.Native)
+    target_compile_definitions(WinDurango.KernelX PUBLIC WINRT_CROSS_PLATFORM)
+else()
+    target_link_libraries(WinDurango.KernelX PUBLIC WinDurango.Implementation.WinRT)
+endif()
 
 set_target_properties(WinDurango.KernelX PROPERTIES
     OUTPUT_NAME "kernelx"

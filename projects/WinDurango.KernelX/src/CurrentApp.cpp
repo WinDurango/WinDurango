@@ -130,11 +130,17 @@ HRESULT EraLicenseInformationWrapper::get_IsTrial(boolean *value)
 
 HRESULT EraLicenseInformationWrapper::get_ExpirationDate(ABI::Windows::Foundation::DateTime *value)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     ABI::Windows::Foundation::DateTime time;
     time.UniversalTime = UINT64_MAX;
 
     *value = time;
     return S_OK;
+    #else
+    value->UniversalTime = INT64_MAX;
+
+    return S_OK;
+    #endif
 }
 
 HRESULT EraLicenseInformationWrapper::add_LicenseChanged(ABI::Windows::ApplicationModel::Store::ILicenseChangedEventHandler *handler, EventRegistrationToken *cookie)
@@ -199,6 +205,7 @@ HRESULT EraCurrentAppWrapper::GetTrustLevel(TrustLevel *trustLevel)
 
 HRESULT EraCurrentAppWrapper::get_LicenseInformation(EraILicenseInformation **value)
 {
+    #ifndef WINRT_CROSS_PLATFORM
     ABI::Windows::ApplicationModel::Store::ILicenseInformation *LicenseInformation = nullptr;
     HRESULT hr = m_realCurrentApp->get_LicenseInformation(&LicenseInformation);
     if (SUCCEEDED(hr))
@@ -207,6 +214,11 @@ HRESULT EraCurrentAppWrapper::get_LicenseInformation(EraILicenseInformation **va
     }
 
     return hr;
+    #else
+    *value = new EraLicenseInformationWrapper(nullptr);
+
+    return S_OK;
+    #endif
 }
 
 HRESULT EraCurrentAppWrapper::get_LinkUri(ABI::Windows::Foundation::IUriRuntimeClass **value)
