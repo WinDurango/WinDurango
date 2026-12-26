@@ -58,9 +58,6 @@ HRESULT WDCoreWindow::get_CustomProperties(Collections::IPropertySet** value)
     return E_NOTIMPL;
 }
 
-/**
- * @todo impl
- */
 HRESULT WDCoreWindow::get_Dispatcher(ICoreDispatcher** value) 
 {
     OutputDebugStringA("get_Dispatcher");
@@ -421,6 +418,8 @@ HRESULT WDCoreDispatcher::get_HasThreadAccess(boolean* value)
 HRESULT WDCoreDispatcher::ProcessEvents(CoreProcessEventsOption options) 
 {
     MSG message;
+
+    OutputDebugStringA("ProcessEvents");
 
     if (options == CoreProcessEventsOption_ProcessUntilQuit)
     {
