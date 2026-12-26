@@ -35,7 +35,9 @@ namespace wd::common
         io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\segmdl2.ttf", 30.0f, &config, icon_ranges3);
         io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\segmdl2.ttf", 30.0f, &config, icon_ranges2);
 
+        #ifndef WINRT_CROSS_PLATFORM
         ImGui_ImplUwp_InitForCurrentView();
+        #endif
         ImGui_ImplDX11_Init(m_pDevice, m_pContext);
     }
 
