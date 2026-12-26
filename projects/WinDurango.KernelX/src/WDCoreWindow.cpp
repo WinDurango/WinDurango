@@ -428,6 +428,8 @@ HRESULT WDCoreDispatcher::ProcessEvents(CoreProcessEventsOption options)
             TranslateMessage(&message); 
             DispatchMessageW(&message); 
         }
+    
+        OutputDebugStringA("ProcessEvents1");
         return S_OK;
     }
 
@@ -440,6 +442,8 @@ HRESULT WDCoreDispatcher::ProcessEvents(CoreProcessEventsOption options)
     {
         TranslateMessage(&message); DispatchMessageW(&message);
     }
+
+    OutputDebugStringA("ProcessEvents2");
 
     return S_OK;
 }
