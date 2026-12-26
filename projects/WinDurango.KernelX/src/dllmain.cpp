@@ -9,6 +9,22 @@
 static DWORD ReasonForCall = 0;
 #define RETURN_IF_FAILED(hr) if (FAILED(hr)) return hr
 
+#ifdef WINRT_CROSS_PLATFORM
+using ContextCallbackHook = HRESULT(STDMETHODCALLTYPE*)(IContextCallback*, PFNCONTEXTCALL, ComCallData*, REFIID, int, IUnknown*);
+static ContextCallbackHook TrueContextCallback = nullptr;
+
+/**
+ * @note Docs:
+ * https://learn.microsoft.com/en-us/windows/win32/api/ctxtcall/nf-ctxtcall-icontextcallback-contextcallback
+ */
+static HRESULT STDMETHODCALLTYPE WDContextCallback(IContextCallback* m_class, PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk)
+{
+    OutputDebugStringA("WDCoGetObjectContext 1");
+
+    return pfnCallback(pParam);
+}
+#endif
+
 void KernelxInitialize(HINSTANCE hinstDLL)
 {
     if (!GetConsoleWindow())

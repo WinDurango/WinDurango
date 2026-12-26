@@ -78,14 +78,6 @@ public:
 };
 
 #ifdef WINRT_CROSS_PLATFORM
-using ContextCallbackHook = HRESULT(STDMETHODCALLTYPE*)(IContextCallback*, PFNCONTEXTCALL, ComCallData*, REFIID, int, IUnknown*);
-static ContextCallbackHook TrueContextCallback = nullptr;
-
-/**
- * @note Docs:
- * https://learn.microsoft.com/en-us/windows/win32/api/ctxtcall/nf-ctxtcall-icontextcallback-contextcallback
- */
-static HRESULT STDMETHODCALLTYPE WDContextCallback(IContextCallback* class, PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk);
 ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra();
 
 class WDLaunchActivatedEventArgs : public RuntimeClass<IActivatedEventArgs, ILaunchActivatedEventArgs>

@@ -12,13 +12,6 @@ ABI::Windows::UI::Core::ICoreWindow* get_CoreWindowEra()
     static CoreWindowEra* core_window = new CoreWindowEra();
     return reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(core_window);
 }
-
-HRESULT WDContextCallback(IContextCallback* class, PFNCONTEXTCALL pfnCallback, ComCallData* pParam, REFIID riid, int iMethod, IUnknown* pUnk)
-{
-    OutputDebugStringA("WDCoGetObjectContext 1");
-
-    return pfnCallback(pParam);
-}
 #endif
 
 INT32 CoreApplicationEra::_abi_get_Id(HSTRING *value)
