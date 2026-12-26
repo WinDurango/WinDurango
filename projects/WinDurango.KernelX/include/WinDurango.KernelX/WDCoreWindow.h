@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <wrl.h>
 #include <CoreWindow.h>
+#include <format>
+#include <string>
 
 using namespace Microsoft::WRL;
 using namespace ABI::Windows::Foundation;

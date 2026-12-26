@@ -435,7 +435,10 @@ HRESULT WDCoreDispatcher::ProcessEvents(CoreProcessEventsOption options)
 
     if (options == CoreProcessEventsOption_ProcessOneAndAllPending)
     {
-        WaitMessage();
+        if (!PeekMessageW(&message, nullptr, 0, 0, PM_NOREMOVE))
+        {
+            WaitMessage();
+        }
     }
 
     while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) 
@@ -444,6 +447,20 @@ HRESULT WDCoreDispatcher::ProcessEvents(CoreProcessEventsOption options)
     }
 
     OutputDebugStringA("ProcessEvents2");
+
+    /**
+     * @todo remove later
+     */
+    static bool check_err = false;
+    if (!check_err)
+    {
+        check_err = true;
+        void* sys = *reinterpret_cast<void**>(0x140a8ab78);
+        const char* audio_err_code = reinterpret_cast<const char* (*)()>(0x140015c60)();
+        std::string out_err = std::format("sysloc={}, errcode={}", sys, 
+            (audio_err_code ? audio_err_code : "unk"));
+        OutputDebugStringA(out_err.c_string());
+    }
 
     return S_OK;
 }
