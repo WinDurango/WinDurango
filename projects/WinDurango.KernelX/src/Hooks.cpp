@@ -3,6 +3,7 @@
 #include "kernelx.h"
 #include "Logan.h"
 #include "CurrentApp.h"
+#include "WDDataWroter.h"
 #include <detours/detours.h>
 #include <wrl.h>
 #include <windows.h>
@@ -527,6 +528,11 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
     if (rss == std::string("Windows.Data.Json.JsonObject"))
     {
         return Microsoft::WRL::Make<WDJsonObjectStatics>().CopyTo(iid, factory);
+    }
+
+    if (rss == std::string("Windows.Storage.Streams.DataWriter"))
+    {
+        return Microsoft::WRL::Make<WDDataWriterStatics>().CopyTo(iid, factory);
     }
     #endif
 
