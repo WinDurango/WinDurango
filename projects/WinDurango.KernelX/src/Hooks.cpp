@@ -4,6 +4,7 @@
 #include "CurrentApp.h"
 #include <detours/detours.h>
 #include <wrl.h>
+#include <windows.h>
 #include "MMDeviceEnumerator.h"
 
 using namespace ABI::Windows::ApplicationModel::Store;
@@ -17,6 +18,19 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(_In_ HSTRING activatableClassId, _In
 static PFNROGETACTIVATIONFACTORY g_RoGetActivationFactory = RoGetActivationFactory;
 
 static std::vector<PFNGETACTIVATIONFACTORY> g_RoEntryPoints;
+
+BOOL WDCheckTokenCapability(HANDLE TokenHandle, PSID CapabilitySidToCheck, PBOOL HasCapability)
+{
+    OutputDebugStringA("WDCheckTokenCapability stubbed");
+
+    if (HasCapability == NULL) {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return FALSE;
+    }
+
+    *HasCapability = TRUE;
+    return TRUE;
+}
 
 HRESULT XWineGetImport(_In_opt_ HMODULE Module, _In_ HMODULE ImportModule, _In_ LPCSTR Import,
                        _Out_ PIMAGE_THUNK_DATA *pThunk)
@@ -238,6 +252,10 @@ static void WdRoInitializeLibraries()
         L"SystemUI.Api.dll",
         L"XboxUI.Api.dll",
     };
+
+    #ifdef WINRT_CROSS_PLATFORM
+        XWinePatchImport(L"KinectService.exe", GetModuleHandleW(L"KERNEL32.dll"), "CheckTokenCapability", WDCheckTokenCapability);
+    #endif
 
     for (auto name : s_RoLibraryNames)
     {
