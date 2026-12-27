@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <wrl.h>
 #include <windows.media.contentrestrictions.h>
+#include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Media.ContentRestrictions.h>
 #include <nlohmann/json.hpp>
 
 using namespace Microsoft::WRL;
@@ -15,6 +17,17 @@ using namespace ABI::Windows::System;
 using namespace ABI::Windows::Media::ContentRestrictions;
 
 #ifdef WINRT_CROSS_PLATFORM
+class WDContentRestrictionsBrowsePolicy : public RuntimeClass<IContentRestrictionsBrowsePolicy>
+{
+public:
+    HRESULT STDMETHODCALLTYPE get_GeographicRegion(HSTRING* value) override;
+    HRESULT STDMETHODCALLTYPE get_MaxBrowsableAgeRating(IReference<UINT32>** value) override;
+    HRESULT STDMETHODCALLTYPE get_PreferredAgeRating(IReference<UINT32>** value) override;
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
+};
+
 class WDRatedContentRestrictions : public RuntimeClass<IRatedContentRestrictions>
 {
 public:

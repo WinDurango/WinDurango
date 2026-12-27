@@ -1,10 +1,68 @@
 #include "WDRatedContentRestrictions.h"
 
 #ifdef WINRT_CROSS_PLATFORM
+winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Media::ContentRestrictions::ContentRestrictionsBrowsePolicy> WDGetBrowsePolicyAsync()
+{
+    ComPtr<WDContentRestrictionsBrowsePolicy> browse_policy = Make<WDContentRestrictionsBrowsePolicy>();
+    co_return winrt::Windows::Media::ContentRestrictions::ContentRestrictionsBrowsePolicy{
+        static_cast<IContentRestrictionsBrowsePolicy*>(browse_policy.Detach()), winrt::take_ownership_from_abi };
+}
+
+HRESULT WDContentRestrictionsBrowsePolicy::get_GeographicRegion(HSTRING* value) 
+{
+    OutputDebugStringA("get_GeographicRegion");
+    return WindowsCreateString(L"AU", 2, value);
+}
+
+HRESULT WDContentRestrictionsBrowsePolicy::get_MaxBrowsableAgeRating(IReference<UINT32>** value) 
+{
+    OutputDebugStringA("get_MaxBrowsableAgeRating");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    *value = nullptr;
+
+    return S_OK;
+}
+
+HRESULT WDContentRestrictionsBrowsePolicy::get_PreferredAgeRating(IReference<UINT32>** value) 
+{
+    OutputDebugStringA("get_PreferredAgeRating");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    *value = nullptr;
+    
+    return S_OK;
+}
+
+HRESULT WDContentRestrictionsBrowsePolicy::GetRuntimeClassName(HSTRING* className)
+{
+    return WindowsCreateString(L"Windows.Media.ContentRestrictions.ContentRestrictionsBrowsePolicy", 65, className);
+}
+
+HRESULT WDContentRestrictionsBrowsePolicy::GetTrustLevel(TrustLevel* trustLevel)
+{
+    *trustLevel = BaseTrust;
+    return S_OK;
+}
+
 HRESULT WDRatedContentRestrictions::GetBrowsePolicyAsync(IAsyncOperation<ContentRestrictionsBrowsePolicy*>** value) 
 {
-    OutputDebugStringA("GetBrowsePolicyAsync stubbed");
-    return E_NOTIMPL;
+    OutputDebugStringA("GetBrowsePolicyAsync");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    auto res = WDGetBrowsePolicyAsync();
+
+    *reinterpret_cast<void**>(value) = winrt::detach_abi(res);
+    return S_OK;
 }
 
 HRESULT WDRatedContentRestrictions::GetRestrictionLevelAsync(IRatedContentDescription* ratedContentDescription, IAsyncOperation<ContentAccessRestrictionLevel>** value) 
