@@ -60,4 +60,8 @@ target_compile_definitions(WinDurango.Common PUBLIC
     WINDURANGO_COMMON_RC_VERSION=${PROJECT_VERSION_MAJOR},${PROJECT_VERSION_MINOR},${PROJECT_VERSION_PATCH}
 )
 
+if (WINRT_USE_CROSS_PLATFORM STREQUAL ON)
+    target_compile_definitions(WinDurango.Common PRIVATE WINRT_CROSS_PLATFORM)
+endif()
+
 set_target_properties(WinDurango.Common PROPERTIES LINKER_LANGUAGE CXX)

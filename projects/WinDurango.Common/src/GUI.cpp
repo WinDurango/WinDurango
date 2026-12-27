@@ -23,6 +23,10 @@ namespace wd::common
         io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
         ImFont* mainFont = io.Fonts->AddFontFromFileTTF("C:/Windows/Fonts/Bahnschrift.ttf", 18.0f);
+        if (!mainFont) 
+        {
+            io.Fonts->AddFontDefault();
+        }
 
         ImFontConfig config;
         config.MergeMode = true;
