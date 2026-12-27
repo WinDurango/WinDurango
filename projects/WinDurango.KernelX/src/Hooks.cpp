@@ -35,6 +35,12 @@ BOOL WDCheckTokenCapability(HANDLE TokenHandle, PSID CapabilitySidToCheck, PBOOL
     return TRUE;
 }
 
+HRESULT WDRoCaptureErrorContext(HRESULT hr)
+{
+    winDurango->log.Log("WinDurango::KernelX", "WDRoCaptureErrorContext 0x{:08X}", static_cast<uint32_t>(hr));
+    return S_OK;
+}
+
 HRESULT XWineGetImport(_In_opt_ HMODULE Module, _In_ HMODULE ImportModule, _In_ LPCSTR Import,
                        _Out_ PIMAGE_THUNK_DATA *pThunk)
 {
@@ -299,6 +305,30 @@ static void WdRoInitializeLibraries()
         }
     }
     #ifdef WINRT_CROSS_PLATFORM
+    static std::vector<std::wstring> rocapture_RoLibraryNames = {
+        L"",
+        L"Microsoft.Xbox.Services.dll",
+        L"Microsoft.Xbox.GameChat.dll",
+        L"winrt_x.dll",
+        L"vccorlib110.dll",
+        L"vccorlib140.dll",
+        L"msvcp140.dll",
+        L"concrt140.dll"
+    };
+    
+    if (auto dll = GetModuleHandleW(L"combase.dll"); dll != nullptr)
+    {
+        for (auto name : rocapture_RoLibraryNames)
+        {
+            HMODULE f_dll = GetModuleHandleW(name.empty() ? nullptr : name.c_str());
+            if (f_dll)
+            {
+                XWinePatchImport(f_dll, dll, "RoCaptureErrorContext", WDRoCaptureErrorContext);
+                OutputDebugStringA("patched1");
+            }
+        }
+    }
+
     static std::vector<std::wstring> acphal_RoLibraryNames = {
         L"kernelx.dll",
         L"kernel32.dll",
