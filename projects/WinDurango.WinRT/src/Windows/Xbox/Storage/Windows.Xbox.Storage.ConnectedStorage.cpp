@@ -277,8 +277,9 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 {
     winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Xbox::Storage::ContainerInfo2> containerInfoVector = winrt::single_threaded_vector<winrt::Windows::Xbox::Storage::ContainerInfo2>();
 
-    OutputDebugStringA("GetContainerInfo2Async Stubbed");
+    OutputDebugStringA("GetContainerInfo2Async");
 
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring storagePath = m_storagePath;
     auto storageFolder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(storagePath);
     auto folders = co_await storageFolder.GetFoldersAsync();
@@ -304,6 +305,44 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
         containerInfoVector.Append({folder.Name(), size, displayName, date, false});
     }
+    #else
+    /**
+     * @todo We should use a folder size func when we impl it
+     */
+    for (const auto& folder : m_storageDir->folders())
+    {
+        uint64_t size = 0;
+
+        for (const auto& entry : std::filesystem::recursive_directory_iterator(folder->path()))
+        {
+            if (entry.is_regular_file())
+            {
+                size += entry.file_size();
+            }
+        }
+        
+        winrt::Windows::Foundation::DateTime date = std::chrono::clock_cast<winrt::clock>(folder->lastModified());
+
+        winrt::hstring displayName = {};
+
+        if (folder->fileExists("DisplayName.txt"))
+        {
+            auto file = folder->openFile("DisplayName.txt");
+            if (file)
+            {
+                displayName = winrt::to_hstring(winrt::to_string(file->read()));
+            }
+        }
+
+        if (displayName.empty())
+        {
+            displayName = winrt::to_hstring(winrt::to_string(folder->name()));
+        }
+
+        containerInfoVector.Append(
+            {winrt::to_hstring(winrt::to_string(folder->name())), size, displayName, date, false});
+    }
+    #endif
 
     co_return containerInfoVector.GetView();
 }
@@ -312,8 +351,9 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 {
     winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Xbox::Storage::ContainerInfo> containerInfoVector = winrt::single_threaded_vector<winrt::Windows::Xbox::Storage::ContainerInfo>();
 
-    OutputDebugStringA("GetContainerInfoAsync Stubbed");
+    OutputDebugStringA("GetContainerInfoAsync");
 
+    #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring storagePath = m_storagePath;
     auto storageFolder = co_await winrt::Windows::Storage::StorageFolder::GetFolderFromPathAsync(storagePath);
     auto folders = co_await storageFolder.GetFoldersAsync();
@@ -339,6 +379,15 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
 
         containerInfoVector.Append({folder.Name()});
     }
+    #else
+    /**
+     * @todo We should use a folder size func when we impl it
+     */
+    for (const auto& folder : m_storageDir->folders())
+    {
+        containerInfoVector.Append({winrt::to_hstring(winrt::to_string(folder->name()))});
+    }
+    #endif
 
     co_return containerInfoVector.GetView();
 }
@@ -416,7 +465,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
         wd_folder->createFolder(winrt::to_string(storageType));
     }
 
-    storagePath = wd_folder->path().native();
+    storagePath = wd_folder->createFolder(winrt::to_string(storageType))->path().native()
     #endif
 
     co_return;
@@ -424,7 +473,9 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
 
 winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::DoesFolderExist(winrt::hstring path)
 {
-    OutputDebugStringA("DoesFolderExist Stubbed");
+    OutputDebugStringA("DoesFolderExist");
+
+    #ifndef WINRT_CROSS_PLATFORM
     try
     {
         std::wstring Path = std::filesystem::path(path.c_str()).make_preferred().native();
@@ -440,11 +491,20 @@ winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::D
     }
 
     co_return true;
+    #else
+    /**
+     * @todo We should use our own lib, do this at some point
+     */
+    std::error_code ec;
+    co_return std::filesystem::is_directory(std::filesystem::path(path.c_str()), ec);
+    #endif
 }
 
 winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::DoesFileExist(winrt::Windows::Storage::StorageFolder folder, winrt::hstring path)
 {
     OutputDebugStringA("DoesFileExist Stubbed");
+
+    #ifndef WINRT_CROSS_PLATFORM
     try
     {
         co_await folder.GetFileAsync(path);
@@ -455,6 +515,10 @@ winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::D
     }
 
     co_return true;
+    #else
+    std::error_code ec;
+    co_return std::filesystem::is_regular_file(std::filesystem::path(folder.Path().c_str()) / path.c_str(), ec);
+    #endif
 }
 
 winrt::hstring wd::WinRT::ConnectedStorage::ObtainPackageName()
@@ -475,7 +539,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Initialize
 
     if (m_base_folder) 
     {
-        m_storageDir = m_base_folder->createFolder(name);
+        m_storageDir = m_base_folder->createFolder("WinDurango")->createFolder(name);
     }
     #endif
 
