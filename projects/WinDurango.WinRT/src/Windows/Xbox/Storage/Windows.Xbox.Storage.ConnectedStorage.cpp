@@ -23,7 +23,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
 {
     #ifndef WINRT_CROSS_PLATFORM
     winrt::hstring l_path { (std::filesystem::path(m_storagePath.c_str()) / std::filesystem::path(containerName.c_str())).c_str() };
-    if (!DoesFolderExist(l_path))
+    if (!co_await DoesFolderExist(l_path))
     {
         co_await CreateContainer(containerName);
     }
@@ -330,17 +330,17 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
             auto file = folder->openFile("DisplayName.txt");
             if (file)
             {
-                displayName = winrt::to_hstring(winrt::to_string(file->read()));
+                displayName = winrt::to_hstring(file->read());
             }
         }
 
         if (displayName.empty())
         {
-            displayName = winrt::to_hstring(winrt::to_string(folder->name()));
+            displayName = winrt::to_hstring(folder->name());
         }
 
         containerInfoVector.Append(
-            {winrt::to_hstring(winrt::to_string(folder->name())), size, displayName, date, false});
+            {winrt::to_hstring(folder->name()), size, displayName, date, false});
     }
     #endif
 
@@ -385,7 +385,7 @@ winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collecti
      */
     for (const auto& folder : m_storageDir->folders())
     {
-        containerInfoVector.Append({winrt::to_hstring(winrt::to_string(folder->name()))});
+        containerInfoVector.Append({winrt::to_hstring(folder->name())});
     }
     #endif
 
@@ -465,7 +465,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
         wd_folder->createFolder(winrt::to_string(storageType));
     }
 
-    storagePath = wd_folder->createFolder(winrt::to_string(storageType))->path().native()
+    storagePath = wd_folder->createFolder(winrt::to_string(storageType))->path().native();
     #endif
 
     co_return;
