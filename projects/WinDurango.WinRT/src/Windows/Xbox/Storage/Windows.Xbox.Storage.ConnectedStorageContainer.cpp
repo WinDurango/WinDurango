@@ -28,7 +28,7 @@ namespace winrt::Windows::Xbox::Storage::implementation
     }
     winrt::Windows::Xbox::Storage::ConnectedStorageSpace ConnectedStorageContainer::OwningSpace()
     {
-        return winrt::make<winrt::Windows::Xbox::Storage::implementation::ConnectedStorageSpace>();
+        return winrt::make<winrt::Windows::Xbox::Storage::implementation::ConnectedStorageSpace>(m_connectedStorage);
     }
     winrt::Windows::Foundation::IAsyncAction ConnectedStorageContainer::SubmitUpdatesAsync(winrt::Windows::Foundation::Collections::IMapView<hstring, winrt::Windows::Storage::Streams::IBuffer> blobsToWrite, winrt::Windows::Foundation::Collections::IIterable<hstring> blobsToDelete)
     {
