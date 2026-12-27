@@ -4,6 +4,7 @@
 #include "Logan.h"
 #include "CurrentApp.h"
 #include "WDDataWriter.h"
+#include "WDDataReader.h"
 #include "WDRatedContentRestrictions.h"
 #include <detours/detours.h>
 #include <wrl.h>
@@ -564,6 +565,11 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
     if (rss == std::string("Windows.Storage.Streams.DataWriter"))
     {
         return Microsoft::WRL::Make<WDDataWriterStatics>().CopyTo(iid, factory);
+    }
+
+    if (rss == std::string("Windows.Storage.Streams.DataReader"))
+    {
+        return Microsoft::WRL::Make<WDDataReaderStatics>().CopyTo(iid, factory);
     }
 
     if (rss == std::string("Windows.Media.ContentRestrictions.RatedContentRestrictions"))
