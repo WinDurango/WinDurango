@@ -66,7 +66,7 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
         if (fileBuffer.size() > dataBuffer.Capacity())
         {
             OutputDebugStringA("Read overcap");
-            continue;
+            throw winrt::hresult_error(E_FAIL);
         }
         memcpy(dataBuffer.data(), fileBuffer.data(), fileBuffer.size());
         dataBuffer.Length(static_cast<uint32_t>(fileBuffer.size()));
