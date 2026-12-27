@@ -56,17 +56,20 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Read(winrt
     {
         auto fileName = pair.Key();
         auto file = folder->openFile(winrt::to_string(fileName));
-        if (file->open()) {
-            auto fileBuffer = file->read();
-            auto dataBuffer = pair.Value();
-            if (fileBuffer.size() > dataBuffer.Capacity())
-            {
-                OutputDebugStringA("Read overcap");
-                continue;
-            }
-            memcpy(dataBuffer.data(), fileBuffer.data(), fileBuffer.size());
-            dataBuffer.Length(static_cast<uint32_t>(fileBuffer.size()));
+        if (!file) 
+        {
+            OutputDebugStringA("Read File Doesnt Exist");
+            throw winrt::hresult_error(0x80830008);
         }
+        auto fileBuffer = file->read();
+        auto dataBuffer = pair.Value();
+        if (fileBuffer.size() > dataBuffer.Capacity())
+        {
+            OutputDebugStringA("Read overcap");
+            continue;
+        }
+        memcpy(dataBuffer.data(), fileBuffer.data(), fileBuffer.size());
+        dataBuffer.Length(static_cast<uint32_t>(fileBuffer.size()));
     }
     #endif
 
@@ -415,6 +418,8 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::CreateDire
 
     storagePath = wd_folder->path().native();
     #endif
+
+    co_return;
 }
 
 winrt::Windows::Foundation::IAsyncOperation<bool> wd::WinRT::ConnectedStorage::DoesFolderExist(winrt::hstring path)
@@ -473,4 +478,6 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Initialize
         m_storageDir = m_base_folder->createFolder(name);
     }
     #endif
+
+    co_return;
 }
