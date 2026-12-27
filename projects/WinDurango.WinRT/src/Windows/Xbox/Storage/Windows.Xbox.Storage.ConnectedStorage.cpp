@@ -183,10 +183,13 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(win
          */
         auto m_file = m_cont_folder->createFile("DisplayName.txt");
         
-        if (m_file && m_file->open()) {
-            m_file->write(winrt::to_string(displayName));
-            m_file->close();
+        if (!m_file) {
+            OutputDebugStringA("Failed to create file");
+            throw winrt::hresult_error(E_FAIL);
         }
+
+        m_file->write(winrt::to_string(displayName));
+        m_file->close();
     }
 
     if (blobsToWrite != nullptr)
@@ -194,11 +197,14 @@ winrt::Windows::Foundation::IAsyncAction wd::WinRT::ConnectedStorage::Upload(win
         for (auto const &pair : blobsToWrite)
         {
             auto m_file = m_cont_folder->createFile(pair.Key().c_str());
-
-            if (m_file && m_file->open()) {
-                m_file->write(std::string(reinterpret_cast<char const *>(pair.Value().data()), pair.Value().Length()));
-                m_file->close();
+        
+            if (!m_file) {
+                OutputDebugStringA("Failed to create file");
+                throw winrt::hresult_error(E_FAIL);
             }
+
+            m_file->write(std::string(reinterpret_cast<char const *>(pair.Value().data()), pair.Value().Length()));
+            m_file->close();
         }
     }
 
