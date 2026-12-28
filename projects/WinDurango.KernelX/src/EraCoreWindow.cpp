@@ -245,10 +245,12 @@ HRESULT CoreWindowEra::QueryInterface(const IID &riid, void **ppvObject)
         return S_OK;
     }
 
+    #ifdef WINRT_CROSS_PLATFORM
     if (riid == __uuidof(ICoreWindowInterop))
     {
         return m_realWindow->QueryInterface(riid, ppvObject);
     }
+    #endif
 
     char iidstr[sizeof("{AAAAAAAA-BBBB-CCCC-DDEE-FFGGHHIIJJKK}")];
     OLECHAR iidwstr[sizeof(iidstr)];
