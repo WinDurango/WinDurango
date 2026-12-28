@@ -55,8 +55,8 @@ jobs:
         path: |
           build
           projects/*/Generated Files
-        key: cmake-dbg-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: cmake-dbg-${{ hashFiles('**/CMakeLists.txt') }}-
+        key: cmake-dbg1-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: cmake-dbg1-${{ hashFiles('**/CMakeLists.txt') }}-
     
     - name: Configure CMake
       run: |
@@ -73,7 +73,7 @@ jobs:
         key: vcpkg-bin-${{ hashFiles('vcpkg-cache/**') }}
 
     - name: Build WinDurango
-      run: cmake --build build --config Debug
+      run: cmake --build build --config RelWithDebInfo
     
     - name: Save build cache
       if: ${{ !cancelled() }}
@@ -82,11 +82,11 @@ jobs:
         path: |
           build
           projects/*/Generated Files
-        key: cmake-dbg-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        key: cmake-dbg1-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:
-        name: WinDurango-Debug
-        path: build/bin/Debug/
+        name: WinDurango-RelWithDebInfo
+        path: build/bin/RelWithDebInfo/
         archive: true
