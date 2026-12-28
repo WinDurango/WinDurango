@@ -89,6 +89,7 @@ namespace winrt::Windows::Xbox::Input::implementation
          * @brief How many ms to check for mouse input
          */
         float fpsCheck = 8.0f;
+        float smoothing = 25.0f;
         
         std::chrono::steady_clock::time_point l_time = std::chrono::steady_clock::now();
         float last_x = 0.0f;

@@ -550,24 +550,24 @@ namespace winrt::Windows::Xbox::Input::implementation
         {
             auto now = std::chrono::steady_clock::now();
             float last = std::chrono::duration<float, std::milli>(now - l_time).count();
+            l_time = now;
 
             HWND hwnd = GetForegroundWindow();
             DWORD pid = 0;
             if (!GetWindowThreadProcessId(hwnd, &pid) || pid != GetCurrentProcessId())
             {
-                hwnd = nullptr;
                 last_x = 0.0f;
                 last_y = 0.0f;
                 g_mouse_x = 0;
                 g_mouse_y = 0;
-                firstFrame = true;
+                return reading;
             }
 
             HookMouseProc(hwnd);
 
             RECT MouseArea {};
             
-            if (hwnd && GetClientRect(hwnd, &MouseArea))
+            if (GetClientRect(hwnd, &MouseArea))
             {
                 //p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
                 
@@ -577,31 +577,22 @@ namespace winrt::Windows::Xbox::Input::implementation
                 POINT centre {MouseArea.right / 2, MouseArea.bottom / 2};
                 ClientToScreen(hwnd, &centre);
                 SetCursorPos(centre.x, centre.y);
-
-                float dx = static_cast<float>(g_mouse_x.exchange(0));
-                float dy = static_cast<float>(g_mouse_y.exchange(0));
-                float length = std::hypot(dx, dy);
-
-                last_x = 0.0f;
-                last_y = 0.0f;
-
-                if (!firstFrame && length > 0.0f)
-                {
-                    float speed = length / std::clamp(last, 1.0f, 50.0f);
-                    float magnitude = std::clamp(deadzone + speed * sensitivity, 0.0f, 1.0f);
-                    last_x = dx / length * magnitude;
-                    last_y = -dy / length * magnitude;
-                }
-                l_time = now;
             }
-            
-            /**
-             * @note We should only change the values when our calc'd mouse pos > 0
-             */
-            if (last_x != 0.0f || last_y != 0.0f)
+
+            float dx = static_cast<float>(g_mouse_x.exchange(0));
+            float dy = static_cast<float>(g_mouse_y.exchange(0));
+            float decay = std::exp(-last / smoothing);
+
+            last_x = last_x * decay + dx / smoothing;
+            last_y = last_y * decay + dy / smoothing;
+
+            float speed = std::hypot(last_x, last_y);
+
+            if (speed > 0.01f)
             {
-                reading.RightThumbstickX = last_x;
-                reading.RightThumbstickY = last_y;
+                float magnitude = std::clamp(deadzone + speed * sensitivity, 0.0f, 1.0f);
+                reading.RightThumbstickX = last_x / speed * magnitude;
+                reading.RightThumbstickY = -last_y  / speed * magnitude;
             }
         }
 
