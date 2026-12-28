@@ -490,7 +490,7 @@ namespace winrt::Windows::Xbox::Input::implementation
             POINT MousePosition{};
             GetCursorPos(&MousePosition);
 
-            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", std::format("Mouse {} {}", MousePosition.x, MousePosition.y).c_str());
+            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
 
             if (firstFrame)
             {
