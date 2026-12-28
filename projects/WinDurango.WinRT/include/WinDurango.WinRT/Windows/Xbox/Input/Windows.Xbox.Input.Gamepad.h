@@ -1,6 +1,8 @@
 #pragma once
 #include <winrt/Windows.Foundation.Collections.h>
 #include <Xinput.h>
+#include <chrono>
+#include <cmath>
 #include "Windows.Xbox.Input.Gamepad.g.h"
 #include "Windows.Xbox.Input.GamepadAddedEventArgs.g.h"
 #include "Windows.Xbox.Input.GamepadRemovedEventArgs.g.h"
@@ -81,9 +83,16 @@ namespace winrt::Windows::Xbox::Input::implementation
         winrt::Windows::Xbox::Input::GamepadReading GetCurrentReading();
         winrt::Windows::Xbox::Input::RawGamepadReading GetRawCurrentReading();
     private:
-        POINT prev{ 0, 0 };
-        float deltaSumX = 0.0f;
-        float deltaSumY = 0.0f;
+        float sensitivity = 0.5f;
+        float deadzone = 0.25f;
+        /**
+         * @brief How many ms to check for mouse input
+         */
+        float fpsCheck = 16.0f;
+        
+        std::chrono::steady_clock::time_point l_time = std::chrono::steady_clock::now();
+        float last_x = 0.0f;
+        float last_y = 0.0f;
         bool firstFrame = true;
         
         uint64_t id = 0;

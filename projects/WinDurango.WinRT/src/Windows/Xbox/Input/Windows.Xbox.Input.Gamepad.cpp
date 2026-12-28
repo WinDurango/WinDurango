@@ -489,48 +489,54 @@ namespace winrt::Windows::Xbox::Input::implementation
 
         if (m_IsMouseLockEnabled)
         {
-            POINT MousePosition{};
-            GetCursorPos(&MousePosition);
+            auto now = std::chrono::steady_clock::now();
+            float last = std::chrono::duration<float, std::milli>(now - l_time).count();
 
-            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
-
-            if (firstFrame)
+            HWND hwnd = GetForegroundWindow();
+            RECT MouseArea {};
+            POINT MousePosition {};
+            
+            if ((firstFrame || last >= fpsCheck) && 
+                hwnd && 
+                GetClientRect(hwnd, &MouseArea) && 
+                GetCursorPos(&MousePosition))
             {
-                prev = MousePosition;
+                p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
+                
+                /**
+                 * @note This new center calc should allow it to work even if the window is on a corner of the screen
+                 */
+                POINT centre {MouseArea.right / 2, MouseArea.bottom / 2};
+                ClientToScreen(hwnd, &centre);
+                SetCursorPos(centre.x, centre.y);
+
+                float dx = static_cast<float>(MousePosition.x - centre.x);
+                float dy = static_cast<float>(MousePosition.y - centre.y);
+                float length = std::hypot(dx, dy);
+
+                last_x = 0.0f;
+                last_y = 0.0f;
+
+                if (!firstFrame && length > 0.0f)
+                {
+                    float speed = length / std::clamp(last, 1.0f, 50.0f);
+                    float magnitude = std::clamp(deadzone + speed * sensitivity, 0.0f, 1.0f);
+                    last_x = dx / length * magnitude;
+                    last_y = -dy / length * magnitude;
+                }
+
                 firstFrame = false;
+                l_time = now;
             }
-
-            const int dx = MousePosition.x - prev.x;
-            const int dy = MousePosition.y - prev.y;
-
-            deltaSumX += dx;
-            deltaSumY += dy;
-            prev = MousePosition;
-
-            const int centerX = GetSystemMetrics(SM_CXSCREEN) / 2;
-            const int centerY = GetSystemMetrics(SM_CYSCREEN) / 2;
-
-            SetCursorPos(centerX, centerY);
-
-            prev.x = centerX;
-            prev.y = centerY;
-
-            auto sign = [](float v) { return (v > 0) - (v < 0); };
-        
-            float x = -std::exp((-1.0f / 5.0f) * std::abs(deltaSumX)) + 1.0f;
-            float y = -std::exp((-1.0f / 5.0f) * std::abs(deltaSumY)) + 1.0f;
-
-            x *= sign(deltaSumX);
-            y *= -sign(deltaSumY);
-
-            if (x != 0 || y != 0)
+            
+            /**
+             * @note We should only change the values when our calc'd mouse pos > 0
+             */
+            if (last_x != 0.0f || last_y != 0.0f)
             {
-                reading.RightThumbstickX = std::clamp(x, -1.0f, 1.0f);
-                reading.RightThumbstickY = std::clamp(y, -1.0f, 1.0f);
+                reading.RightThumbstickX = last_x;
+                reading.RightThumbstickY = last_y;
             }
-
-            deltaSumX = 0.0f;
-            deltaSumY = 0.0f;
         }
 
         return reading;
