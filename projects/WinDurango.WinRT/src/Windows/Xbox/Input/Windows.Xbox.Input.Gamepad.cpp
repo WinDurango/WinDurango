@@ -485,10 +485,10 @@ namespace winrt::Windows::Xbox::Input::implementation
         {
             m_IsMouseLockEnabled = !m_IsMouseLockEnabled;
         }
-        #endif
 
         if (m_IsMouseLockEnabled)
         {
+        #endif
             POINT MousePosition{};
             GetCursorPos(&MousePosition);
 
@@ -531,7 +531,9 @@ namespace winrt::Windows::Xbox::Input::implementation
 
             deltaSumX = 0.0f;
             deltaSumY = 0.0f;
+        #ifndef WINRT_CROSS_PLATFORM
         }
+        #endif
 
         return reading;
     }
