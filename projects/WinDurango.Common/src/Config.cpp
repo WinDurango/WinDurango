@@ -24,7 +24,8 @@ std::string jsonTemplate = R"({
         "RightShoulder": 163,
         "LeftTrigger": 1,
         "RightTrigger": 2
-    }
+    },
+    "fpsLimit": 60
 })";
 
 bool wd::common::Config::parse()
