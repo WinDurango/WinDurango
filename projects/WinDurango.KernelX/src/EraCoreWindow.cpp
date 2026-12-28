@@ -245,6 +245,11 @@ HRESULT CoreWindowEra::QueryInterface(const IID &riid, void **ppvObject)
         return S_OK;
     }
 
+    if (riid == __uuidof(ICoreWindowInterop))
+    {
+        return m_realWindow->QueryInterface(riid, ppvObject);
+    }
+
     char iidstr[sizeof("{AAAAAAAA-BBBB-CCCC-DDEE-FFGGHHIIJJKK}")];
     OLECHAR iidwstr[sizeof(iidstr)];
     StringFromGUID2(riid, iidwstr, ARRAYSIZE(iidwstr));
