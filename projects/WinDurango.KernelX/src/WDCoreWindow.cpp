@@ -117,7 +117,7 @@ HRESULT WDCoreWindow::get_Visible(boolean* value)
 HRESULT WDCoreWindow::Activate() 
 {
     OutputDebugStringA("Activate");
-    ShowWindow(m_hwnd, SW_SHOW);
+    ShowWindow(m_hwnd, SW_SHOWMAXIMIZED);
     return S_OK;
 }
 
