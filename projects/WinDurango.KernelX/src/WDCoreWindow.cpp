@@ -455,7 +455,7 @@ HRESULT WDCoreDispatcher::RunAsync(CoreDispatcherPriority priority, IDispatchedH
 {
     OutputDebugStringA("RunAsync stubbed");
     *value = nullptr;
-    return E_NOTIMPL;
+    return S_OK;
 }
 
 HRESULT WDCoreDispatcher::RunIdleAsync(IIdleDispatchedHandler* agileCallback, IAsyncAction** value) 
