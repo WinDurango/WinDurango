@@ -567,8 +567,7 @@ namespace winrt::Windows::Xbox::Input::implementation
 
             RECT MouseArea {};
             
-            if ((firstFrame || last >= fpsCheck) && 
-                hwnd && GetClientRect(hwnd, &MouseArea))
+            if (hwnd && GetClientRect(hwnd, &MouseArea))
             {
                 //p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
                 
@@ -593,8 +592,6 @@ namespace winrt::Windows::Xbox::Input::implementation
                     last_x = dx / length * magnitude;
                     last_y = -dy / length * magnitude;
                 }
-
-                firstFrame = false;
                 l_time = now;
             }
             
