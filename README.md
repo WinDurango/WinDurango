@@ -158,10 +158,10 @@ WinDurango does not have a fixed and correct minimum requirements list, as some 
 <!-- ROADMAP -->
 ## Roadmap
 
-- [ ] Get Minecraft: Xbox One Edition (versions 1.61.X.X) to a playable state
+- [X] Get Minecraft: Xbox One Edition (versions 1.61.X.X) to a playable state
 - [ ] Get Forza Horizon 2 and it's variants to a playable state
 - [ ] Get Forza Motorsport 5 to a playable state
-- [ ] Get Peggle 2 to a playable state
+- [X] Get Peggle 2 to a playable state
 
 
 <!-- CONTRIBUTING -->
