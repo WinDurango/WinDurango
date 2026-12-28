@@ -1,6 +1,8 @@
 #pragma once
 #include <winrt/Windows.Foundation.Collections.h>
 #include <Xinput.h>
+#include <chrono>
+#include <cmath>
 #include "Windows.Xbox.Input.Gamepad.g.h"
 #include "Windows.Xbox.Input.GamepadAddedEventArgs.g.h"
 #include "Windows.Xbox.Input.GamepadRemovedEventArgs.g.h"
@@ -81,9 +83,17 @@ namespace winrt::Windows::Xbox::Input::implementation
         winrt::Windows::Xbox::Input::GamepadReading GetCurrentReading();
         winrt::Windows::Xbox::Input::RawGamepadReading GetRawCurrentReading();
     private:
-        POINT prev{ 0, 0 };
-        float deltaSumX = 0.0f;
-        float deltaSumY = 0.0f;
+        float sensitivity = 0.4f;
+        float deadzone = 0.25f;
+        /**
+         * @brief How many ms to check for mouse input
+         */
+        float fpsCheck = 8.0f;
+        float smoothing = 25.0f;
+        
+        std::chrono::steady_clock::time_point l_time = std::chrono::steady_clock::now();
+        float last_x = 0.0f;
+        float last_y = 0.0f;
         bool firstFrame = true;
         
         uint64_t id = 0;
@@ -91,7 +101,7 @@ namespace winrt::Windows::Xbox::Input::implementation
         static winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Xbox::Input::GamepadAddedEventArgs>> e_GamepadAdded;
         static winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Xbox::Input::GamepadRemovedEventArgs>> e_GamepadRemoved;
         static winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Xbox::Input::IGamepad> a_gamepads;
-        bool m_IsMouseLockEnabled = false;
+        bool m_IsMouseLockEnabled = true;
     };
 }
 namespace winrt::Windows::Xbox::Input::factory_implementation

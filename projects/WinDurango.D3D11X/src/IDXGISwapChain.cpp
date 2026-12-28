@@ -74,7 +74,7 @@ template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetDevice(REFIID riid, void **
 //
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::Present(uint32_t SyncInterval, uint32_t Flags)
 {
-    static FPSLimiter Limiter(60.0);
+    static FPSLimiter Limiter(p_wd->config["fpsLimit"]);
     Limiter.BeginFrame();
 
     if (!m_wasIMGUIinitialized)
@@ -91,7 +91,7 @@ template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::Present(uint32_t SyncInterval,
     p_wd->gui.Render();
 
     Limiter.Wait();
-    return m_pFunction->Present(0, Flags); //SyncInterval should be 0, as there's a FPS cap.
+    return m_pFunction->Present(0, Flags | DXGI_PRESENT_ALLOW_TEARING); //SyncInterval should be 0, as there's a FPS cap.
 }
 
 template <abi_t ABI> HRESULT DXGISwapChain1<ABI>::GetBuffer(UINT Buffer, REFIID riid, void **ppSurface)
@@ -221,7 +221,7 @@ template <abi_t ABI>
 HRESULT DXGISwapChain1<ABI>::Present1(uint32_t SyncInterval, uint32_t PresentFlags,
                                       DXGI_PRESENT_PARAMETERS const *pPresentParameters)
 {
-    static FPSLimiter Limiter(60.0);
+    static FPSLimiter Limiter(p_wd->config["fpsLimit"]);
     Limiter.BeginFrame();
 
     if (!m_wasIMGUIinitialized)

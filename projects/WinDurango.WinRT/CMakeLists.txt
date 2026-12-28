@@ -5,6 +5,8 @@ set(VERSION_SUFFIX "-dev.1") # used for non-stable versions, otherwise blank
 set(CMAKE_CXX_STANDARD 20)
 
 add_compile_definitions(_AMD64_)
+add_compile_options(/Zi)
+add_link_options(/DEBUG)
 
 make_directory(${CMAKE_BINARY_DIR}/WinMetadata)
 file(GLOB IDL_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/idl/*.idl")

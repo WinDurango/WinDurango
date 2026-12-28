@@ -24,7 +24,8 @@ std::string jsonTemplate = R"({
         "RightShoulder": 163,
         "LeftTrigger": 1,
         "RightTrigger": 2
-    }
+    },
+    "fpsLimit": 60
 })";
 
 bool wd::common::Config::parse()
@@ -37,11 +38,11 @@ bool wd::common::Config::parse()
          * @note oop, forgot to open it - CT5
          */
         if (!pDirectory->fileExists("winDurango.json")) {
-            pFile = pDirectory->CreateFile("winDurango.json");
+            pFile = pDirectory->createFile("winDurango.json");
             pFile->open();
             pFile->write(jsonTemplate);
         } else {
-            pFile = pDirectory->CreateFile("winDurango.json");
+            pFile = pDirectory->createFile("winDurango.json");
             pFile->open();
         }
         

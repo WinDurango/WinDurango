@@ -6,6 +6,7 @@
     "detours",
     "directxtex",
     "kinectsdk2",
+    "nlohmann-json",
     "zlib",
     {
       "name": "ffmpeg",

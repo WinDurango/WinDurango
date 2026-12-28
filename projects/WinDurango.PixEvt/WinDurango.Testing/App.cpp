@@ -96,9 +96,9 @@ struct App : implements<App, IFrameworkViewSource, IFrameworkView>
             std::wcout << L"Name: " << id.c_str() << L"\n";
             wd::impl::winrt::interfaces::storage::WinRTDirectory dir("");
             dir.open();
-            auto wddir = dir.CreateFolder("WinDurango");
+            auto wddir = dir.createFolder("WinDurango");
             wddir->open();
-            auto wdlog = wddir->CreateFile("log.txt");
+            auto wdlog = wddir->createFile("log.txt");
             wdlog->open();
             (*wdlog) << std::string("Testing");
             logthing = wd::common::Logging(wdlog);

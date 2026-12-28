@@ -18,10 +18,17 @@ namespace winrt::Windows::Xbox::Storage::implementation
         auto items = co_await m_connectedStorage->GetContainerInfoAsync();
         co_return items.Size();
     }
-    winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Xbox::Storage::ContainerInfo2>> ContainerInfoQueryResult::GetContainerInfo2Async(uint32_t unk, uint32_t unka)
+    winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Xbox::Storage::ContainerInfo2>> ContainerInfoQueryResult::GetContainerInfo2Async(uint32_t startIndex, uint32_t maxNumberOfItems)
     {
-        p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::Storage", "Unimplemented: GetContainerInfo2Async(uint32_t, uint32_t)");
-        throw hresult_not_implemented();
+        auto data = co_await m_connectedStorage->GetContainerInfo2Async();
+        auto res = winrt::single_threaded_vector<winrt::Windows::Xbox::Storage::ContainerInfo2>();
+
+        for (uint32_t i = startIndex; (i < data.Size()) && (res.Size() < maxNumberOfItems); i++)
+        {
+            res.Append(data.GetAt(i));
+        }
+
+        co_return res.GetView();
     }
     winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Xbox::Storage::ContainerInfo2>> ContainerInfoQueryResult::GetContainerInfo2Async()
     {

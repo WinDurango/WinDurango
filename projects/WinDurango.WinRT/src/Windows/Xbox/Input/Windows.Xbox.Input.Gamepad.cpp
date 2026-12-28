@@ -24,6 +24,65 @@ PFN_XInputSetState XInput1_3SetState;
 
 namespace winrt::Windows::Xbox::Input::implementation
 {
+    std::atomic<long> g_mouse_x{0};
+    std::atomic<long> g_mouse_y{0};
+
+    WNDPROC g_old_proc = nullptr;
+
+    LRESULT CALLBACK MouseProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+    {
+        if (uMsg == WM_INPUT)
+        {
+            RAWINPUT raw_inp{};
+            UINT size = sizeof(raw_inp);
+            if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &raw_inp, &size, sizeof(RAWINPUTHEADER)) <= sizeof(raw_inp))
+            {
+                if (raw_inp.header.dwType == RIM_TYPEMOUSE &&
+                    !(raw_inp.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE))
+                {
+                    g_mouse_x += raw_inp.data.mouse.lLastX;
+                    g_mouse_y += raw_inp.data.mouse.lLastY;
+                }
+            }
+        }
+        return CallWindowProcW(g_old_proc, hwnd, uMsg, wParam, lParam);
+    }
+
+    void HookMouseProc(HWND hwnd)
+    {
+        if (!hwnd || g_old_proc)
+        {
+            return;
+        }
+
+        /**
+         * @note wrong window proc
+         */
+        DWORD pid = 0;
+        if (!GetWindowThreadProcessId(hwnd, &pid) || pid != GetCurrentProcessId())
+        {
+            return;
+        }
+
+        /**
+         * @note From:
+         *  https://stackoverflow.com/questions/49572093/getrawinputdata-within-a-simple-main
+         */
+        RAWINPUTDEVICE Rid{};
+        Rid.usUsagePage = 0x01;
+        Rid.usUsage = 0x02;
+        Rid.dwFlags = 0;
+        Rid.hwndTarget = hwnd;
+
+        if (!RegisterRawInputDevices(&Rid, 1, sizeof(Rid)))
+        {
+            return;
+        }
+
+        g_old_proc = (WNDPROC)GetWindowLongPtrW(hwnd, GWLP_WNDPROC);
+        SetWindowLongPtrW(hwnd, GWLP_WNDPROC, (LONG_PTR)MouseProc);
+    }
+
     winrt::Windows::Xbox::Input::Gamepad GamepadAddedEventArgs::Gamepad()
     {
         return gamepad;
@@ -479,54 +538,62 @@ namespace winrt::Windows::Xbox::Input::implementation
             reading.LeftTrigger = 1.0f;
         }
 
+        #ifndef WINRT_CROSS_PLATFORM
         //Toggles the mouse lock
         if (GetAsyncKeyState(VK_F9) & 0x8000)
         {
             m_IsMouseLockEnabled = !m_IsMouseLockEnabled;
         }
+        #endif
 
         if (m_IsMouseLockEnabled)
         {
-            POINT MousePosition{};
-            GetCursorPos(&MousePosition);
+            auto now = std::chrono::steady_clock::now();
+            float last = std::chrono::duration<float, std::milli>(now - l_time).count();
+            l_time = now;
 
-            if (firstFrame)
+            HWND hwnd = GetForegroundWindow();
+            DWORD pid = 0;
+            if (!GetWindowThreadProcessId(hwnd, &pid) || pid != GetCurrentProcessId())
             {
-                prev = MousePosition;
-                firstFrame = false;
+                last_x = 0.0f;
+                last_y = 0.0f;
+                g_mouse_x = 0;
+                g_mouse_y = 0;
+                return reading;
             }
 
-            const int dx = MousePosition.x - prev.x;
-            const int dy = MousePosition.y - prev.y;
+            HookMouseProc(hwnd);
 
-            deltaSumX += dx;
-            deltaSumY += dy;
-            prev = MousePosition;
-
-            const int centerX = GetSystemMetrics(SM_CXSCREEN) / 2;
-            const int centerY = GetSystemMetrics(SM_CYSCREEN) / 2;
-
-            SetCursorPos(centerX, centerY);
-
-            prev.x = centerX;
-            prev.y = centerY;
-
-            auto sign = [](float v) { return (v > 0) - (v < 0); };
-        
-            float x = -std::exp((-1.0f / 5.0f) * std::abs(deltaSumX)) + 1.0f;
-            float y = -std::exp((-1.0f / 5.0f) * std::abs(deltaSumY)) + 1.0f;
-
-            x *= sign(deltaSumX);
-            y *= -sign(deltaSumY);
-
-            if (x != 0 || y != 0)
+            RECT MouseArea {};
+            
+            if (GetClientRect(hwnd, &MouseArea))
             {
-                reading.RightThumbstickX = std::clamp(x, -1.0f, 1.0f);
-                reading.RightThumbstickY = std::clamp(y, -1.0f, 1.0f);
+                //p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
+                
+                /**
+                 * @note This new center calc should allow it to work even if the window is on a corner of the screen
+                 */
+                POINT centre {MouseArea.right / 2, MouseArea.bottom / 2};
+                ClientToScreen(hwnd, &centre);
+                SetCursorPos(centre.x, centre.y);
             }
 
-            deltaSumX = 0.0f;
-            deltaSumY = 0.0f;
+            float dx = static_cast<float>(g_mouse_x.exchange(0));
+            float dy = static_cast<float>(g_mouse_y.exchange(0));
+            float decay = std::exp(-last / smoothing);
+
+            last_x = last_x * decay + dx / smoothing;
+            last_y = last_y * decay + dy / smoothing;
+
+            float speed = std::hypot(last_x, last_y);
+
+            if (speed > 0.01f)
+            {
+                float magnitude = std::clamp(deadzone + speed * sensitivity, 0.0f, 1.0f);
+                reading.RightThumbstickX = last_x / speed * magnitude;
+                reading.RightThumbstickY = -last_y  / speed * magnitude;
+            }
         }
 
         return reading;

@@ -9,6 +9,7 @@
 #include "WinDurango.Common/Interfaces/Storage/Directory.h"
 #include "WinDurango.Common/WinDurango.h"
 #include "WinDurango.Implementation.WinRT/Interfaces/Storage/Directory.h"
+#include "WinDurango.Implementation.Native/Interfaces/Storage/Directory.h"
 
 // Most of those came from XWine1
 //(More specifically, SlimEra).
