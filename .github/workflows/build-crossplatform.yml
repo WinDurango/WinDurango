@@ -55,14 +55,14 @@ jobs:
         path: |
           build
           projects/*/Generated Files
-        key: cmake-rel-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: cmake-rel-${{ hashFiles('**/CMakeLists.txt') }}-
+        key: cmake-dbg-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: cmake-dbg-${{ hashFiles('**/CMakeLists.txt') }}-
     
     - name: Configure CMake
       run: |
           New-Item -ItemType Directory -Force -Path build
           cd build
-          cmake .. -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-release -DVCPKG_HOST_TRIPLET=x64-windows-release -DWINRT_USE_CROSS_PLATFORM=ON
+          cmake .. -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows -DVCPKG_HOST_TRIPLET=x64-windows-release -DWINRT_USE_CROSS_PLATFORM=ON
           cd ../
 
     - name: Save VCPkg packages
@@ -73,7 +73,7 @@ jobs:
         key: vcpkg-bin-${{ hashFiles('vcpkg-cache/**') }}
 
     - name: Build WinDurango
-      run: cmake --build build --config Release 
+      run: cmake --build build --config Debug
     
     - name: Save build cache
       if: ${{ !cancelled() }}
@@ -82,11 +82,11 @@ jobs:
         path: |
           build
           projects/*/Generated Files
-        key: cmake-rel-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        key: cmake-dbg-${{ hashFiles('**/CMakeLists.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:
-        name: WinDurango-Release
-        path: build/bin/Release/
+        name: WinDurango-Debug
+        path: build/bin/Debug/
         archive: true
