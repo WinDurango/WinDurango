@@ -307,6 +307,14 @@ static void WdRoInitializeLibraries()
         }
     }
     #ifdef WINRT_CROSS_PLATFORM
+    /**
+     * @note for Sonic Mania
+     */
+    if (auto dll = LoadLibraryW(L"d3d11_x.dll"); dll != nullptr)
+    {
+        XWinePatchImport(dll, GetModuleHandleW(L"combase.dll"), "RoGetActivationFactory", WdRoGetActivationFactory);
+    }
+
     static std::vector<std::wstring> rocapture_RoLibraryNames = {
         L"",
         L"Microsoft.Xbox.Services.dll",
