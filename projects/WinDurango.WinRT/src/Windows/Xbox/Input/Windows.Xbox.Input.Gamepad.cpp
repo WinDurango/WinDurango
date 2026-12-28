@@ -501,7 +501,7 @@ namespace winrt::Windows::Xbox::Input::implementation
                 GetClientRect(hwnd, &MouseArea) && 
                 GetCursorPos(&MousePosition))
             {
-                p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
+                //p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
                 
                 /**
                  * @note This new center calc should allow it to work even if the window is on a corner of the screen
