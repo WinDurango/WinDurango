@@ -24,6 +24,65 @@ PFN_XInputSetState XInput1_3SetState;
 
 namespace winrt::Windows::Xbox::Input::implementation
 {
+    std::atomic<long> g_mouse_x{0};
+    std::atomic<long> g_mouse_y{0};
+
+    WNDPROC g_old_proc = nullptr;
+
+    LRESULT CALLBACK MouseProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+    {
+        if (uMsg == WM_INPUT)
+        {
+            RAWINPUT raw_inp{};
+            UINT size = sizeof(raw_inp);
+            if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, &raw_inp, &size, sizeof(RAWINPUTHEADER)) <= sizeof(raw_inp))
+            {
+                if (raw_inp.header.dwType == RIM_TYPEMOUSE &&
+                    !(raw_inp.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE))
+                {
+                    g_mouse_x += raw_inp.data.mouse.lLastX;
+                    g_mouse_y += raw_inp.data.mouse.lLastY;
+                }
+            }
+        }
+        return CallWindowProcW(g_old_proc, hwnd, uMsg, wParam, lParam);
+    }
+
+    void HookMouseProc(HWND hwnd)
+    {
+        if (!hwnd || g_old_proc)
+        {
+            return;
+        }
+
+        /**
+         * @note wrong window proc
+         */
+        DWORD pid = 0;
+        if (!GetWindowThreadProcessId(hwnd, &pid) || pid != GetCurrentProcessId())
+        {
+            return;
+        }
+
+        /**
+         * @note From:
+         *  https://stackoverflow.com/questions/49572093/getrawinputdata-within-a-simple-main
+         */
+        RAWINPUTDEVICE Rid{};
+        Rid.usUsagePage = 0x01;
+        Rid.usUsage = 0x02;
+        Rid.dwFlags = 0;
+        Rid.hwndTarget = hwnd;
+
+        if (!RegisterRawInputDevices(&Rid, 1, sizeof(Rid)))
+        {
+            return;
+        }
+
+        g_old_proc = (WNDPROC)GetWindowLongPtrW(hwnd, GWLP_WNDPROC);
+        SetWindowLongPtrW(hwnd, GWLP_WNDPROC, (LONG_PTR)MouseProc);
+    }
+
     winrt::Windows::Xbox::Input::Gamepad GamepadAddedEventArgs::Gamepad()
     {
         return gamepad;
@@ -493,13 +552,23 @@ namespace winrt::Windows::Xbox::Input::implementation
             float last = std::chrono::duration<float, std::milli>(now - l_time).count();
 
             HWND hwnd = GetForegroundWindow();
+            DWORD pid = 0;
+            if (!GetWindowThreadProcessId(hwnd, &pid) || pid != GetCurrentProcessId())
+            {
+                hwnd = nullptr;
+                last_x = 0.0f;
+                last_y = 0.0f;
+                g_mouse_x = 0;
+                g_mouse_y = 0;
+                firstFrame = true;
+            }
+
+            HookMouseProc(hwnd);
+
             RECT MouseArea {};
-            POINT MousePosition {};
             
             if ((firstFrame || last >= fpsCheck) && 
-                hwnd && 
-                GetClientRect(hwnd, &MouseArea) && 
-                GetCursorPos(&MousePosition))
+                hwnd && GetClientRect(hwnd, &MouseArea))
             {
                 //p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Mouse {} {}", MousePosition.x, MousePosition.y);
                 
@@ -510,8 +579,8 @@ namespace winrt::Windows::Xbox::Input::implementation
                 ClientToScreen(hwnd, &centre);
                 SetCursorPos(centre.x, centre.y);
 
-                float dx = static_cast<float>(MousePosition.x - centre.x);
-                float dy = static_cast<float>(MousePosition.y - centre.y);
+                float dx = static_cast<float>(g_mouse_x.exchange(0));
+                float dy = static_cast<float>(g_mouse_y.exchange(0));
                 float length = std::hypot(dx, dy);
 
                 last_x = 0.0f;

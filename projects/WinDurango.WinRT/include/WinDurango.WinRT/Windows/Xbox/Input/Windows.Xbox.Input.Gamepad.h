@@ -83,7 +83,7 @@ namespace winrt::Windows::Xbox::Input::implementation
         winrt::Windows::Xbox::Input::GamepadReading GetCurrentReading();
         winrt::Windows::Xbox::Input::RawGamepadReading GetRawCurrentReading();
     private:
-        float sensitivity = 3.5f;
+        float sensitivity = 0.4f;
         float deadzone = 0.25f;
         /**
          * @brief How many ms to check for mouse input
