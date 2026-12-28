@@ -479,11 +479,13 @@ namespace winrt::Windows::Xbox::Input::implementation
             reading.LeftTrigger = 1.0f;
         }
 
+        #ifndef WINRT_CROSS_PLATFORM
         //Toggles the mouse lock
         if (GetAsyncKeyState(VK_F9) & 0x8000)
         {
             m_IsMouseLockEnabled = !m_IsMouseLockEnabled;
         }
+        #endif
 
         if (m_IsMouseLockEnabled)
         {
