@@ -45,7 +45,10 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         {
             FARPROC CreateWindowInBandEx = GetProcAddress(User32, "CreateWindowInBandEx");
             TrueCreateWindowInBandEx = reinterpret_cast<PCreateWindowInBandEx>(CreateWindowInBandEx);
-            DetourAttach(&reinterpret_cast<PVOID &>(TrueCreateWindowInBandEx), EraCreateWindowInBandEx);
+            if (TrueCreateWindowInBandEx)
+            {
+                DetourAttach(&reinterpret_cast<PVOID &>(TrueCreateWindowInBandEx), EraCreateWindowInBandEx);
+            }
         }
 
         //Halo 5: Guardians
