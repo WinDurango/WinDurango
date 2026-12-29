@@ -6,35 +6,59 @@ namespace WinDurango {
     }
 
     std::jthread Watchdog::observe(const std::wstring& file_name) {
-        std::wstring command = L"\"" + file_name + L"\"";
-
-        STARTUPINFOW startup_info{};
-        startup_info.cb = sizeof(startup_info);
-        PROCESS_INFORMATION process_info{};
-
-        if (!CreateProcessW(file_name.c_str(), command.data(), nullptr, nullptr, FALSE,
-                            0, nullptr, nullptr, &startup_info, &process_info)) {
-            spdlog::error("Failed to run process {}", GetLastError());
-            return std::jthread();
-        }
-
-        CloseHandle(process_info.hThread);
-        CloseHandle(process_info.hProcess);
-
-        return observeProcess(static_cast<int>(process_info.dwProcessId));
-    }
-
-    std::jthread Watchdog::observeProcess(int pid) {
         if (m_observing_proc) {
-            spdlog::error("Failed to observe process {}", pid);
+            spdlog::error("Already observing process");
             return std::jthread();
         }
 
         m_observing_proc = true;
 
-        std::jthread thread([this, pid](std::stop_token stop) {
+        return observeLoop([file_name] {
+            std::wstring command = L"\"" + file_name + L"\"";
+
+            STARTUPINFOW startup_info{};
+            startup_info.cb = sizeof(startup_info);
+            PROCESS_INFORMATION process_info{};
+
+            if (!CreateProcessW(file_name.c_str(), command.data(), nullptr, nullptr, FALSE,
+                                DEBUG_ONLY_THIS_PROCESS, nullptr, nullptr, &startup_info, &process_info)) {
+                spdlog::error("Failed to run process {}", GetLastError());
+                return false;
+            }
+
+            CloseHandle(process_info.hThread);
+            CloseHandle(process_info.hProcess);
+
+            return true;
+        });
+    }
+
+    std::jthread Watchdog::observeProcess(int pid) {
+        if (m_observing_proc) {
+            spdlog::error("Already observing process");
+            return std::jthread();
+        }
+
+        m_observing_proc = true;
+
+        return observeLoop([pid] {
             bool d_proc = DebugActiveProcess(pid);
 
+            if (!d_proc) {
+                spdlog::error("Failed to debug process {}", pid);
+                return false;
+            }
+
+            return true;
+        });
+    }
+
+    std::jthread Watchdog::observeLoop(std::function<bool()> init) {
+        std::jthread thread([this, init = std::move(init)](std::stop_token stop) {
+            if (!init()) {
+                return;
+            }
+            
             DebugSetProcessKillOnExit(FALSE);
 
             DEBUG_EVENT event{};
@@ -84,6 +108,7 @@ namespace WinDurango {
                 }
 
                 if (event.dwDebugEventCode == EXIT_PROCESS_DEBUG_EVENT) {
+                    spdlog::info("Process exited: 0x{:x}", event.u.ExitProcess.dwExitCode);
                     break;
                 }
 

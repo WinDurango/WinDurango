@@ -22,6 +22,7 @@ namespace WinDurango {
         std::jthread observe(const std::wstring& file_name);
         std::jthread observeProcess(int pid);
     private:
+        std::jthread observeLoop(std::function<bool()> init);
         std::string getExceptionType(DWORD e_code);
         std::string getDllPath(uint64_t addr);
         void showCallstack(HANDLE proc, HANDLE thread);
