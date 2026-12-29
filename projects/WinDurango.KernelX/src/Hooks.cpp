@@ -5,6 +5,7 @@
 #include "CurrentApp.h"
 #include "WDDataWriter.h"
 #include "WDDataReader.h"
+#include "WDJsonArray.h"
 #include "WDRatedContentRestrictions.h"
 #include <detours/detours.h>
 #include <wrl.h>
@@ -568,6 +569,11 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
     if (rss == std::string("Windows.Data.Json.JsonObject"))
     {
         return Microsoft::WRL::Make<WDJsonObjectStatics>().CopyTo(iid, factory);
+    }
+
+    if (rss == std::string("Windows.Data.Json.JsonArray"))
+    {
+        return Microsoft::WRL::Make<WDJsonArrayStatics>().CopyTo(iid, factory);
     }
 
     if (rss == std::string("Windows.Storage.Streams.DataWriter"))
