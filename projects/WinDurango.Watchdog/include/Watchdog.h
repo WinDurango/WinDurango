@@ -26,13 +26,13 @@ namespace WinDurango {
         std::string getDllPath(uint64_t addr);
         void showCallstack(HANDLE proc, HANDLE thread);
 
-        void event_debugString(DWORD& action);
-        void event_exception(DWORD& action);
-        void event_loadDll(DWORD& action);
-        void event_unloadDll(DWORD& action);
-        void event_createProcess(DWORD& action);
-        void event_createThread(DWORD& action);
-        void event_exitThread(DWORD& action);
+        void event_debugString(DEBUG_EVENT event, DWORD& action);
+        void event_exception(DEBUG_EVENT event, DWORD& action);
+        void event_loadDll(DEBUG_EVENT event, DWORD& action);
+        void event_unloadDll(DEBUG_EVENT event, DWORD& action);
+        void event_createProcess(DEBUG_EVENT event, DWORD& action);
+        void event_createThread(DEBUG_EVENT event, DWORD& action);
+        void event_exitThread(DEBUG_EVENT event, DWORD& action);
 
         std::map<uint64_t, std::string> m_loaded_dlls;
         std::map<uint64_t, HANDLE> m_loaded_threads;

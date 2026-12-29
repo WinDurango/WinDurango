@@ -1,12 +1,12 @@
 #include "Watchdog.h"
 
 namespace WinDurango {
-    void Watchdog::event_debugString(DWORD& action) {
+    void Watchdog::event_debugString(DEBUG_EVENT event, DWORD& action) {
         spdlog::info("{}", event.u.DebugString.nDebugStringLength);
         action = DBG_CONTINUE;
     }
 
-    void Watchdog::event_exception(DWORD& action) {
+    void Watchdog::event_exception(DEBUG_EVENT event, DWORD& action) {
         EXCEPTION_RECORD e_info = event.u.Exception.ExceptionRecord;
         std::string e_type = GetExceptionType(e_info.ExceptionCode);
         std::string dll_name = GetDllPath((uint64_t)e_info.ExceptionAddress);
@@ -18,7 +18,7 @@ namespace WinDurango {
         action = DBG_EXCEPTION_NOT_HANDLED;
     }
     
-    void Watchdog::event_loadDll(DWORD& action) {
+    void Watchdog::event_loadDll(DEBUG_EVENT event, DWORD& action) {
         LOAD_DLL_DEBUG_INFO e_info = event.u.LoadDll;
         HANDLE dll_name = e_info.hFile;
         uint64_t dll_addr = (uint64_t)e_info.lpBaseOfDll;
@@ -35,7 +35,7 @@ namespace WinDurango {
         action = DBG_CONTINUE;
     }
     
-    void Watchdog::event_unloadDll(DWORD& action) {
+    void Watchdog::event_unloadDll(DEBUG_EVENT event, DWORD& action) {
         UNLOAD_DLL_DEBUG_INFO e_info = event.u.UnloadDll;
 
         uint64_t dll_addr = (uint64_t)e_info.lpBaseOfDll;
@@ -47,7 +47,7 @@ namespace WinDurango {
         action = DBG_CONTINUE;
     }
     
-    void Watchdog::event_createProcess(DWORD& action) {
+    void Watchdog::event_createProcess(DEBUG_EVENT event, DWORD& action) {
         CREATE_PROCESS_DEBUG_INFO e_info = event.u.CreateProcessInfo;
 
         uint64_t p_thread_id = (uint64_t)event.dwThreadId;
@@ -61,7 +61,7 @@ namespace WinDurango {
         action = DBG_CONTINUE;
     }
     
-    void Watchdog::event_createThread(DWORD& action) {
+    void Watchdog::event_createThread(DEBUG_EVENT event, DWORD& action) {
         CREATE_THREAD_DEBUG_INFO e_info = event.u.CreateThread;
 
         uint64_t p_thread_id = (uint64_t)event.dwThreadId;
@@ -83,7 +83,7 @@ namespace WinDurango {
         action = DBG_CONTINUE;
     }
     
-    void Watchdog::event_exitThread(DWORD& action) {
+    void Watchdog::event_exitThread(DEBUG_EVENT event, DWORD& action) {
         uint64_t p_thread_id = (uint64_t)event.dwThreadId;
 
         std::string thread_name = "Unknown";

@@ -52,31 +52,31 @@ namespace WinDurango {
 
                 switch (event.dwDebugEventCode) {
                     case OUTPUT_DEBUG_STRING_EVENT:
-                        event_debugString(actionStatus);
+                        event_debugString(event, actionStatus);
                         break;
                     
                     case EXCEPTION_DEBUG_EVENT:
-                        event_exception(actionStatus);
+                        event_exception(event, actionStatus);
                         break;
                     
                     case LOAD_DLL_DEBUG_EVENT:
-                        event_loadDll(actionStatus);
+                        event_loadDll(event, actionStatus);
                         break;
                     
                     case UNLOAD_DLL_DEBUG_EVENT:
-                        event_unloadDll(actionStatus);
+                        event_unloadDll(event, actionStatus);
                         break;
                     
                     case CREATE_PROCESS_DEBUG_EVENT:
-                        event_createProcess(actionStatus);
+                        event_createProcess(event, actionStatus);
                         break;
                     
                     case CREATE_THREAD_DEBUG_EVENT:
-                        event_createThread(actionStatus);
+                        event_createThread(event, actionStatus);
                         break;
                     
                     case EXIT_THREAD_DEBUG_EVENT:
-                        event_exitThread(actionStatus);
+                        event_exitThread(event, actionStatus);
                         break;
                     
                     default:
