@@ -115,12 +115,12 @@ void KernelxInitialize(HINSTANCE hinstDLL)
             pCreateSwapChainForCoreWindow = g_lpIDXGIFactory2Vtbl->CreateSwapChainForCoreWindow;
             DetourAttach(reinterpret_cast<PVOID*>(&pCreateSwapChainForCoreWindow), &CreateSwapChainForCoreWindow_Hook);
 
-            #ifdef WINRT_CROSS_PLATFORM
-            XWinePatchImport(GetModuleHandleW(L"d3d11_x.dll"), GetModuleHandleW(L"d3d11.dll"), "D3D11CreateDevice", D3D11CreateDevice_Hook);
-            #else
-            HMODULE hD3D11;
-            hD3D11 = LoadLibraryW(L"d3d11.dll");
+            HMODULE hD3D11 = LoadLibraryW(L"d3d11.dll");
             reinterpret_cast<PVOID&>(pD3D11CreateDevice) = GetProcAddress(hD3D11, "D3D11CreateDevice");
+
+            #ifdef WINRT_CROSS_PLATFORM
+            XWinePatchImport(GetModuleHandleW(nullptr), hD3D11, "D3D11CreateDevice", D3D11CreateDevice_Hook);
+            #else
             DetourAttach(reinterpret_cast<PVOID*>(&pD3D11CreateDevice), &D3D11CreateDevice_Hook);
             #endif
         }
