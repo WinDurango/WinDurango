@@ -1,9 +1,20 @@
 #include "Watchdog.h"
 
-int main(int argc, wchar_t* argv[]) {
-    std::filesystem::path exe_path(argv[0]);
+int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        std::cout << "WinDurango.Watchdog.exe [exe path]";
+        return -1;
+    }
+    std::filesystem::path exe_path(argv[1]);
 
     WinDurango::Watchdog wdproc;
-    std::jthread l_jt = wdproc.observe(exe_path.filename().wstring());
-    l_jt.join();
+    std::jthread wd_thread = wdproc.observe(exe_path.wstring());
+
+    if (!wd_thread.joinable()) {
+        return -1;
+    }
+
+    wd_thread.join();
+
+    return 0;
 }
