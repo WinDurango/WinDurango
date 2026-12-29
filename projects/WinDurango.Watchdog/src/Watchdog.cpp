@@ -15,13 +15,13 @@ namespace WinDurango {
         if (!CreateProcessW(file_name.c_str(), command.data(), nullptr, nullptr, FALSE,
                             0, nullptr, nullptr, &startup_info, &process_info)) {
             spdlog::error("Failed to run process {}", GetLastError());
-            return 0;
+            return std::jthread();
         }
 
         CloseHandle(process_info.hThread);
         CloseHandle(process_info.hProcess);
 
-        return observeProcess(static_cast<int>(pi.dwProcessId));
+        return observeProcess(static_cast<int>(process_info.dwProcessId));
     }
 
     std::jthread Watchdog::observeProcess(int pid) {
@@ -87,7 +87,7 @@ namespace WinDurango {
                     break;
                 }
 
-                ContinueDebugEvent(event.dwProcessId, event.dwThreadId, continueStatus);
+                ContinueDebugEvent(event.dwProcessId, event.dwThreadId, actionStatus);
             }
         });
 
@@ -163,7 +163,7 @@ namespace WinDurango {
                 sym_name = std::string(symbol->Name) + " + 0x" + std::to_string(disp);
             }
 
-            std::string mod = GetDllPath((uint64_t)frame.AddrPC.Offset);
+            std::string mod = getDllPath((uint64_t)frame.AddrPC.Offset);
 
             spdlog::warn(" - 0x{:x} {} [{}]", frame.AddrPC.Offset, sym_name, mod);
         }
