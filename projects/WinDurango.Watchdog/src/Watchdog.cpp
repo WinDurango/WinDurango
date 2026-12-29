@@ -2,7 +2,15 @@
 
 namespace WinDurango {
     Watchdog::Watchdog() {
+        auto console = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+        auto file = std::make_shared<spdlog::sinks::basic_file_sink_mt>("watchdog.log", true);
+
+        auto logger = std::make_shared<spdlog::logger>(
+            "watchdog", spdlog::sinks_init_list{ console, file });
+
+        spdlog::set_default_logger(logger);
         spdlog::set_pattern("[WD::Watchdog] - %^%l%$: %v");
+        spdlog::flush_on(spdlog::level::info);
     }
 
     std::jthread Watchdog::observe(const std::wstring& file_name) {
