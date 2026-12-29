@@ -159,7 +159,8 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         DetourAttach(&reinterpret_cast<PVOID&>(TrueReadFile), EraReadFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueWriteFile), EraWriteFile);
         DetourAttach(&reinterpret_cast<PVOID&>(TrueGetProcAddress), EraGetProcAddress);
-        DetourTransactionCommit();
+        LONG detours_error = DetourTransactionCommit();
+        OutputDebugStringA(("Detours error: " + std::to_string(error)).c_str());
     }
     else if (ReasonForCall == DLL_PROCESS_DETACH || ReasonForCall == DLL_THREAD_DETACH)
     {
