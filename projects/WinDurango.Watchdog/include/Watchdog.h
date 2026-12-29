@@ -38,5 +38,6 @@ namespace WinDurango {
         std::map<uint64_t, HANDLE> m_loaded_threads;
         HANDLE m_proc = nullptr;
         bool m_observing_proc = false;
+        bool m_first_try = false;
     };
 }

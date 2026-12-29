@@ -7,11 +7,19 @@ namespace WinDurango {
     }
 
     void Watchdog::event_exception(DEBUG_EVENT event, DWORD& action) {
+        EXCEPTION_DEBUG_INFO info = event.u.Exception;
         EXCEPTION_RECORD e_info = event.u.Exception.ExceptionRecord;
         std::string e_type = getExceptionType(e_info.ExceptionCode);
         std::string dll_name = getDllPath((uint64_t)e_info.ExceptionAddress);
 
-        spdlog::warn("{}: {} - 0x{}", e_type, dll_name, e_info.ExceptionAddress);
+        if (!m_first_try && e_info.ExceptionCode == EXCEPTION_BREAKPOINT) {
+            m_first_try = true;
+            action = DBG_CONTINUE;
+            return;
+        }
+
+        spdlog::warn("{} ({} - {}): {} - 0x{}", e_type, e_info.ExceptionCode, 
+            (info.dwFirstChance ? "first" : "second"), dll_name, e_info.ExceptionAddress);
 
         showCallstack(m_proc, m_loaded_threads[(uint64_t)event.dwThreadId]);
 
