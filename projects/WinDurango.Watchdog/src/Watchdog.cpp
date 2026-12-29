@@ -5,104 +5,82 @@ namespace WinDurango {
         spdlog::set_pattern("[WD::Watchdog] - %^%l%$: %v");
     }
 
-    std::jthread Watchdog::ObserveProcess(int pid) {
-        if (m_observingProc) {
-            spdlog::error("Failed to observer process {} another process is already being observed", pid);
+    std::jthread Watchdog::observe(const std::wstring& file_name) {
+        std::wstring command = L"\"" + file_name + L"\"";
+
+        STARTUPINFOW startup_info{};
+        startup_info.cb = sizeof(startup_info);
+        PROCESS_INFORMATION process_info{};
+
+        if (!CreateProcessW(file_name.c_str(), command.data(), nullptr, nullptr, FALSE,
+                            0, nullptr, nullptr, &startup_info, &process_info)) {
+            spdlog::error("Failed to run process {}", GetLastError());
+            return 0;
+        }
+
+        CloseHandle(process_info.hThread);
+        CloseHandle(process_info.hProcess);
+
+        return observeProcess(static_cast<int>(pi.dwProcessId));
+    }
+
+    std::jthread Watchdog::observeProcess(int pid) {
+        if (m_observing_proc) {
+            spdlog::error("Failed to observe process {}", pid);
             return std::jthread();
         }
-        m_observingProc = true;
+
+        m_observing_proc = true;
+
         std::jthread thread([this, pid](std::stop_token stop) {
             bool d_proc = DebugActiveProcess(pid);
 
             DebugSetProcessKillOnExit(FALSE);
 
             DEBUG_EVENT event{};
-            HANDLE proc = nullptr;
 
             while (!stop.stop_requested()) {
-                if (!WaitForDebugEvent(&event, INFINITE)) {
+                if (!WaitForDebugEvent(&event, 100)) {
+                    if (GetLastError() == ERROR_SEM_TIMEOUT) {
+                        continue;
+                    }
+
                     break;
                 }
 
-                if (event.dwDebugEventCode == OUTPUT_DEBUG_STRING_EVENT) {
-                    spdlog::info("{}", event.u.DebugString.nDebugStringLength);
-                } else if (event.dwDebugEventCode == EXCEPTION_DEBUG_EVENT) {
-                    EXCEPTION_RECORD e_info = event.u.Exception.ExceptionRecord;
-                    std::string e_type = GetExceptionType(e_info.ExceptionCode);
-                    std::string dllName = GetDllPath((uint64_t)e_info.ExceptionAddress);
+                DWORD actionStatus = DBG_CONTINUE;
 
-                    spdlog::warn("{}: {} - 0x{}", e_type, dllName, e_info.ExceptionAddress);
-
-                    ShowCallstack(proc, m_loadedThreads[(uint64_t)event.dwThreadId]);
-                } else if (event.dwDebugEventCode == LOAD_DLL_DEBUG_EVENT) {
-                    LOAD_DLL_DEBUG_INFO e_info = event.u.LoadDll;
-                    HANDLE dllName = e_info.hFile;
-                    uint64_t dllAddr = (uint64_t)e_info.lpBaseOfDll;
-
-                    char m_path[MAX_PATH] = "";
-                    if (dllName) {
-                        GetFinalPathNameByHandleA(dllName, m_path, MAX_PATH, 0);
-                        CloseHandle(dllName);
-                    }
-
-                    m_loadedDLLs[dllAddr] = m_path;
-                    spdlog::info("Loaded: {} - 0x{}", std::filesystem::path(m_path).filename().string(), dllAddr);
-                } else if (event.dwDebugEventCode == UNLOAD_DLL_DEBUG_EVENT) {
-                    UNLOAD_DLL_DEBUG_INFO e_info = event.u.UnloadDll;
-
-                    uint64_t dllAddr = (uint64_t)e_info.lpBaseOfDll;
-                    std::string dllName = GetDllPath(dllAddr);
-                    m_loadedDLLs.erase(dllAddr);
-
-                    spdlog::info("Loaded: {} - 0x{}", dllName, dllAddr);
-                } else if (event.dwDebugEventCode == CREATE_PROCESS_DEBUG_EVENT) {
-                    CREATE_PROCESS_DEBUG_INFO e_info = event.u.CreateProcessInfo;
-
-                    uint64_t p_threadid = (uint64_t)event.dwThreadId;
-
-                    proc = e_info.hProcess;
-                    m_loadedThreads[p_threadid] = e_info.hThread;
-
-                    SymInitialize(proc, nullptr, TRUE);
-                    spdlog::info("Process Created: {}", p_threadid);
-                } else if (event.dwDebugEventCode == CREATE_THREAD_DEBUG_EVENT) {
-                    CREATE_THREAD_DEBUG_INFO e_info = event.u.CreateThread;
-
-                    uint64_t p_threadid = (uint64_t)event.dwThreadId;
-
-                    m_loadedThreads[p_threadid] = e_info.hThread;
-
-                    std::string threadName = "Unknown";
-
-                    PWSTR data;
-                    HRESULT hr = GetThreadDescription(e_info.hThread, &data);
-                    if (SUCCEEDED(hr)) {
-                        std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
-                        threadName = converter.to_bytes(data);
-                        LocalFree(data);
-                    }
-
-                    spdlog::info("Thread Created: {} - {}", p_threadid, threadName);
-                } else if (event.dwDebugEventCode == EXIT_THREAD_DEBUG_EVENT) {
-                    uint64_t p_threadid = (uint64_t)event.dwThreadId;
-
-                    std::string threadName = "Unknown";
-
-                    PWSTR data;
-                    HRESULT hr = GetThreadDescription(m_loadedThreads[p_threadid], &data);
-                    if (SUCCEEDED(hr)) {
-                        std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
-                        threadName = converter.to_bytes(data);
-                        LocalFree(data);
-                    }
-
-                    m_loadedThreads.erase(p_threadid);
-                    spdlog::info("Thread Exit: {} - {}", p_threadid, threadName);
-                }
-
-                DWORD continueStatus = DBG_CONTINUE;
-                if (event.dwDebugEventCode == EXCEPTION_DEBUG_EVENT) {
-                    continueStatus = DBG_EXCEPTION_NOT_HANDLED;
+                switch (event.dwDebugEventCode) {
+                    case OUTPUT_DEBUG_STRING_EVENT:
+                        event_debugString(actionStatus);
+                        break;
+                    
+                    case EXCEPTION_DEBUG_EVENT:
+                        event_exception(actionStatus);
+                        break;
+                    
+                    case LOAD_DLL_DEBUG_EVENT:
+                        event_loadDll(actionStatus);
+                        break;
+                    
+                    case UNLOAD_DLL_DEBUG_EVENT:
+                        event_unloadDll(actionStatus);
+                        break;
+                    
+                    case CREATE_PROCESS_DEBUG_EVENT:
+                        event_createProcess(actionStatus);
+                        break;
+                    
+                    case CREATE_THREAD_DEBUG_EVENT:
+                        event_createThread(actionStatus);
+                        break;
+                    
+                    case EXIT_THREAD_DEBUG_EVENT:
+                        event_exitThread(actionStatus);
+                        break;
+                    
+                    default:
+                        break;
                 }
 
                 if (event.dwDebugEventCode == EXIT_PROCESS_DEBUG_EVENT) {
@@ -116,7 +94,7 @@ namespace WinDurango {
         return thread;
     }
 
-    std::string Watchdog::GetExceptionType(DWORD e_code) {
+    std::string Watchdog::getExceptionType(DWORD e_code) {
         std::string e_type = "UNKNOWN";
         
         switch (e_code) {
@@ -137,21 +115,21 @@ namespace WinDurango {
         return e_type;
     }
     
-    std::string Watchdog::GetDllPath(uint64_t addr) {
-        std::string dllName = "UNKNOWN";
+    std::string Watchdog::getDllPath(uint64_t addr) {
+        std::string dll_name = "UNKNOWN";
 
-        auto it = m_loadedDLLs.upper_bound(addr);
-        if (it == m_loadedDLLs.begin()) {
-            dllName = "UNKNOWN";
+        auto it = m_loaded_dlls.upper_bound(addr);
+        if (it == m_loaded_dlls.begin()) {
+            dll_name = "UNKNOWN";
         } else {
             --it;
-            dllName = it->second;
+            dll_name = it->second;
         }
 
-        return std::filesystem::path(dllName).filename().string();
+        return std::filesystem::path(dll_name).filename().string();
     }
 
-    void Watchdog::ShowCallstack(HANDLE proc, HANDLE thread) {
+    void Watchdog::showCallstack(HANDLE proc, HANDLE thread) {
         CONTEXT ctx{};
         ctx.ContextFlags = CONTEXT_FULL;
         GetThreadContext(thread, &ctx);
@@ -165,9 +143,12 @@ namespace WinDurango {
         frame.AddrStack.Mode = AddrModeFlat;
 
         for (int i = 0; i < 32; i++) {
-            bool sw = StackWalk64(IMAGE_FILE_MACHINE_AMD64, proc, thread, &frame, &ctx, nullptr, SymFunctionTableAccess64, SymGetModuleBase64, nullptr);
+            bool stackwalk = StackWalk64(
+                IMAGE_FILE_MACHINE_AMD64, proc, thread, &frame, 
+                &ctx, nullptr, SymFunctionTableAccess64, 
+                SymGetModuleBase64, nullptr);
             
-            if (!sw || frame.AddrPC.Offset == 0) {
+            if (!stackwalk || frame.AddrPC.Offset == 0) {
                 break;
             }
 
@@ -177,14 +158,14 @@ namespace WinDurango {
             symbol->MaxNameLen = MAX_SYM_NAME;
 
             DWORD64 disp = 0;
-            std::string symName = "unknown";
+            std::string sym_name = "unknown";
             if (SymFromAddr(proc, frame.AddrPC.Offset, &disp, symbol)) {
-                symName = std::string(symbol->Name) + " + 0x" + std::to_string(disp);
+                sym_name = std::string(symbol->Name) + " + 0x" + std::to_string(disp);
             }
 
             std::string mod = GetDllPath((uint64_t)frame.AddrPC.Offset);
 
-            spdlog::warn(" - 0x{:x} {} [{}]", frame.AddrPC.Offset, symName, mod);
+            spdlog::warn(" - 0x{:x} {} [{}]", frame.AddrPC.Offset, sym_name, mod);
         }
     }
 }
