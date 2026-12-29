@@ -19,7 +19,6 @@ add_subdirectory(projects/WinDurango.D3D11X)
 add_subdirectory(projects/WinDurango.D3D12X)
 add_subdirectory(projects/WinDurango.MMDevAPI)
 add_subdirectory(projects/WinDurango.MFPlat)
-add_subdirectory(projects/WinDurango.Watchdog)
 add_subdirectory(projects/WinDurango.PixEvt)
 add_subdirectory(projects/WinDurango.ToolHelpX)
 
@@ -35,7 +34,6 @@ add_custom_target(WinDurango ALL DEPENDS
     WinDurango.D3D12X
     WinDurango.MMDevAPI
     WinDurango.MFPlat
-    WinDurango.Watchdog
     WinDurango.PixEvt
     WinDurango.ToolHelpX
 )
