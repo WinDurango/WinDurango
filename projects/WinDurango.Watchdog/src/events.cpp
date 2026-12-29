@@ -8,8 +8,8 @@ namespace WinDurango {
 
     void Watchdog::event_exception(DEBUG_EVENT event, DWORD& action) {
         EXCEPTION_RECORD e_info = event.u.Exception.ExceptionRecord;
-        std::string e_type = GetExceptionType(e_info.ExceptionCode);
-        std::string dll_name = GetDllPath((uint64_t)e_info.ExceptionAddress);
+        std::string e_type = getExceptionType(e_info.ExceptionCode);
+        std::string dll_name = getDllPath((uint64_t)e_info.ExceptionAddress);
 
         spdlog::warn("{}: {} - 0x{}", e_type, dll_name, e_info.ExceptionAddress);
 
@@ -30,7 +30,7 @@ namespace WinDurango {
         }
 
         m_loaded_dlls[dll_addr] = m_path;
-        spdlog::info("Loaded: {} - 0x{}", std::filesystem::path(m_path).filename().string(), dllAddr);
+        spdlog::info("Loaded: {} - 0x{}", std::filesystem::path(m_path).filename().string(), dll_addr);
 
         action = DBG_CONTINUE;
     }
@@ -39,7 +39,7 @@ namespace WinDurango {
         UNLOAD_DLL_DEBUG_INFO e_info = event.u.UnloadDll;
 
         uint64_t dll_addr = (uint64_t)e_info.lpBaseOfDll;
-        std::string dll_name = GetDllPath(dll_addr);
+        std::string dll_name = getDllPath(dll_addr);
         m_loaded_dlls.erase(dll_addr);
 
         spdlog::info("Unloaded: {} - 0x{}", dll_name, dll_addr);
@@ -52,7 +52,7 @@ namespace WinDurango {
 
         uint64_t p_thread_id = (uint64_t)event.dwThreadId;
 
-        proc = e_info.hProcess;
+        m_proc = e_info.hProcess;
         m_loaded_threads[p_thread_id] = e_info.hThread;
 
         SymInitialize(m_proc, nullptr, TRUE);
