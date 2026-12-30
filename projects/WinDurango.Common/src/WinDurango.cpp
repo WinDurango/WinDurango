@@ -55,11 +55,11 @@ namespace wd::common
                 return;
             }
 
-            config = Config(WinDurangoRoot);
             log = Logging(LogFile);
-
-            config.parse();
             log.Initialize();
+
+            config = Config(WinDurangoRoot);
+            config.parse();
 
             this->_inited = true;
         }
