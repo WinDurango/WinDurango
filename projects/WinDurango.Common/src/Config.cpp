@@ -50,6 +50,9 @@ bool wd::common::Config::parse()
         std::string jsonData = pFile->read();
         data = nlohmann::json::parse(jsonData);
 
+        /**
+         * @note There's probably a better way to do this, but I don't know of one - CT5
+         */
         if (!data.contains("gamertag") || !data["gamertag"].is_string() ||
             !data.contains("gamerscore") || !data["gamerscore"].is_number_integer() ||
             !data.contains("fpsLimit") || !data["fpsLimit"].is_number_integer() ||
@@ -75,7 +78,7 @@ bool wd::common::Config::parse()
             !data["keyboard"].contains("LeftTrigger") || !data["keyboard"]["LeftTrigger"].is_number_integer() ||
             !data["keyboard"].contains("RightTrigger") || !data["keyboard"]["RightTrigger"].is_number_integer())
         {
-            WinDurango::GetInstance()->log.Warn("WinDurango::Common::Config", "Invalid Config File")
+            WinDurango::GetInstance()->log.Warn("WinDurango::Common::Config", "Invalid Config File");
             data = nlohmann::json::parse(jsonTemplate);
         }
         return true;
