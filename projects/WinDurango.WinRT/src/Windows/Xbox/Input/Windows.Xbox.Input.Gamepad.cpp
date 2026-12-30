@@ -227,7 +227,7 @@ namespace winrt::Windows::Xbox::Input::implementation
             if (!controllerFound) 
             {
                 p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "No XInput Controller found");
-                winrt::Windows::Xbox::Input::IGamepad NewGamepad = winrt::make<Gamepad>(XUSER_MAX_COUNT, false);
+                winrt::Windows::Xbox::Input::IGamepad NewGamepad = winrt::make<Gamepad>(0, false);
                 a_gamepads.Append(NewGamepad);
             }
         }
