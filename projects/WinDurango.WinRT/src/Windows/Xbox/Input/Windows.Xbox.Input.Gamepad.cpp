@@ -276,7 +276,7 @@ namespace winrt::Windows::Xbox::Input::implementation
 
     uint64_t Gamepad::Id()
     {
-        return 0;
+        return 1;
     }
 
     hstring Gamepad::Type()
@@ -319,7 +319,7 @@ namespace winrt::Windows::Xbox::Input::implementation
     winrt::Windows::Xbox::Input::RawGamepadReading Gamepad::GetRawCurrentReading()
     {
         p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "GetRawCurrentReading");
-
+        
         XINPUT_STATE xiState = {};
         RawGamepadReading reading = {};
 
