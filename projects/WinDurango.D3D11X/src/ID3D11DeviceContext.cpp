@@ -218,7 +218,7 @@ void D3D11DeviceContextX<ABI>::VSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_VSFastConstantBufferCount, g_VSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_VSFastConstantBufferCount, g_VSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->VSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -245,7 +245,7 @@ void D3D11DeviceContextX<ABI>::PSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->PSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -271,7 +271,7 @@ void D3D11DeviceContextX<ABI>::PSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->PSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -430,7 +430,7 @@ void D3D11DeviceContextX<ABI>::PSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_PSFastConstantBufferCount, g_PSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_PSFastConstantBufferCount, g_PSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->PSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -466,7 +466,7 @@ void D3D11DeviceContextX<ABI>::IASetVertexBuffers(UINT StartSlot, UINT NumBuffer
         }
     }
 
-    UpdateSlotCount(g_IAFastVertexBufferCount, g_IAFastVertexBuffers<ABI>, StartSlot + NumBuffers, D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_IAFastVertexBufferCount, g_IAFastVertexBuffers<ABI>, StartSlot + NumBuffers, D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->IASetVertexBuffers(StartSlot, NumBuffers, Buffers, pStrides, pOffsets);
 }
 
@@ -571,7 +571,7 @@ void D3D11DeviceContextX<ABI>::GSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_GSFastConstantBufferCount, g_GSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_GSFastConstantBufferCount, g_GSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->GSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -615,7 +615,7 @@ void D3D11DeviceContextX<ABI>::VSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->VSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -641,7 +641,7 @@ void D3D11DeviceContextX<ABI>::VSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->VSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -709,7 +709,7 @@ void D3D11DeviceContextX<ABI>::GSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->GSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -735,7 +735,7 @@ void D3D11DeviceContextX<ABI>::GSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->GSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1586,7 +1586,7 @@ void D3D11DeviceContextX<ABI>::HSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->HSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1612,7 +1612,7 @@ void D3D11DeviceContextX<ABI>::HSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->HSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1667,7 +1667,7 @@ void D3D11DeviceContextX<ABI>::HSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_HSFastConstantBufferCount, g_HSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_HSFastConstantBufferCount, g_HSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->HSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -1694,7 +1694,7 @@ void D3D11DeviceContextX<ABI>::DSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->DSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1720,7 +1720,7 @@ void D3D11DeviceContextX<ABI>::DSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->DSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1775,7 +1775,7 @@ void D3D11DeviceContextX<ABI>::DSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_DSFastConstantBufferCount, g_DSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_DSFastConstantBufferCount, g_DSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->DSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -1802,7 +1802,7 @@ void D3D11DeviceContextX<ABI>::CSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->CSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1828,7 +1828,7 @@ void D3D11DeviceContextX<ABI>::CSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->CSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1855,7 +1855,7 @@ void D3D11DeviceContextX<ABI>::CSSetUnorderedAccessViews(
         }
     }
 
-    UpdateSlotCount(g_CSFastUnorderedAccessViewCount, g_CSFastUnorderedAccessViews<ABI>, StartSlot + NumUAVs, D3D11_1_UAV_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastUnorderedAccessViewCount, g_CSFastUnorderedAccessViews<ABI>, StartSlot + NumUAVs, D3D11_1_UAV_SLOT_COUNT);
     m_pFunction->CSSetUnorderedAccessViews(StartSlot, NumUAVs, UAVs, pUAVInitialCounts);
 }
 
@@ -1910,7 +1910,7 @@ void D3D11DeviceContextX<ABI>::CSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_CSFastConstantBufferCount, g_CSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastConstantBufferCount, g_CSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->CSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -2542,10 +2542,11 @@ void D3D11DeviceContextX<ABI>::VSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_VSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_VSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
+    UpdateSlotCount(m_VSFastConstantBufferCount, g_VSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->VSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2622,10 +2623,11 @@ void D3D11DeviceContextX<ABI>::HSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_HSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_HSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
+    UpdateSlotCount(m_HSFastConstantBufferCount, g_HSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->HSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2702,10 +2704,11 @@ void D3D11DeviceContextX<ABI>::DSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_DSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_DSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
+    UpdateSlotCount(m_DSFastConstantBufferCount, g_DSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->DSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2782,10 +2785,11 @@ void D3D11DeviceContextX<ABI>::GSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_GSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_GSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
         
+    UpdateSlotCount(m_GSFastConstantBufferCount, g_GSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->GSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2862,10 +2866,11 @@ void D3D11DeviceContextX<ABI>::PSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_PSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_PSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
+    UpdateSlotCount(m_PSFastConstantBufferCount, g_PSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->PSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2942,10 +2947,11 @@ void D3D11DeviceContextX<ABI>::CSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_CSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_CSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
+    UpdateSlotCount(m_CSFastConstantBufferCount, g_CSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->CSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -3715,8 +3721,6 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
             if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
                 UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
             }
             else
             {
@@ -3725,8 +3729,6 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
                 {
                     memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
                     Unmap(pBuffer, 0);
-                    DWORD OldProtect = 0;
-                    BufferWrapper->m_IsDirty = false;
                 }
             }
         }
@@ -3759,7 +3761,6 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
                     if (Desc.Usage == D3D11_USAGE_DEFAULT)
                     {
                         UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
                     }
                     else
                     {
@@ -3768,7 +3769,6 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
                         {
                             memcpy(mapped.pData, DetiledData.data(), SlicePitch);
                             Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
-                            TextureWrapper->m_IsDirty = false;
                         }
                     }
                 }
@@ -3800,8 +3800,6 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
                 if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
                     UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
                 }
                 else
                 {
@@ -3810,8 +3808,6 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
                     {
                         memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
                         Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
-                        TextureWrapper->m_IsDirty = false;
                     }
                 }
             }
@@ -3878,8 +3874,6 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
             if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
                 UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
             }
             else
             {
@@ -3888,8 +3882,6 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
                 {
                     memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
                     Unmap(pBuffer, 0);
-                    DWORD OldProtect = 0;
-                    BufferWrapper->m_IsDirty = false;
                 }
             }
         }
@@ -3922,7 +3914,6 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
                     if (Desc.Usage == D3D11_USAGE_DEFAULT)
                     {
                         UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
                     }
                     else
                     {
@@ -3931,7 +3922,6 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
                         {
                             memcpy(mapped.pData, DetiledData.data(), SlicePitch);
                             Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
-                            TextureWrapper->m_IsDirty = false;
                         }
                     }
                 }
@@ -3963,8 +3953,6 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
                 if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
                     UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
                 }
                 else
                 {
@@ -3973,8 +3961,6 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
                     {
                         memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
                         Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
-                        TextureWrapper->m_IsDirty = false;
                     }
                 }
             }
@@ -4041,8 +4027,6 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
             if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
                 UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
             }
             else
             {
@@ -4051,8 +4035,6 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
                 {
                     memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
                     Unmap(pBuffer, 0);
-                    DWORD OldProtect = 0;
-                    BufferWrapper->m_IsDirty = false;
                 }
             }
         }
@@ -4085,7 +4067,6 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
                     if (Desc.Usage == D3D11_USAGE_DEFAULT)
                     {
                         UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
                     }
                     else
                     {
@@ -4094,7 +4075,6 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
                         {
                             memcpy(mapped.pData, DetiledData.data(), SlicePitch);
                             Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
-                            TextureWrapper->m_IsDirty = false;
                         }
                     }
                 }
@@ -4126,8 +4106,6 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
                 if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
                     UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
                 }
                 else
                 {
@@ -4136,8 +4114,6 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
                     {
                         memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
                         Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
-                        TextureWrapper->m_IsDirty = false;
                     }
                 }
             }
@@ -4204,8 +4180,6 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
             if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
                 UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
             }
             else
             {
@@ -4214,8 +4188,6 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
                 {
                     memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
                     Unmap(pBuffer, 0);
-                    DWORD OldProtect = 0;
-                    BufferWrapper->m_IsDirty = false;
                 }
             }
         }
@@ -4248,7 +4220,6 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
                     if (Desc.Usage == D3D11_USAGE_DEFAULT)
                     {
                         UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
                     }
                     else
                     {
@@ -4257,7 +4228,6 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
                         {
                             memcpy(mapped.pData, DetiledData.data(), SlicePitch);
                             Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
-                            TextureWrapper->m_IsDirty = false;
                         }
                     }
                 }
@@ -4289,8 +4259,6 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
                 if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
                     UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
                 }
                 else
                 {
@@ -4299,8 +4267,6 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
                     {
                         memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
                         Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
-                        TextureWrapper->m_IsDirty = false;
                     }
                 }
             }
@@ -4367,8 +4333,6 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
             if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
                 UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
             }
             else
             {
@@ -4377,8 +4341,6 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
                 {
                     memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
                     Unmap(pBuffer, 0);
-                    DWORD OldProtect = 0;
-                    BufferWrapper->m_IsDirty = false;
                 }
             }
         }
@@ -4411,7 +4373,6 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
                     if (Desc.Usage == D3D11_USAGE_DEFAULT)
                     {
                         UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
                     }
                     else
                     {
@@ -4420,7 +4381,6 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
                         {
                             memcpy(mapped.pData, DetiledData.data(), SlicePitch);
                             Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
-                            TextureWrapper->m_IsDirty = false;
                         }
                     }
                 }
@@ -4452,8 +4412,6 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
                 if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
                     UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
                 }
                 else
                 {
@@ -4462,8 +4420,6 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
                     {
                         memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
                         Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
-                        TextureWrapper->m_IsDirty = false;
                     }
                 }
             }
@@ -5503,7 +5459,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources(gfx::ID3D11ShaderResourceVi
 template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::UpdateShaderResources()
 {
-    for (UINT i = 0; i < g_VSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_VSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5514,7 +5470,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_PSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_PSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5525,7 +5481,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_CSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_CSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5536,7 +5492,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_GSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_GSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5547,7 +5503,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_HSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_HSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5558,7 +5514,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_DSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_DSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5752,7 +5708,7 @@ void D3D11DeviceContextX<ABI>::UpdateUnorderedAccessViews(gfx::ID3D11UnorderedAc
 
 template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateUnorderedAccessViews()
 {
-    for (UINT i = 0; i < g_CSFastUnorderedAccessViewCount; ++i)
+    for (UINT i = 0; i < m_CSFastUnorderedAccessViewCount; ++i)
     {
         __try
         {
@@ -5807,7 +5763,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers(gfx::I
 
 template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
 {
-    for (UINT i = 0; i < g_VSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_VSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5818,7 +5774,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_PSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_PSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5829,7 +5785,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_GSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_GSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5840,7 +5796,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_HSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_HSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5851,7 +5807,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_DSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_DSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5862,7 +5818,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_CSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_CSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5878,7 +5834,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
 template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::UpdateVertexBuffers(gfx::ID3D11Buffer<ABI>** ppBuffers)
 {
-    for (UINT i = 0; i < g_IAFastVertexBufferCount; ++i)
+    for (UINT i = 0; i < m_IAFastVertexBufferCount; ++i)
     {
         __try
         {
