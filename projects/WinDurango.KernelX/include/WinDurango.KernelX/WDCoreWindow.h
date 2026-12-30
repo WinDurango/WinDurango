@@ -15,6 +15,32 @@ using namespace ABI::Windows::UI::Core;
 using namespace ABI::Windows::System;
 
 #ifdef WINRT_CROSS_PLATFORM
+class WDWindowActivatedEventArgs : public RuntimeClass<RuntimeClassFlags<WinRt>, IWindowActivatedEventArgs, ICoreWindowEventArgs>
+{
+public:
+    HRESULT STDMETHODCALLTYPE get_WindowActivationState(CoreWindowActivationState* value) override;
+    HRESULT STDMETHODCALLTYPE get_Handled(boolean* value) override;
+    HRESULT STDMETHODCALLTYPE put_Handled(boolean value) override;
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
+private:
+    boolean handled = false;
+};
+
+class WDVisibilityChangedEventArgs : public RuntimeClass<RuntimeClassFlags<WinRt>, IVisibilityChangedEventArgs, ICoreWindowEventArgs>
+{
+public:
+    HRESULT STDMETHODCALLTYPE get_Visible(boolean* value) override;
+    HRESULT STDMETHODCALLTYPE get_Handled(boolean* value) override;
+    HRESULT STDMETHODCALLTYPE put_Handled(boolean value) override;
+
+    HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
+    HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
+private:
+    boolean handled = false;
+};
+
 class WDCoreDispatcher : public RuntimeClass<ICoreDispatcher>
 {
 public:
@@ -96,6 +122,8 @@ public:
     HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
 private:
     HWND m_hwnd = nullptr;
+    ComPtr<ITypedEventHandler<CoreWindow*, WindowActivatedEventArgs*>> m_activated;
+    ComPtr<ITypedEventHandler<CoreWindow*, VisibilityChangedEventArgs*>> m_visible;
 };
 
 class WDCoreWindowStatics : public RuntimeClass<IActivationFactory, ICoreWindowStatic>

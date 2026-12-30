@@ -2,6 +2,106 @@
 #include "EraCoreApplication.h"
 
 #ifdef WINRT_CROSS_PLATFORM
+HRESULT WDWindowActivatedEventArgs::get_WindowActivationState(CoreWindowActivationState* value)
+{
+    OutputDebugStringA("get_WindowActivationState");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    *value = CoreWindowActivationState_CodeActivated;
+
+    return S_OK;
+}
+
+HRESULT WDWindowActivatedEventArgs::get_Handled(boolean* value)
+{
+    OutputDebugStringA("get_Handled");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    *value = handled;
+
+    return S_OK;
+}
+
+HRESULT WDWindowActivatedEventArgs::put_Handled(boolean value)
+{
+    OutputDebugStringA("put_Handled");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    handled = value;
+
+    return S_OK;
+}
+
+HRESULT WDWindowActivatedEventArgs::GetRuntimeClassName(HSTRING* className)
+{
+    return WindowsCreateString(L"Windows.UI.Core.WindowActivatedEventArgs", 40, className);
+}
+
+HRESULT WDWindowActivatedEventArgs::GetTrustLevel(TrustLevel* trustLevel)
+{
+    *trustLevel = BaseTrust;
+    return S_OK;
+}
+
+HRESULT WDVisibilityChangedEventArgs::get_Visible(boolean* value) 
+{
+    OutputDebugStringA("get_Visible WDVisibilityChangedEventArgs");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    *value = true;
+
+    return S_OK;
+}
+
+HRESULT WDVisibilityChangedEventArgs::get_Handled(boolean* value)
+{
+    OutputDebugStringA("get_Handled WDVisibilityChangedEventArgs");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    *value = handled;
+
+    return S_OK;
+}
+
+HRESULT WDVisibilityChangedEventArgs::put_Handled(boolean value)
+{
+    OutputDebugStringA("put_Handled WDVisibilityChangedEventArgs");
+    if (!value)
+    {
+        return E_POINTER;
+    }
+
+    handled = value;
+
+    return S_OK;
+}
+
+HRESULT WDVisibilityChangedEventArgs::GetRuntimeClassName(HSTRING* className)
+{
+    return WindowsCreateString(L"Windows.UI.Core.VisibilityChangedEventArgs", 42, className);
+}
+
+HRESULT WDVisibilityChangedEventArgs::GetTrustLevel(TrustLevel* trustLevel)
+{
+    *trustLevel = BaseTrust;
+    return S_OK;
+}
+
 WDCoreWindow::WDCoreWindow() 
 {
     /**
@@ -117,7 +217,18 @@ HRESULT WDCoreWindow::get_Visible(boolean* value)
 HRESULT WDCoreWindow::Activate() 
 {
     OutputDebugStringA("Activate");
+
     ShowWindow(m_hwnd, SW_SHOWMAXIMIZED);
+
+    if (m_visible)
+    {
+        m_visible->Invoke(this, Make<WDVisibilityChangedEventArgs>().Get());
+    }
+    if (m_activated)
+    {
+        m_activated->Invoke(this, Make<WDWindowActivatedEventArgs>().Get());
+    }
+
     return S_OK;
 }
 
@@ -154,14 +265,17 @@ HRESULT WDCoreWindow::SetPointerCapture()
 
 HRESULT WDCoreWindow::add_Activated(ITypedEventHandler<CoreWindow*, WindowActivatedEventArgs*>* handler, EventRegistrationToken* token) 
 {
-    OutputDebugStringA("add_Activated stubbed");
-    token->value = 1;
+    OutputDebugStringA("add_Activated");
+    
+    m_activated = handler;
+
     return S_OK;
 }
 
 HRESULT WDCoreWindow::remove_Activated(EventRegistrationToken token) 
 {
-    OutputDebugStringA("remove_Activated stubbed");
+    OutputDebugStringA("remove_Activated");
+    m_activated.Reset();
     return S_OK;
 }
 
@@ -362,14 +476,15 @@ HRESULT WDCoreWindow::remove_SizeChanged(EventRegistrationToken token)
 
 HRESULT WDCoreWindow::add_VisibilityChanged(ITypedEventHandler<CoreWindow*, VisibilityChangedEventArgs*>* handler, EventRegistrationToken* token) 
 {
-    OutputDebugStringA("add_VisibilityChanged stubbed");
-    token->value = 1;
+    OutputDebugStringA("add_VisibilityChanged");
+    m_visible = handler;
     return S_OK;
 }
 
 HRESULT WDCoreWindow::remove_VisibilityChanged(EventRegistrationToken token) 
 {
-    OutputDebugStringA("remove_VisibilityChanged stubbed");
+    OutputDebugStringA("remove_VisibilityChanged");
+    m_visible.Reset();
     return S_OK;
 }
 
