@@ -29,8 +29,12 @@ namespace wd::common
         }
         try
         {
+            if (!root || !root->open())
+            {
+                std::cout << "[WinDurango::Common] Failed to open root Folder" << (root ? root->path().string() : "unk") << "\n";
+                return;
+            }
             rootDir = root;
-            rootDir->open();
 
             std::time_t timestamp = std::time(nullptr);
             std::tm datetm = *std::localtime(&timestamp);

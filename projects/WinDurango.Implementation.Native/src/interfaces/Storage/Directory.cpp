@@ -24,6 +24,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
 
             if (SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_CREATE, NULL, &appdata) != S_OK) 
             {
+                std::cout << "Failed to init dir, failed SHGetKnownFolderPath\n";
                 return false;
             }
 
@@ -36,6 +37,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
         std::filesystem::create_directories(m_path, ec);
         if (!std::filesystem::is_directory(m_path, ec)) 
         {
+            std::cout << "Failed to init dir, failed is_directory\n";
             return false;
         }   
 
@@ -45,6 +47,7 @@ bool wd::impl::native::interfaces::storage::NativeDirectory::open()
     }
     catch (...)
     {
+        std::cout << "Failed to init dir, something crashed :(\n";
         return false;
     }
     return false;
