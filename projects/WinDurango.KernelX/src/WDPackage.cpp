@@ -1,4 +1,4 @@
-#include "WDJsonObject.h"
+#include "WDPackage.h"
 
 #ifdef WINRT_CROSS_PLATFORM
 HRESULT WDPackageId::get_Name(HSTRING* value) 
