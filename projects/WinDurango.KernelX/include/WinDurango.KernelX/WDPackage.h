@@ -9,6 +9,8 @@
 #include <CoreWindow.h>
 #include <windows.applicationmodel.h>
 #include <windows.storage.h>
+#include <winrt/Windows.Foundation.Collections.h>
+#include <winrt/Windows.ApplicationModel.h>
 #include <nlohmann/json.hpp>
 #include <pugixml.hpp>
 #include <openssl/sha.h>

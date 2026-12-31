@@ -205,7 +205,7 @@ WDPackage::WDPackage()
 HRESULT WDPackage::ActivateInstance(IInspectable** instance)
 {
     OutputDebugStringA("ActivateInstance stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::get_Current(IPackage** value) 
@@ -229,7 +229,7 @@ HRESULT WDPackage::get_Id(IPackageId** value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -243,7 +243,7 @@ HRESULT WDPackage::get_Id(IPackageId** value)
 HRESULT WDPackage::get_InstalledLocation(::ABI::Windows::Storage::IStorageFolder** value) 
 {
     OutputDebugStringA("get_InstalledLocation stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::get_IsFramework(boolean* value) 
@@ -252,7 +252,7 @@ HRESULT WDPackage::get_IsFramework(boolean* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -270,7 +270,7 @@ HRESULT WDPackage::get_Dependencies(__FIVectorView_1_Windows__CApplicationModel_
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -297,7 +297,7 @@ HRESULT WDPackage::get_DisplayName(HSTRING* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -319,7 +319,7 @@ HRESULT WDPackage::get_PublisherDisplayName(HSTRING* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -341,7 +341,7 @@ HRESULT WDPackage::get_Description(HSTRING* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -363,7 +363,7 @@ HRESULT WDPackage::get_Logo(IUriRuntimeClass** value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -396,7 +396,7 @@ HRESULT WDPackage::get_IsResourcePackage(boolean* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -415,7 +415,7 @@ HRESULT WDPackage::get_IsBundle(boolean* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -434,7 +434,7 @@ HRESULT WDPackage::get_IsDevelopmentMode(boolean* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -451,43 +451,43 @@ HRESULT WDPackage::get_Status(IPackageStatus** value)
 {
     OutputDebugStringA("get_Status stubbed");
 
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::get_InstalledDate(DateTime* value) 
 {
     OutputDebugStringA("get_InstalledDate stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::GetAppListEntriesAsync(__FIAsyncOperation_1___FIVectorView_1_Windows__CApplicationModel__CCore__CAppListEntry** value) 
 {
     OutputDebugStringA("GetAppListEntriesAsync stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::get_InstallDate(DateTime* value) 
 {
     OutputDebugStringA("get_InstallDate stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::GetThumbnailToken(HSTRING* value) 
 {
     OutputDebugStringA("GetThumbnailToken stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::Launch(HSTRING value) 
 {
     OutputDebugStringA("Launch stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::get_SignatureKind(PackageSignatureKind* value) 
 {
     OutputDebugStringA("get_SignatureKind stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::get_IsOptional(boolean* value) 
@@ -496,7 +496,7 @@ HRESULT WDPackage::get_IsOptional(boolean* value)
 
     if (!m_init)
     {
-        return E_NOIMPL;
+        return E_NOTIMPL;
     }
 
     if (!value)
@@ -512,7 +512,7 @@ HRESULT WDPackage::get_IsOptional(boolean* value)
 HRESULT WDPackage::VerifyContentIntegrityAsync(__FIAsyncOperation_1_boolean** value) 
 {
     OutputDebugStringA("VerifyContentIntegrityAsync stubbed");
-    return E_NOIMPL;
+    return E_NOTIMPL;
 }
 
 HRESULT WDPackage::GetRuntimeClassName(HSTRING* className)
