@@ -317,9 +317,7 @@ namespace winrt::Windows::Xbox::Input::implementation
     }
 
     winrt::Windows::Xbox::Input::RawGamepadReading Gamepad::GetRawCurrentReading()
-    {
-        p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "GetRawCurrentReading");
-        
+    {      
         XINPUT_STATE xiState = {};
         RawGamepadReading reading = {};
 
@@ -491,19 +489,15 @@ namespace winrt::Windows::Xbox::Input::implementation
         }
 
         if (GetAsyncKeyState(kb_a) & 0x8000) {
-            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "A");
             reading.Buttons |= GamepadButtons::A;
         }
         if (GetAsyncKeyState(kb_b) & 0x8000) {
-            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "B");
             reading.Buttons |= GamepadButtons::B;
         }
         if (GetAsyncKeyState(kb_x) & 0x8000) {
-            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "X");
             reading.Buttons |= GamepadButtons::X;
         }
         if (GetAsyncKeyState(kb_y) & 0x8000) {
-            p_wd->log.Log("WinDurango::WinRT::Windows::Xbox::Input", "Y");
             reading.Buttons |= GamepadButtons::Y;
         }
         if (GetAsyncKeyState(kb_up) & 0x8000) {

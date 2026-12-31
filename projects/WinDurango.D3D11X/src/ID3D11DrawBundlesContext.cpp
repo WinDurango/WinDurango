@@ -1730,32 +1730,32 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                         {
                                         case gfx::D3D11_STAGE::D3D11_STAGE_VS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart);
+                                            BaseAddress = (void*)Offset;
                                             VSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_HS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             HSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_DS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             DSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_GS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             GSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_PS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             PSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_CS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             CSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         }
@@ -1806,32 +1806,32 @@ template <abi_t ABI> void D3D11DrawBundlesContext<ABI>::SetFastResources_Debug(U
                                         {
                                         case gfx::D3D11_STAGE::D3D11_STAGE_HS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart);
+                                            BaseAddress = (void*)Offset;
                                             HSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_DS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             DSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_GS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             GSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_PS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             PSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_CS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset; 
                                             CSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case 6: //This is meant to be IA????
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             IASetPlacementVertexBuffer(Slot, Buffer, BaseAddress, Stride);
                                             break;
                                         }
