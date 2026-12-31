@@ -44,6 +44,7 @@ add_library(WinDurango.KernelX SHARED ${FILES}
     "include/WinDurango.KernelX/WDDataReader.h" "src/WDDataReader.cpp"
     "include/WinDurango.KernelX/WDJsonArray.h" "src/WDJsonArray.cpp"
     "include/WinDurango.KernelX/WDPackage.h" "src/WDPackage.cpp"
+    "include/WinDurango.KernelX/WDBuffer.h" "src/WDBuffer.cpp"
 )
 
 target_link_libraries(WinDurango.KernelX PRIVATE 

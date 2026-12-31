@@ -8,6 +8,7 @@
 #include "WDJsonArray.h"
 #include "WDPackage.h"
 #include "WDRatedContentRestrictions.h"
+#include "WDBuffer.h"
 #include <detours/detours.h>
 #include <wrl.h>
 #include <windows.h>
@@ -602,6 +603,11 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
     if (rss == std::string("Windows.Media.ContentRestrictions.RatedContentRestrictions"))
     {
         return Microsoft::WRL::Make<WDRatedContentRestrictionsStatics>().CopyTo(iid, factory);
+    }
+
+    if (rss == std::string("Windows.Storage.Streams.Buffer"))
+    {
+        return Microsoft::WRL::Make<WDBufferStatics>().CopyTo(iid, factory);
     }
     #endif
 
