@@ -218,7 +218,7 @@ void D3D11DeviceContextX<ABI>::VSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_VSFastConstantBufferCount, g_VSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_VSFastConstantBufferCount, g_VSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->VSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -245,7 +245,7 @@ void D3D11DeviceContextX<ABI>::PSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->PSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -271,7 +271,7 @@ void D3D11DeviceContextX<ABI>::PSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_PSFastShaderResourceCount, g_PSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->PSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -430,7 +430,7 @@ void D3D11DeviceContextX<ABI>::PSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_PSFastConstantBufferCount, g_PSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_PSFastConstantBufferCount, g_PSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->PSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -466,7 +466,7 @@ void D3D11DeviceContextX<ABI>::IASetVertexBuffers(UINT StartSlot, UINT NumBuffer
         }
     }
 
-    UpdateSlotCount(g_IAFastVertexBufferCount, g_IAFastVertexBuffers<ABI>, StartSlot + NumBuffers, D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_IAFastVertexBufferCount, g_IAFastVertexBuffers<ABI>, StartSlot + NumBuffers, D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->IASetVertexBuffers(StartSlot, NumBuffers, Buffers, pStrides, pOffsets);
 }
 
@@ -571,7 +571,7 @@ void D3D11DeviceContextX<ABI>::GSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_GSFastConstantBufferCount, g_GSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_GSFastConstantBufferCount, g_GSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->GSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -615,7 +615,7 @@ void D3D11DeviceContextX<ABI>::VSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->VSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -641,7 +641,7 @@ void D3D11DeviceContextX<ABI>::VSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_VSFastShaderResourceCount, g_VSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->VSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -709,7 +709,7 @@ void D3D11DeviceContextX<ABI>::GSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->GSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -735,7 +735,7 @@ void D3D11DeviceContextX<ABI>::GSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_GSFastShaderResourceCount, g_GSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->GSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1586,7 +1586,7 @@ void D3D11DeviceContextX<ABI>::HSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->HSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1612,7 +1612,7 @@ void D3D11DeviceContextX<ABI>::HSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_HSFastShaderResourceCount, g_HSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->HSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1667,7 +1667,7 @@ void D3D11DeviceContextX<ABI>::HSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_HSFastConstantBufferCount, g_HSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_HSFastConstantBufferCount, g_HSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->HSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -1694,7 +1694,7 @@ void D3D11DeviceContextX<ABI>::DSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->DSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1720,7 +1720,7 @@ void D3D11DeviceContextX<ABI>::DSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_DSFastShaderResourceCount, g_DSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->DSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1775,7 +1775,7 @@ void D3D11DeviceContextX<ABI>::DSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_DSFastConstantBufferCount, g_DSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_DSFastConstantBufferCount, g_DSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->DSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -1802,7 +1802,7 @@ void D3D11DeviceContextX<ABI>::CSSetShaderResources(UINT StartSlot, UINT NumView
         }
     }
 
-    UpdateSlotCount(g_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->CSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1828,7 +1828,7 @@ void D3D11DeviceContextX<ABI>::CSSetShaderResources(gfx::ID3D11ShaderResourceVie
         }
     }
 
-    UpdateSlotCount(g_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastShaderResourceCount, g_CSFastShaderResources<ABI>, StartSlot + NumViews, D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT);
     m_pFunction->CSSetShaderResources(StartSlot, NumViews, SRVs);
 }
 
@@ -1855,7 +1855,7 @@ void D3D11DeviceContextX<ABI>::CSSetUnorderedAccessViews(
         }
     }
 
-    UpdateSlotCount(g_CSFastUnorderedAccessViewCount, g_CSFastUnorderedAccessViews<ABI>, StartSlot + NumUAVs, D3D11_1_UAV_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastUnorderedAccessViewCount, g_CSFastUnorderedAccessViews<ABI>, StartSlot + NumUAVs, D3D11_1_UAV_SLOT_COUNT);
     m_pFunction->CSSetUnorderedAccessViews(StartSlot, NumUAVs, UAVs, pUAVInitialCounts);
 }
 
@@ -1910,7 +1910,7 @@ void D3D11DeviceContextX<ABI>::CSSetConstantBuffers(UINT StartSlot, UINT NumBuff
         }
     }
 
-    UpdateSlotCount(g_CSFastConstantBufferCount, g_CSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
+    UpdateSlotCount(m_CSFastConstantBufferCount, g_CSFastConstantBuffers<ABI>, StartSlot + NumBuffers, D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT);
     m_pFunction->CSSetConstantBuffers(StartSlot, NumBuffers, Buffers);
 }
 
@@ -2542,10 +2542,10 @@ void D3D11DeviceContextX<ABI>::VSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_VSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_VSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
     m_pFunction->VSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2622,10 +2622,10 @@ void D3D11DeviceContextX<ABI>::HSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_HSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_HSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
     m_pFunction->HSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2702,10 +2702,10 @@ void D3D11DeviceContextX<ABI>::DSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_DSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_DSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
     m_pFunction->DSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2782,7 +2782,7 @@ void D3D11DeviceContextX<ABI>::GSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_GSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_GSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
         
@@ -2862,10 +2862,10 @@ void D3D11DeviceContextX<ABI>::PSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_PSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_PSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+
     m_pFunction->PSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -2942,10 +2942,10 @@ void D3D11DeviceContextX<ABI>::CSSetConstantBuffers1(UINT StartSlot, UINT NumBuf
         else
         {
             Buffers[i] = static_cast<D3D11Buffer<ABI>*>(AlignedBuffers[i].Get())->m_pFunction;
-            g_CSFastConstantBuffers<ABI>[StartSlot + i] = AlignedBuffers[i].Get();
+            g_CSFastConstantBuffers<ABI>[StartSlot + i] = ppConstantBuffers[i];
         }
     }
-        
+    
     m_pFunction->CSSetConstantBuffers1(StartSlot, NumBuffers, Buffers, AlignedFirstConstant, AlignedNumConstants);
 }
 
@@ -3253,28 +3253,28 @@ void D3D11DeviceContextX<ABI>::RemapConstantBufferInheritance(gfx::D3D11_STAGE S
     switch (InheritStage)
     {
     case gfx::D3D11_STAGE_VS:
-        VSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
-        if (!Buffer) VSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        VSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        if (!Buffer) VSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
         break;
     case gfx::D3D11_STAGE_PS:
-        PSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
-        if (!Buffer) PSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        PSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        if (!Buffer) PSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
         break;
     case gfx::D3D11_STAGE_GS:
-        GSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
-        if (!Buffer) GSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        GSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        if (!Buffer) GSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
         break;
     case gfx::D3D11_STAGE_HS:
-        HSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
-        if (!Buffer) HSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        HSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        if (!Buffer) HSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
         break;
     case gfx::D3D11_STAGE_CS:
-        CSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
-        if (!Buffer) CSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        CSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        if (!Buffer) CSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
         break;
     case gfx::D3D11_STAGE_DS:
-        DSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
-        if (!Buffer) DSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        DSGetConstantBuffers(InheritSlot, 1, &Buffer);
+        if (!Buffer) DSGetConstantBuffers1(InheritSlot, 1, &Buffer, &FirstConstant, &NumConstants);
         break;
     }
 
@@ -3502,21 +3502,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::PSSetPlacementConstantBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pConstantBuffer,
                                                             void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pConstantBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pConstantBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pConstantBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pConstantBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pConstantBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pConstantBuffer, 0);
+                UpdateSubresource(pConstantBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pConstantBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -3538,6 +3548,8 @@ void D3D11DeviceContextX<ABI>::PSSetPlacementShaderResource(UINT Slot,
         if (!pResource)
             return;
 
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pShaderResourceView->m_pAllocationStart);
+
         D3D11_RESOURCE_DIMENSION Type{};
         pResource->GetType(&Type);
 
@@ -3546,24 +3558,29 @@ void D3D11DeviceContextX<ABI>::PSSetPlacementShaderResource(UINT Slot,
             auto *pBuffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(pResource);
             auto *BufferWrapper = reinterpret_cast<D3D11Buffer<ABI> *>(pBuffer);
 
-            D3D11_BUFFER_DESC Desc{};
-            pBuffer->GetDesc(&Desc);
+            if (BufferWrapper->m_IsDirty)
+            {
+                D3D11_BUFFER_DESC Desc{};
+                pBuffer->GetDesc(&Desc);
 
-            if (Desc.Usage == D3D11_USAGE_DEFAULT)
-            {
-                UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
-            }
-            else
-            {
-                D3D11_MAPPED_SUBRESOURCE mapped{};
-                if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
-                    memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
-                    Unmap(pBuffer, 0);
+                    UpdateSubresource(pBuffer, 0, nullptr, BaseAddress, 0, 0);
                     DWORD OldProtect = 0;
                     BufferWrapper->m_IsDirty = false;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
+                else
+                {
+                    D3D11_MAPPED_SUBRESOURCE mapped{};
+                    if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    {
+                        memcpy(mapped.pData, BaseAddress, Desc.ByteWidth);
+                        Unmap(pBuffer, 0);
+                        DWORD OldProtect = 0;
+                        BufferWrapper->m_IsDirty = false;
+                        VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                    }
                 }
             }
         }
@@ -3572,40 +3589,49 @@ void D3D11DeviceContextX<ABI>::PSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture2D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture2D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE2D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                for (UINT k = 0; k < Desc.ArraySize; k++)
+                D3D11_TEXTURE2D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
+
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
+
+                std::vector<BYTE> DetiledData(SlicePitch);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    HRESULT hr = DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress,
-                                                 DetiledData.data(), RowPitch, SlicePitch,
-                                                 D3D11CalcSubresource(i, k, Desc.MipLevels));
+                    for (UINT k = 0; k < Desc.ArraySize; k++)
+                    {
+                        HRESULT hr =
+                            DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                            RowPitch, SlicePitch, D3D11CalcSubresource(i, k, Desc.MipLevels));
 
-                    if (FAILED(hr))
-                    {
-                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                    }
-
-                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
-                    {
-                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
-                    }
-                    else
-                    {
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        if (FAILED(hr))
                         {
-                            memcpy(mapped.pData, DetiledData.data(), SlicePitch);
-                            Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                            goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                        }
+
+                        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                        {
+                            UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr,
+                                              DetiledData.data(), RowPitch, SlicePitch);
                             TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                        }
+                        else
+                        {
+                            D3D11_MAPPED_SUBRESOURCE mapped{};
+                            if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels),
+                                              D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                            {
+                                memcpy(mapped.pData, DetiledData.data(), SlicePitch);
+                                Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                                TextureWrapper->m_IsDirty = false;
+                                DWORD OldProtect = 0;
+                                VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                            }
                         }
                     }
                 }
@@ -3616,39 +3642,47 @@ void D3D11DeviceContextX<ABI>::PSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture3D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture3D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE3D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                HRESULT hr = DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress, DetiledData.data(),
-                                             RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                D3D11_TEXTURE3D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
 
-                if (FAILED(hr))
-                {
-                    goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                }
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
 
-                if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
-                }
-                else
-                {
-                    D3D11_MAPPED_SUBRESOURCE mapped{};
-                    if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    HRESULT hr =
+                        DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                        RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+
+                    if (FAILED(hr))
                     {
-                        memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
-                        Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
+                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                    }
+
+                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                    {
+                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr,
+                                          DetiledData.data(), RowPitch, SlicePitch);
                         TextureWrapper->m_IsDirty = false;
+                        DWORD OldProtect = 0;
+                        VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                    }
+                    else
+                    {
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD,
+                                          0, &mapped)))
+                        {
+                            memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
+                            Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                            TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                        }
                     }
                 }
             }
@@ -3665,21 +3699,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::VSSetPlacementConstantBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pConstantBuffer,
                                                             void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pConstantBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pConstantBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pConstantBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pConstantBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pConstantBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pConstantBuffer, 0);
+                UpdateSubresource(pConstantBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pConstantBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -3701,6 +3745,8 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
         if (!pResource)
             return;
 
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pShaderResourceView->m_pAllocationStart);
+
         D3D11_RESOURCE_DIMENSION Type{};
         pResource->GetType(&Type);
 
@@ -3709,24 +3755,29 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
             auto *pBuffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(pResource);
             auto *BufferWrapper = reinterpret_cast<D3D11Buffer<ABI> *>(pBuffer);
 
-            D3D11_BUFFER_DESC Desc{};
-            pBuffer->GetDesc(&Desc);
+            if (BufferWrapper->m_IsDirty)
+            {
+                D3D11_BUFFER_DESC Desc{};
+                pBuffer->GetDesc(&Desc);
 
-            if (Desc.Usage == D3D11_USAGE_DEFAULT)
-            {
-                UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
-            }
-            else
-            {
-                D3D11_MAPPED_SUBRESOURCE mapped{};
-                if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
-                    memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
-                    Unmap(pBuffer, 0);
+                    UpdateSubresource(pBuffer, 0, nullptr, BaseAddress, 0, 0);
                     DWORD OldProtect = 0;
                     BufferWrapper->m_IsDirty = false;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
+                else
+                {
+                    D3D11_MAPPED_SUBRESOURCE mapped{};
+                    if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    {
+                        memcpy(mapped.pData, BaseAddress, Desc.ByteWidth);
+                        Unmap(pBuffer, 0);
+                        DWORD OldProtect = 0;
+                        BufferWrapper->m_IsDirty = false;
+                        VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                    }
                 }
             }
         }
@@ -3735,40 +3786,49 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture2D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture2D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE2D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                for (UINT k = 0; k < Desc.ArraySize; k++)
+                D3D11_TEXTURE2D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
+
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
+
+                std::vector<BYTE> DetiledData(SlicePitch);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    HRESULT hr = DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress,
-                                                 DetiledData.data(), RowPitch, SlicePitch,
-                                                 D3D11CalcSubresource(i, k, Desc.MipLevels));
+                    for (UINT k = 0; k < Desc.ArraySize; k++)
+                    {
+                        HRESULT hr =
+                            DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                            RowPitch, SlicePitch, D3D11CalcSubresource(i, k, Desc.MipLevels));
 
-                    if (FAILED(hr))
-                    {
-                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                    }
-
-                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
-                    {
-                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
-                    }
-                    else
-                    {
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        if (FAILED(hr))
                         {
-                            memcpy(mapped.pData, DetiledData.data(), SlicePitch);
-                            Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                            goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                        }
+
+                        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                        {
+                            UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr,
+                                              DetiledData.data(), RowPitch, SlicePitch);
                             TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                        }
+                        else
+                        {
+                            D3D11_MAPPED_SUBRESOURCE mapped{};
+                            if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels),
+                                              D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                            {
+                                memcpy(mapped.pData, DetiledData.data(), SlicePitch);
+                                Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                                TextureWrapper->m_IsDirty = false;
+                                DWORD OldProtect = 0;
+                                VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                            }
                         }
                     }
                 }
@@ -3779,39 +3839,47 @@ void D3D11DeviceContextX<ABI>::VSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture3D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture3D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE3D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                HRESULT hr = DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress, DetiledData.data(),
-                                             RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                D3D11_TEXTURE3D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
 
-                if (FAILED(hr))
-                {
-                    goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                }
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
 
-                if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
-                }
-                else
-                {
-                    D3D11_MAPPED_SUBRESOURCE mapped{};
-                    if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    HRESULT hr =
+                        DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                        RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+
+                    if (FAILED(hr))
                     {
-                        memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
-                        Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
+                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                    }
+
+                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                    {
+                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr,
+                                          DetiledData.data(), RowPitch, SlicePitch);
                         TextureWrapper->m_IsDirty = false;
+                        DWORD OldProtect = 0;
+                        VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                    }
+                    else
+                    {
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD,
+                                          0, &mapped)))
+                        {
+                            memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
+                            Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                            TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                        }
                     }
                 }
             }
@@ -3828,21 +3896,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::GSSetPlacementConstantBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pConstantBuffer,
                                                             void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pConstantBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pConstantBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pConstantBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pConstantBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pConstantBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pConstantBuffer, 0);
+                UpdateSubresource(pConstantBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pConstantBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -3864,6 +3942,8 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
         if (!pResource)
             return;
 
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pShaderResourceView->m_pAllocationStart);
+
         D3D11_RESOURCE_DIMENSION Type{};
         pResource->GetType(&Type);
 
@@ -3872,24 +3952,29 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
             auto *pBuffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(pResource);
             auto *BufferWrapper = reinterpret_cast<D3D11Buffer<ABI> *>(pBuffer);
 
-            D3D11_BUFFER_DESC Desc{};
-            pBuffer->GetDesc(&Desc);
+            if (BufferWrapper->m_IsDirty)
+            {
+                D3D11_BUFFER_DESC Desc{};
+                pBuffer->GetDesc(&Desc);
 
-            if (Desc.Usage == D3D11_USAGE_DEFAULT)
-            {
-                UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
-            }
-            else
-            {
-                D3D11_MAPPED_SUBRESOURCE mapped{};
-                if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
-                    memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
-                    Unmap(pBuffer, 0);
+                    UpdateSubresource(pBuffer, 0, nullptr, BaseAddress, 0, 0);
                     DWORD OldProtect = 0;
                     BufferWrapper->m_IsDirty = false;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
+                else
+                {
+                    D3D11_MAPPED_SUBRESOURCE mapped{};
+                    if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    {
+                        memcpy(mapped.pData, BaseAddress, Desc.ByteWidth);
+                        Unmap(pBuffer, 0);
+                        DWORD OldProtect = 0;
+                        BufferWrapper->m_IsDirty = false;
+                        VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                    }
                 }
             }
         }
@@ -3898,40 +3983,49 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture2D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture2D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE2D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                for (UINT k = 0; k < Desc.ArraySize; k++)
+                D3D11_TEXTURE2D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
+
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
+
+                std::vector<BYTE> DetiledData(SlicePitch);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    HRESULT hr = DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress,
-                                                 DetiledData.data(), RowPitch, SlicePitch,
-                                                 D3D11CalcSubresource(i, k, Desc.MipLevels));
+                    for (UINT k = 0; k < Desc.ArraySize; k++)
+                    {
+                        HRESULT hr =
+                            DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                            RowPitch, SlicePitch, D3D11CalcSubresource(i, k, Desc.MipLevels));
 
-                    if (FAILED(hr))
-                    {
-                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                    }
-
-                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
-                    {
-                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
-                    }
-                    else
-                    {
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        if (FAILED(hr))
                         {
-                            memcpy(mapped.pData, DetiledData.data(), SlicePitch);
-                            Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                            goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                        }
+
+                        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                        {
+                            UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr,
+                                              DetiledData.data(), RowPitch, SlicePitch);
                             TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                        }
+                        else
+                        {
+                            D3D11_MAPPED_SUBRESOURCE mapped{};
+                            if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels),
+                                              D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                            {
+                                memcpy(mapped.pData, DetiledData.data(), SlicePitch);
+                                Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                                TextureWrapper->m_IsDirty = false;
+                                DWORD OldProtect = 0;
+                                VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                            }
                         }
                     }
                 }
@@ -3942,39 +4036,47 @@ void D3D11DeviceContextX<ABI>::GSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture3D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture3D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE3D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                HRESULT hr = DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress, DetiledData.data(),
-                                             RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                D3D11_TEXTURE3D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
 
-                if (FAILED(hr))
-                {
-                    goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                }
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
 
-                if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
-                }
-                else
-                {
-                    D3D11_MAPPED_SUBRESOURCE mapped{};
-                    if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    HRESULT hr =
+                        DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                        RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+
+                    if (FAILED(hr))
                     {
-                        memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
-                        Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
+                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                    }
+
+                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                    {
+                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr,
+                                          DetiledData.data(), RowPitch, SlicePitch);
                         TextureWrapper->m_IsDirty = false;
+                        DWORD OldProtect = 0;
+                        VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                    }
+                    else
+                    {
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD,
+                                          0, &mapped)))
+                        {
+                            memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
+                            Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                            TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                        }
                     }
                 }
             }
@@ -3991,21 +4093,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::CSSetPlacementConstantBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pConstantBuffer,
                                                             void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pConstantBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pConstantBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pConstantBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pConstantBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pConstantBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pConstantBuffer, 0);
+                UpdateSubresource(pConstantBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pConstantBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -4027,6 +4139,8 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
         if (!pResource)
             return;
 
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pShaderResourceView->m_pAllocationStart);
+
         D3D11_RESOURCE_DIMENSION Type{};
         pResource->GetType(&Type);
 
@@ -4035,24 +4149,29 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
             auto *pBuffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(pResource);
             auto *BufferWrapper = reinterpret_cast<D3D11Buffer<ABI> *>(pBuffer);
 
-            D3D11_BUFFER_DESC Desc{};
-            pBuffer->GetDesc(&Desc);
+            if (BufferWrapper->m_IsDirty)
+            {
+                D3D11_BUFFER_DESC Desc{};
+                pBuffer->GetDesc(&Desc);
 
-            if (Desc.Usage == D3D11_USAGE_DEFAULT)
-            {
-                UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
-            }
-            else
-            {
-                D3D11_MAPPED_SUBRESOURCE mapped{};
-                if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
-                    memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
-                    Unmap(pBuffer, 0);
+                    UpdateSubresource(pBuffer, 0, nullptr, BaseAddress, 0, 0);
                     DWORD OldProtect = 0;
                     BufferWrapper->m_IsDirty = false;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
+                else
+                {
+                    D3D11_MAPPED_SUBRESOURCE mapped{};
+                    if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    {
+                        memcpy(mapped.pData, BaseAddress, Desc.ByteWidth);
+                        Unmap(pBuffer, 0);
+                        DWORD OldProtect = 0;
+                        BufferWrapper->m_IsDirty = false;
+                        VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                    }
                 }
             }
         }
@@ -4061,40 +4180,49 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture2D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture2D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE2D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                for (UINT k = 0; k < Desc.ArraySize; k++)
+                D3D11_TEXTURE2D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
+
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
+
+                std::vector<BYTE> DetiledData(SlicePitch);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    HRESULT hr = DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress,
-                                                 DetiledData.data(), RowPitch, SlicePitch,
-                                                 D3D11CalcSubresource(i, k, Desc.MipLevels));
+                    for (UINT k = 0; k < Desc.ArraySize; k++)
+                    {
+                        HRESULT hr =
+                            DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                            RowPitch, SlicePitch, D3D11CalcSubresource(i, k, Desc.MipLevels));
 
-                    if (FAILED(hr))
-                    {
-                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                    }
-
-                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
-                    {
-                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
-                    }
-                    else
-                    {
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        if (FAILED(hr))
                         {
-                            memcpy(mapped.pData, DetiledData.data(), SlicePitch);
-                            Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                            goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                        }
+
+                        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                        {
+                            UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr,
+                                              DetiledData.data(), RowPitch, SlicePitch);
                             TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                        }
+                        else
+                        {
+                            D3D11_MAPPED_SUBRESOURCE mapped{};
+                            if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels),
+                                              D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                            {
+                                memcpy(mapped.pData, DetiledData.data(), SlicePitch);
+                                Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                                TextureWrapper->m_IsDirty = false;
+                                DWORD OldProtect = 0;
+                                VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                            }
                         }
                     }
                 }
@@ -4105,39 +4233,47 @@ void D3D11DeviceContextX<ABI>::CSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture3D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture3D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE3D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                HRESULT hr = DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress, DetiledData.data(),
-                                             RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                D3D11_TEXTURE3D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
 
-                if (FAILED(hr))
-                {
-                    goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                }
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
 
-                if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
-                }
-                else
-                {
-                    D3D11_MAPPED_SUBRESOURCE mapped{};
-                    if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    HRESULT hr =
+                        DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                        RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+
+                    if (FAILED(hr))
                     {
-                        memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
-                        Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
+                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                    }
+
+                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                    {
+                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr,
+                                          DetiledData.data(), RowPitch, SlicePitch);
                         TextureWrapper->m_IsDirty = false;
+                        DWORD OldProtect = 0;
+                        VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                    }
+                    else
+                    {
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD,
+                                          0, &mapped)))
+                        {
+                            memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
+                            Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                            TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                        }
                     }
                 }
             }
@@ -4154,21 +4290,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::HSSetPlacementConstantBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pConstantBuffer,
                                                             void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pConstantBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pConstantBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pConstantBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pConstantBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pConstantBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pConstantBuffer, 0);
+                UpdateSubresource(pConstantBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pConstantBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -4190,6 +4336,8 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
         if (!pResource)
             return;
 
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pShaderResourceView->m_pAllocationStart);
+
         D3D11_RESOURCE_DIMENSION Type{};
         pResource->GetType(&Type);
 
@@ -4198,24 +4346,29 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
             auto *pBuffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(pResource);
             auto *BufferWrapper = reinterpret_cast<D3D11Buffer<ABI> *>(pBuffer);
 
-            D3D11_BUFFER_DESC Desc{};
-            pBuffer->GetDesc(&Desc);
+            if (BufferWrapper->m_IsDirty)
+            {
+                D3D11_BUFFER_DESC Desc{};
+                pBuffer->GetDesc(&Desc);
 
-            if (Desc.Usage == D3D11_USAGE_DEFAULT)
-            {
-                UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
-            }
-            else
-            {
-                D3D11_MAPPED_SUBRESOURCE mapped{};
-                if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
-                    memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
-                    Unmap(pBuffer, 0);
+                    UpdateSubresource(pBuffer, 0, nullptr, BaseAddress, 0, 0);
                     DWORD OldProtect = 0;
                     BufferWrapper->m_IsDirty = false;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
+                else
+                {
+                    D3D11_MAPPED_SUBRESOURCE mapped{};
+                    if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    {
+                        memcpy(mapped.pData, BaseAddress, Desc.ByteWidth);
+                        Unmap(pBuffer, 0);
+                        DWORD OldProtect = 0;
+                        BufferWrapper->m_IsDirty = false;
+                        VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                    }
                 }
             }
         }
@@ -4224,40 +4377,49 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture2D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture2D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE2D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                for (UINT k = 0; k < Desc.ArraySize; k++)
+                D3D11_TEXTURE2D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
+
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
+
+                std::vector<BYTE> DetiledData(SlicePitch);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    HRESULT hr = DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress,
-                                                 DetiledData.data(), RowPitch, SlicePitch,
-                                                 D3D11CalcSubresource(i, k, Desc.MipLevels));
+                    for (UINT k = 0; k < Desc.ArraySize; k++)
+                    {
+                        HRESULT hr =
+                            DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                            RowPitch, SlicePitch, D3D11CalcSubresource(i, k, Desc.MipLevels));
 
-                    if (FAILED(hr))
-                    {
-                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                    }
-
-                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
-                    {
-                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
-                    }
-                    else
-                    {
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        if (FAILED(hr))
                         {
-                            memcpy(mapped.pData, DetiledData.data(), SlicePitch);
-                            Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                            goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                        }
+
+                        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                        {
+                            UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr,
+                                              DetiledData.data(), RowPitch, SlicePitch);
                             TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                        }
+                        else
+                        {
+                            D3D11_MAPPED_SUBRESOURCE mapped{};
+                            if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels),
+                                              D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                            {
+                                memcpy(mapped.pData, DetiledData.data(), SlicePitch);
+                                Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                                TextureWrapper->m_IsDirty = false;
+                                DWORD OldProtect = 0;
+                                VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                            }
                         }
                     }
                 }
@@ -4268,39 +4430,47 @@ void D3D11DeviceContextX<ABI>::HSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture3D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture3D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE3D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                HRESULT hr = DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress, DetiledData.data(),
-                                             RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                D3D11_TEXTURE3D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
 
-                if (FAILED(hr))
-                {
-                    goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                }
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
 
-                if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
-                }
-                else
-                {
-                    D3D11_MAPPED_SUBRESOURCE mapped{};
-                    if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    HRESULT hr =
+                        DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                        RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+
+                    if (FAILED(hr))
                     {
-                        memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
-                        Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
+                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                    }
+
+                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                    {
+                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr,
+                                          DetiledData.data(), RowPitch, SlicePitch);
                         TextureWrapper->m_IsDirty = false;
+                        DWORD OldProtect = 0;
+                        VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                    }
+                    else
+                    {
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD,
+                                          0, &mapped)))
+                        {
+                            memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
+                            Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                            TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                        }
                     }
                 }
             }
@@ -4317,21 +4487,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::DSSetPlacementConstantBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pConstantBuffer,
                                                             void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pConstantBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pConstantBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pConstantBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pConstantBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pConstantBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pConstantBuffer, 0);
+                UpdateSubresource(pConstantBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pConstantBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pConstantBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -4353,6 +4533,8 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
         if (!pResource)
             return;
 
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pShaderResourceView->m_pAllocationStart);
+
         D3D11_RESOURCE_DIMENSION Type{};
         pResource->GetType(&Type);
 
@@ -4361,24 +4543,29 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
             auto *pBuffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(pResource);
             auto *BufferWrapper = reinterpret_cast<D3D11Buffer<ABI> *>(pBuffer);
 
-            D3D11_BUFFER_DESC Desc{};
-            pBuffer->GetDesc(&Desc);
+            if (BufferWrapper->m_IsDirty)
+            {
+                D3D11_BUFFER_DESC Desc{};
+                pBuffer->GetDesc(&Desc);
 
-            if (Desc.Usage == D3D11_USAGE_DEFAULT)
-            {
-                UpdateSubresource(pBuffer, 0, nullptr, pBaseAddress, 0, 0);
-                DWORD OldProtect = 0;
-                BufferWrapper->m_IsDirty = false;
-            }
-            else
-            {
-                D3D11_MAPPED_SUBRESOURCE mapped{};
-                if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                if (Desc.Usage == D3D11_USAGE_DEFAULT)
                 {
-                    memcpy(mapped.pData, pBaseAddress, Desc.ByteWidth);
-                    Unmap(pBuffer, 0);
+                    UpdateSubresource(pBuffer, 0, nullptr, BaseAddress, 0, 0);
                     DWORD OldProtect = 0;
                     BufferWrapper->m_IsDirty = false;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
+                else
+                {
+                    D3D11_MAPPED_SUBRESOURCE mapped{};
+                    if (SUCCEEDED(Map(pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    {
+                        memcpy(mapped.pData, BaseAddress, Desc.ByteWidth);
+                        Unmap(pBuffer, 0);
+                        DWORD OldProtect = 0;
+                        BufferWrapper->m_IsDirty = false;
+                        VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                    }
                 }
             }
         }
@@ -4387,40 +4574,49 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture2D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture2D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE2D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                for (UINT k = 0; k < Desc.ArraySize; k++)
+                D3D11_TEXTURE2D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
+
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
+
+                std::vector<BYTE> DetiledData(SlicePitch);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    HRESULT hr = DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress,
-                                                 DetiledData.data(), RowPitch, SlicePitch,
-                                                 D3D11CalcSubresource(i, k, Desc.MipLevels));
+                    for (UINT k = 0; k < Desc.ArraySize; k++)
+                    {
+                        HRESULT hr =
+                            DetileTexture2D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                            RowPitch, SlicePitch, D3D11CalcSubresource(i, k, Desc.MipLevels));
 
-                    if (FAILED(hr))
-                    {
-                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                    }
-
-                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
-                    {
-                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                        TextureWrapper->m_IsDirty = false;
-                    }
-                    else
-                    {
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        if (FAILED(hr))
                         {
-                            memcpy(mapped.pData, DetiledData.data(), SlicePitch);
-                            Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                            goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                        }
+
+                        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                        {
+                            UpdateSubresource(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels), nullptr,
+                                              DetiledData.data(), RowPitch, SlicePitch);
                             TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                        }
+                        else
+                        {
+                            D3D11_MAPPED_SUBRESOURCE mapped{};
+                            if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels),
+                                              D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                            {
+                                memcpy(mapped.pData, DetiledData.data(), SlicePitch);
+                                Unmap(pTexture, D3D11CalcSubresource(i, k, Desc.MipLevels));
+                                TextureWrapper->m_IsDirty = false;
+                                DWORD OldProtect = 0;
+                                VirtualProtect(BaseAddress, SlicePitch, PAGE_READONLY, &OldProtect);
+                            }
                         }
                     }
                 }
@@ -4431,39 +4627,47 @@ void D3D11DeviceContextX<ABI>::DSSetPlacementShaderResource(UINT Slot,
             auto *pTexture = reinterpret_cast<gfx::ID3D11Texture3D<ABI> *>(pResource);
             auto *TextureWrapper = reinterpret_cast<D3D11Texture3D<ABI> *>(pTexture);
 
-            D3D11_TEXTURE3D_DESC Desc{};
-            pTexture->GetDesc(&Desc);
-
-            UINT RowPitch = TextureWrapper->m_RowPitch;
-            UINT SlicePitch = TextureWrapper->m_SlicePitch;
-
-            std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
-
-            for (UINT i = 0; i < Desc.MipLevels; i++)
+            if (TextureWrapper->m_IsDirty)
             {
-                HRESULT hr = DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, pBaseAddress, DetiledData.data(),
-                                             RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                D3D11_TEXTURE3D_DESC Desc{};
+                pTexture->GetDesc(&Desc);
 
-                if (FAILED(hr))
-                {
-                    goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
-                }
+                UINT RowPitch = TextureWrapper->m_RowPitch;
+                UINT SlicePitch = TextureWrapper->m_SlicePitch;
 
-                if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                std::vector<BYTE> DetiledData(SlicePitch * Desc.Depth);
+
+                for (UINT i = 0; i < Desc.MipLevels; i++)
                 {
-                    UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr, DetiledData.data(), RowPitch, SlicePitch);
-                    DWORD OldProtect = 0;
-                    TextureWrapper->m_IsDirty = false;
-                }
-                else
-                {
-                    D3D11_MAPPED_SUBRESOURCE mapped{};
-                    if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                    HRESULT hr =
+                        DetileTexture3D(TextureWrapper->m_TileModeIndex, &Desc, BaseAddress, DetiledData.data(),
+                                        RowPitch, SlicePitch, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+
+                    if (FAILED(hr))
                     {
-                        memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
-                        Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
-                        DWORD OldProtect = 0;
+                        goto Set; // Rodrigo Todescatto: I love goto and yall can't do anything about that.
+                    }
+
+                    if (Desc.Usage == D3D11_USAGE_DEFAULT)
+                    {
+                        UpdateSubresource(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), nullptr,
+                                          DetiledData.data(), RowPitch, SlicePitch);
                         TextureWrapper->m_IsDirty = false;
+                        DWORD OldProtect = 0;
+                        VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                    }
+                    else
+                    {
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(Map(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels), D3D11_MAP_WRITE_DISCARD,
+                                          0, &mapped)))
+                        {
+                            memcpy(mapped.pData, DetiledData.data(), SlicePitch * Desc.Depth);
+                            Unmap(pTexture, D3D11CalcSubresource(i, 0, Desc.MipLevels));
+                            TextureWrapper->m_IsDirty = false;
+                            DWORD OldProtect = 0;
+                            VirtualProtect(BaseAddress, SlicePitch * Desc.Depth, PAGE_READONLY, &OldProtect);
+                        }
                     }
                 }
             }
@@ -4480,21 +4684,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::IASetPlacementVertexBuffer(UINT Slot, gfx::ID3D11Buffer<ABI> *pVertexBuffer,
                                                           void *pBaseAddress, UINT Stride)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pVertexBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pVertexBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pVertexBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pVertexBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pVertexBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pVertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pVertexBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pVertexBuffer, 0);
+                UpdateSubresource(pVertexBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pVertexBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pVertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pVertexBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pVertexBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -4509,21 +4723,31 @@ template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::IASetPlacementIndexBuffer(UINT HardwareIndexFormat, gfx::ID3D11Buffer<ABI> *pIndexBuffer,
                                                          void *pBaseAddress)
 {
-    if (pBaseAddress)
+    if (pBaseAddress || pIndexBuffer->m_pAllocationStart)
     {
-        D3D11_BUFFER_DESC Desc{};
-        pIndexBuffer->GetDesc(&Desc);
-        if (Desc.Usage == D3D11_USAGE_DEFAULT)
+        void *BaseAddress = (void*)((UINT64)pBaseAddress + (UINT64)pIndexBuffer->m_pAllocationStart);
+        if (static_cast<D3D11Buffer<ABI> *>(pIndexBuffer)->m_IsDirty)
         {
-            UpdateSubresource(pIndexBuffer, 0, nullptr, pBaseAddress, 0, 0);
-        }
-        else
-        {
-            D3D11_MAPPED_SUBRESOURCE Mapped{};
-            if (SUCCEEDED(Map(pIndexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+            D3D11_BUFFER_DESC Desc{};
+            pIndexBuffer->GetDesc(&Desc);
+            if (Desc.Usage == D3D11_USAGE_DEFAULT)
             {
-                memcpy(Mapped.pData, pBaseAddress, Desc.ByteWidth);
-                Unmap(pIndexBuffer, 0);
+                UpdateSubresource(pIndexBuffer, 0, nullptr, BaseAddress, 0, 0);
+                static_cast<D3D11Buffer<ABI> *>(pIndexBuffer)->m_IsDirty = false;
+                DWORD OldProtect = 0;
+                VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+            }
+            else
+            {
+                D3D11_MAPPED_SUBRESOURCE Mapped{};
+                if (SUCCEEDED(Map(pIndexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &Mapped)))
+                {
+                    memcpy(Mapped.pData, BaseAddress, Desc.ByteWidth);
+                    Unmap(pIndexBuffer, 0);
+                    static_cast<D3D11Buffer<ABI> *>(pIndexBuffer)->m_IsDirty = false;
+                    DWORD OldProtect = 0;
+                    VirtualProtect(BaseAddress, Desc.ByteWidth, PAGE_READONLY, &OldProtect);
+                }
             }
         }
     }
@@ -4703,32 +4927,32 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::SetFastResources_Debug(UINT 
                                         {
                                         case gfx::D3D11_STAGE::D3D11_STAGE_VS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart);
+                                            BaseAddress = (void*)Offset;
                                             VSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_HS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             HSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_DS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             DSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_GS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             GSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_PS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             PSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_CS:
                                             SRV = reinterpret_cast<gfx::ID3D11ShaderResourceView<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)SRV->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             CSSetPlacementShaderResource(Slot, SRV, BaseAddress);
                                             break;
                                         }
@@ -4779,32 +5003,32 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::SetFastResources_Debug(UINT 
                                         {
                                         case gfx::D3D11_STAGE::D3D11_STAGE_HS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart);
+                                            BaseAddress = (void*)Offset;
                                             HSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_DS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             DSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_GS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             GSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_PS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             PSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case gfx::D3D11_STAGE::D3D11_STAGE_CS:
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset; 
                                             CSSetPlacementConstantBuffer(Slot, Buffer, BaseAddress);
                                             break;
                                         case 6: //This is meant to be IA????
                                             Buffer = reinterpret_cast<gfx::ID3D11Buffer<ABI> *>(ResourcePtr);
-                                            BaseAddress = (void*)((UINT64)Offset + (UINT64)Buffer->m_pAllocationStart); 
+                                            BaseAddress = (void*)Offset;
                                             IASetPlacementVertexBuffer(Slot, Buffer, BaseAddress, Stride);
                                             break;
                                         }
@@ -5503,7 +5727,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources(gfx::ID3D11ShaderResourceVi
 template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::UpdateShaderResources()
 {
-    for (UINT i = 0; i < g_VSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_VSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5514,7 +5738,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_PSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_PSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5525,7 +5749,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_CSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_CSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5536,7 +5760,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_GSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_GSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5547,7 +5771,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_HSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_HSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5558,7 +5782,7 @@ void D3D11DeviceContextX<ABI>::UpdateShaderResources()
             continue;
         }
     }
-    for (UINT i = 0; i < g_DSFastShaderResourceCount; ++i)
+    for (UINT i = 0; i < m_DSFastShaderResourceCount; ++i)
     {
         __try
         {
@@ -5752,7 +5976,7 @@ void D3D11DeviceContextX<ABI>::UpdateUnorderedAccessViews(gfx::ID3D11UnorderedAc
 
 template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateUnorderedAccessViews()
 {
-    for (UINT i = 0; i < g_CSFastUnorderedAccessViewCount; ++i)
+    for (UINT i = 0; i < m_CSFastUnorderedAccessViewCount; ++i)
     {
         __try
         {
@@ -5807,7 +6031,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers(gfx::I
 
 template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
 {
-    for (UINT i = 0; i < g_VSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_VSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5818,7 +6042,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_PSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_PSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5829,7 +6053,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_GSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_GSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5840,7 +6064,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_HSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_HSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5851,7 +6075,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_DSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_DSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5862,7 +6086,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
             continue;
         }
     }
-    for (UINT i = 0; i < g_CSFastConstantBufferCount; ++i)
+    for (UINT i = 0; i < m_CSFastConstantBufferCount; ++i)
     {
         __try
         {
@@ -5878,7 +6102,7 @@ template <abi_t ABI> void D3D11DeviceContextX<ABI>::UpdateConstantBuffers()
 template <abi_t ABI>
 void D3D11DeviceContextX<ABI>::UpdateVertexBuffers(gfx::ID3D11Buffer<ABI>** ppBuffers)
 {
-    for (UINT i = 0; i < g_IAFastVertexBufferCount; ++i)
+    for (UINT i = 0; i < m_IAFastVertexBufferCount; ++i)
     {
         __try
         {

@@ -7,6 +7,7 @@
 #define D3D11_MAP_FLAG_ALLOW_USAGE_DEFAULT 0x00200000
 
 ID3D11DeviceContext2 *g_Context = nullptr;
+std::mutex g_CountMutex;
 
 static std::map<UINT64, int> D3D11X_HARDWARE_TO_TOPOLOGY_MAP = {
     {0x000001ffc0009e00, 0}, {0x000003ffc0009e00, 1}, {0x000005ffc0009e00, 2}, {0x000007ffc0009e00, 3},
@@ -498,6 +499,24 @@ public:
                               USHORT ZMax);
     void FillResourceWithValue(gfx::ID3D11Resource<ABI> *pDstResource, UINT FillValue);
     void SetDrawBalancing(UINT BalancingMode, UINT Flags);
+
+private:
+    UINT m_VSFastConstantBufferCount = 0;
+    UINT m_PSFastConstantBufferCount = 0;
+    UINT m_CSFastConstantBufferCount = 0;
+    UINT m_GSFastConstantBufferCount = 0;
+    UINT m_HSFastConstantBufferCount = 0;
+    UINT m_DSFastConstantBufferCount = 0;
+    UINT m_IAFastVertexBufferCount = 0;
+
+    UINT m_CSFastUnorderedAccessViewCount = 0;
+
+    UINT m_VSFastShaderResourceCount = 0;
+    UINT m_PSFastShaderResourceCount = 0;
+    UINT m_CSFastShaderResourceCount = 0;
+    UINT m_GSFastShaderResourceCount = 0;
+    UINT m_HSFastShaderResourceCount = 0;
+    UINT m_DSFastShaderResourceCount = 0;
 };
 
 #undef ABI_INTERFACE
