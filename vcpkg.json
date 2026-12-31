@@ -9,7 +9,7 @@
     "nlohmann-json",
     "zlib",
     "pugixml",
-    "openssl"
+    "openssl",
     {
       "name": "ffmpeg",
       "default-features": false,
