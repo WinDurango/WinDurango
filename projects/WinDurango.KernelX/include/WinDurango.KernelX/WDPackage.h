@@ -65,7 +65,7 @@ public:
     HRESULT STDMETHODCALLTYPE get_Current(IPackage** value) override;
 
     HRESULT STDMETHODCALLTYPE get_Id(IPackageId** value) override;
-    HRESULT STDMETHODCALLTYPE get_InstalledLocation(IStorageFolder** value) override;
+    HRESULT STDMETHODCALLTYPE get_InstalledLocation(::ABI::Windows::Storage::IStorageFolder** value) override;
     HRESULT STDMETHODCALLTYPE get_IsFramework(boolean* value) override;
     HRESULT STDMETHODCALLTYPE get_Dependencies(__FIVectorView_1_Windows__CApplicationModel__CPackage** value) override;
 
@@ -92,7 +92,7 @@ public:
     HRESULT STDMETHODCALLTYPE GetRuntimeClassName(HSTRING* className) override;
     HRESULT STDMETHODCALLTYPE GetTrustLevel(TrustLevel* trustLevel) override;
 private:
-    std::shared_ptr<wd::common::interfaces::storage::Directory> m_app_dir;
+    std::filesystem::path m_app_dir;
     pugi::xml_document m_appx_manifest;
     bool m_init = false;
 };

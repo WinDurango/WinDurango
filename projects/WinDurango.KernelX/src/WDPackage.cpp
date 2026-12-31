@@ -191,13 +191,7 @@ WDPackage::WDPackage()
 
     std::filesystem::path exe_dir = std::filesystem::path(path).parent_path();
 
-    m_app_dir = winDurango->rootDir->openFolder(exe_dir);
-
-    if (!m_app_dir)
-    {
-        OutputDebugStringA("Failed to init WDPackage");
-        return;
-    }
+    m_app_dir = exe_dir;
 
     if (!m_appx_manifest.load_file((exe_dir / L"AppxManifest.xml").c_str()))
     {
@@ -246,7 +240,7 @@ HRESULT WDPackage::get_Id(IPackageId** value)
     return Make<WDPackageId>(m_appx_manifest.child("Package").child("Identity")).CopyTo(value);
 }
 
-HRESULT WDPackage::get_InstalledLocation(IStorageFolder** value) 
+HRESULT WDPackage::get_InstalledLocation(::ABI::Windows::Storage::IStorageFolder** value) 
 {
     OutputDebugStringA("get_InstalledLocation stubbed");
     return E_NOIMPL;
@@ -382,7 +376,7 @@ HRESULT WDPackage::get_Logo(IUriRuntimeClass** value)
         .child("Logo")
         .text().as_string();
     
-    std::filesystem::path logo_path = m_app_dir->path() / pugi::as_wide(logo);
+    std::filesystem::path logo_path = m_app_dir / pugi::as_wide(logo);
 
     try {
         winrt::Windows::Foundation::Uri uri{ L"file:///" + logo_path.generic_wstring() };
