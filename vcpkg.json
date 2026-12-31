@@ -8,6 +8,8 @@
     "kinectsdk2",
     "nlohmann-json",
     "zlib",
+    "pugixml",
+    "openssl"
     {
       "name": "ffmpeg",
       "default-features": false,

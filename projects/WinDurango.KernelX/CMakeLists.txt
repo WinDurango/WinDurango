@@ -14,6 +14,8 @@ find_path(FFMPEG_INCLUDE_DIRS "libavcodec/avcodec.h" REQUIRED)
 find_library(AVCODEC_LIBRARY avcodec REQUIRED)
 find_library(AVUTIL_LIBRARY avutil REQUIRED)
 
+find_package(pugixml CONFIG REQUIRED)
+find_package(OpenSSL REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 
 set(FILES
@@ -41,6 +43,7 @@ add_library(WinDurango.KernelX SHARED ${FILES}
     "include/WinDurango.KernelX/WDRatedContentRestrictions.h" "src/WDRatedContentRestrictions.cpp" 
     "include/WinDurango.KernelX/WDDataReader.h" "src/WDDataReader.cpp"
     "include/WinDurango.KernelX/WDJsonArray.h" "src/WDJsonArray.cpp"
+    "include/WinDurango.KernelX/WDPackage.h" "src/WDPackage.cpp"
 )
 
 target_link_libraries(WinDurango.KernelX PRIVATE 
@@ -50,6 +53,8 @@ target_link_libraries(WinDurango.KernelX PRIVATE
     ${AVCODEC_LIBRARY}
     ${AVUTIL_LIBRARY}
     nlohmann_json::nlohmann_json
+    pugixml::pugixml
+    OpenSSL::Crypto
 )
 
 target_link_options(WinDurango.KernelX

@@ -6,6 +6,7 @@
 #include "EraCoreApplication.h"
 #include <Psapi.h>
 #include <algorithm>
+#include "WDPackage.h"
 
 EXTERN_C CONSOLE_TYPE __stdcall GetConsoleType()
 {
@@ -951,8 +952,22 @@ EXTERN_C DWORD __stdcall EraGetFileAttributesW(LPCWSTR lpFileName)
     LPCWSTR FileName = lpFileName;
     FixRelativePath(FileName);
     DWORD Result = TrueGetFileAttributesW(FileName);
+
+    #ifndef WINRT_CROSS_PLATFORM
+    bool roblox_check = winrt::Windows::ApplicationModel::Package::Current().DisplayName() == L"ROBLOX";
+    #else
+    bool roblox_check = false;
+    HSTRING roblox_name = nullptr;
+
+    auto package = WDPackage::GetInstance();
+    if (package && SUCCEEDED(package->get_DisplayName(&roblox_name)))
+    {
+        roblox_check = std::wstring_view { WindowsGetStringRawBuffer(roblox_name, nullptr) } == L"ROBLOX";
+        WindowsDeleteString(roblox_name);
+    }
+    #endif
      
-    if (Result == INVALID_FILE_ATTRIBUTES && winrt::Windows::ApplicationModel::Package::Current().DisplayName() == L"ROBLOX")
+    if (Result == INVALID_FILE_ATTRIBUTES && roblox_check)
     {
         return FILE_ATTRIBUTE_DIRECTORY;
     }

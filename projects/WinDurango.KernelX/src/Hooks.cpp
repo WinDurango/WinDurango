@@ -6,6 +6,7 @@
 #include "WDDataWriter.h"
 #include "WDDataReader.h"
 #include "WDJsonArray.h"
+#include "WDPackage.h"
 #include "WDRatedContentRestrictions.h"
 #include <detours/detours.h>
 #include <wrl.h>
@@ -441,6 +442,7 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
     {
         ComPtr<IActivationFactory> realFactory;
 
+        #ifndef WINRT_CROSS_PLATFORM
         HRESULT hr = RoGetActivationFactory(Microsoft::WRL::Wrappers::HStringReference::HStringReference(
                                                 RuntimeClass_Windows_ApplicationModel_Package)
                                                 .Get(),
@@ -448,6 +450,17 @@ HRESULT WINAPI WdRoGetActivationFactoryCore(
 
         if (FAILED(hr))
             return hr;
+        #else
+        ComPtr<WDPackage> wd_package = WDPackage::GetInstance();
+        if (!wd_package)
+        {
+            return E_OUTOFMEMORY;
+        }
+
+        HRESULT hr = wd_package.As(&realFactory);
+        if (FAILED(hr))
+            return hr;
+        #endif
 
         ComPtr<PackageEra> wrappedFactory = Make<PackageEra>(realFactory);
 
