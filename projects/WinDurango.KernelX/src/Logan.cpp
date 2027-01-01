@@ -860,7 +860,7 @@ void LoganHeap::ServiceXmaContextWithoutFlowgraph()
                     UINT32 const start = (Context.offsetRead >= XmaVoice::c_HeaderBits && Context.offsetRead < limit) ? Context.offsetRead : XmaVoice::c_HeaderBits;
                     voice.SetInput(buffer, packets, start, Context.numChannels + 1, Context.numSubframesToSkip * 128);
                     UINT32 const got = voice.Take(0, PCMProduced[0], 128);
-                    if (Context.numChannels > 0)
+                    if (Context.numChannels > 1)
                         voice.Take(1, PCMProduced[1], 128);
 
                     if (voice.Exhausted() && valid)
