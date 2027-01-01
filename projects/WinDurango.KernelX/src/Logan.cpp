@@ -760,7 +760,8 @@ void LoganHeap::UpdateXmaContext(ACP_COMMAND_UPDATE_XMA_CONTEXT const &command)
     if (command.updateMask & SHAPE_XMA_UPDATE_WRITE_BUFFER_OFFSET_READ)
         context.writeBufferOffsetRead = UpdateData->writeBufferOffsetRead;
 
-    winDurango->log.Warn("WinDurango::KernelX::Logan", "Updated Xma Context at index {}.\n", command.contextIndex);
+    winDurango->log.Warn("WinDurango::KernelX::Logan", "Updated Xma Context at index {} mask {:#x} channels {}.\n", 
+        command.contextIndex, command.updateMask, static_cast<uint32_t>(context.numChannels));
 }
 
 UINT32 LoganHeap::ServiceXmaContext(UINT32 index, UINT32 channel, float *out, UINT32 count)
