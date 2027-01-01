@@ -144,7 +144,7 @@ namespace Windows.Xbox.SmartGlass
     }
 
     [default_interface]
-    runtimeclass SmartGlassDeviceCollection : Windows.Foundation.Collections.IVectorView<SmartGlassDevice>
+    runtimeclass SmartGlassDeviceCollection : Windows.Foundation.Collections.IVectorView<SmartGlassDevice>, Windows.Foundation.Collections.IIterable<SmartGlassDevice>
     {
     }
 
