@@ -138,7 +138,7 @@ inline void DispatchACPCommand(ACP_COMMAND_TYPE_INTERNAL cmdType, AcpState *acpS
     }
     else
     {
-        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Internal ACP command of type 0x%x\n", cmdType);
+        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Internal ACP command of type {:#x}", static_cast<uint32_t>(cmdType));
     }
 }
 
@@ -178,7 +178,7 @@ inline void DispatchACPCommandOld(ACP_COMMAND_TYPE_INTERNAL cmdType, AcpState_Ol
     }
     else
     {
-        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Internal ACP command of type 0x%x\n", cmdType);
+        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Internal ACP command of type {:#x}", static_cast<uint32_t>(cmdType));
     }
 }
 
@@ -266,9 +266,9 @@ inline void DispatchClientACPCommand(ACP_COMMAND_TYPE cmdType, AcpState* acpStat
         ACP_COMMAND_ENABLE_OR_DISABLE_XMA_CONTEXT Command = Cmd.enableOrDisableXmaContext;
         g_LoganHeap._disabledXmaContexts[Command.contextIndex] = !g_LoganHeap._disabledXmaContexts[Command.contextIndex];
         if (g_LoganHeap._disabledXmaContexts[Command.contextIndex] == true)
-            winDurango->log.Warn("WinDurango::KernelX::Logan", "Disabled Xma Context at index %u.\n", Command.contextIndex);
+            winDurango->log.Warn("WinDurango::KernelX::Logan", "Disabled Xma Context at index {}.\n", Command.contextIndex);
         else
-            winDurango->log.Warn("WinDurango::KernelX::Logan", "Enabled Xma Context at index %u.\n", Command.contextIndex);
+            winDurango->log.Warn("WinDurango::KernelX::Logan", "Enabled Xma Context at index {}.\n", Command.contextIndex);
     }
     else if (cmdType == ACP_COMMAND_TYPE_UPDATE_XMA_CONTEXT)
     {
@@ -307,7 +307,7 @@ inline void DispatchClientACPCommand(ACP_COMMAND_TYPE cmdType, AcpState* acpStat
     }
     else
     {
-        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Client ACP command of type 0x%x\n", cmdType);
+        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Client ACP command of type {:#x}", static_cast<uint32_t>(cmdType));
     }
 }
 
@@ -395,9 +395,9 @@ inline void DispatchClientACPCommandOld(ACP_COMMAND_TYPE cmdType, AcpState_Old *
         ACP_COMMAND_ENABLE_OR_DISABLE_XMA_CONTEXT Command = Cmd.enableOrDisableXmaContext;
         g_LoganHeap._disabledXmaContexts[Command.contextIndex] = !g_LoganHeap._disabledXmaContexts[Command.contextIndex];
         if (g_LoganHeap._disabledXmaContexts[Command.contextIndex] == true)
-            winDurango->log.Warn("WinDurango::KernelX::Logan", "Disabled Xma Context at index %u.\n", Command.contextIndex);
+            winDurango->log.Warn("WinDurango::KernelX::Logan", "Disabled Xma Context at index {}.\n", Command.contextIndex);
         else
-            winDurango->log.Warn("WinDurango::KernelX::Logan", "Enabled Xma Context at index %u.\n", Command.contextIndex);
+            winDurango->log.Warn("WinDurango::KernelX::Logan", "Enabled Xma Context at index {}.\n", Command.contextIndex);
     }
     else if (cmdType == ACP_COMMAND_TYPE_UPDATE_XMA_CONTEXT)
     {
@@ -436,7 +436,7 @@ inline void DispatchClientACPCommandOld(ACP_COMMAND_TYPE cmdType, AcpState_Old *
     }
     else
     {
-        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Client ACP command of type 0x%x\n", cmdType);
+        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unknown Client ACP command of type {:#x}", static_cast<uint32_t>(cmdType));
     }
 }
 
@@ -454,7 +454,7 @@ inline void DispatchLoganCommand(LOGAN_COMMAND_TYPE cmdType, T cmd)
     }
     else
     {
-        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unimplemented Logan command: 0x%u.\n", cmdType);
+        winDurango->log.Warn("WinDurango::KernelX::Logan", "Received unimplemented Logan command: {:#x}", static_cast<uint32_t>(cmdType));
     }
 }
 
@@ -604,7 +604,7 @@ void LoganHeap::IncrementXmaWriteBufferOffsetRead(UINT32 contextIndex, UINT32 in
     SHAPE_XMA_CONTEXT &Context = Contexts[contextIndex];
     Context.writeBufferOffsetRead = (Context.writeBufferOffsetRead + increment) % Context.sizeWrite;
 
-    winDurango->log.Warn("WinDurango::KernelX::Logan", "Incremented Xma Write Buffer Offset Read for context %u by %u.\n", contextIndex, increment);
+    winDurango->log.Warn("WinDurango::KernelX::Logan", "Incremented Xma Write Buffer Offset Read for context {} by {}.\n", contextIndex, increment);
 }
 
 void LoganHeap::OweFrames(UINT32 frames)
@@ -759,7 +759,7 @@ void LoganHeap::UpdateXmaContext(ACP_COMMAND_UPDATE_XMA_CONTEXT const &command)
     if (command.updateMask & SHAPE_XMA_UPDATE_WRITE_BUFFER_OFFSET_READ)
         context.writeBufferOffsetRead = UpdateData->writeBufferOffsetRead;
 
-    winDurango->log.Warn("WinDurango::KernelX::Logan", "Updated Xma Context at index %u.\n", command.contextIndex);
+    winDurango->log.Warn("WinDurango::KernelX::Logan", "Updated Xma Context at index {}.\n", command.contextIndex);
 }
 
 UINT32 LoganHeap::ServiceXmaContext(UINT32 index, UINT32 channel, float *out, UINT32 count)

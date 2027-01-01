@@ -113,7 +113,7 @@ void KernelxInitialize(HINSTANCE hinstDLL)
         if (TitleID == L"32966611" && Version == L"1.0.7.0")
         {
             HRESULT hr = CreateDXGIFactory2(0, IID_PPV_ARGS(&g_pFactory));
-            if (FAILED(hr)) printf("Peggle 2: Failed to create the DXGI Factory object! Error: 0x%X\n", hr);
+            if (FAILED(hr)) winDurango->log.Warn("WinDurango::KernelX::dllmain", "Peggle 2: Failed to create the DXGI Factory object! Error: 0x%X\n", hr);
             g_lpIDXGIFactory2Vtbl = *reinterpret_cast<IDXGIFactory2Vtbl**>(g_pFactory);
             pCreateSwapChainForCoreWindow = g_lpIDXGIFactory2Vtbl->CreateSwapChainForCoreWindow;
             DetourAttach(reinterpret_cast<PVOID*>(&pCreateSwapChainForCoreWindow), &CreateSwapChainForCoreWindow_Hook);

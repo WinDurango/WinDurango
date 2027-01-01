@@ -1128,7 +1128,7 @@ EXTERN_C BOOL __stdcall EraWriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumb
 EXTERN_C void __stdcall NtEnable32BitProcess(HANDLE hProcess, UINT Flags, LPVOID lpAddress, UINT16 Unknown)
 {
     //TODO
-    printf("TODO: NtEnable32BitProcess\n");
+    winDurango->log.Warn("WinDurango::KernelX::KernelX", "TODO: NtEnable32BitProcess\n");
     lpAddress = EraVirtualAllocEx(hProcess, (LPVOID)0x100000000, 0x100000000, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE); //In theory, 0x100000000 is the starting address?
 }
 
