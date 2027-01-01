@@ -143,8 +143,8 @@ namespace Windows.Xbox.SmartGlass
         event Windows.Foundation.TypedEventHandler<SmartGlassAuxiliaryStream, Int32> OnError;
     }
 
-    [default_interface]
-    runtimeclass SmartGlassDeviceCollection : Windows.Foundation.Collections.IVectorView<SmartGlassDevice>, Windows.Foundation.Collections.IIterable<SmartGlassDevice>
+    runtimeclass SmartGlassDeviceCollection : [default] Windows.Foundation.Collections.IVectorView<SmartGlassDevice>,
+        Windows.Foundation.Collections.IIterable<SmartGlassDevice>
     {
     }
 
@@ -180,8 +180,7 @@ namespace Windows.Xbox.SmartGlass
         String Message { get; };
     }
 
-    [default_interface]
-    runtimeclass SmartGlassTextEntryEventArgs : ISmartGlassTextEntryEventArgs
+    runtimeclass SmartGlassTextEntryEventArgs : [default] ISmartGlassTextEntryEventArgs
     {
     }
 }
