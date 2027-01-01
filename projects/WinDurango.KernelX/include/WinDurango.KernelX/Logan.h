@@ -1,6 +1,7 @@
 #pragma once
 #include "ACPLoganTypes.h"
 #include "XmaDecoder.h"
+#include "WinDurango.Common/WinDurango.h"
 
 BOOL(WINAPI *TrueDeviceIoControl)(HANDLE hDevice, DWORD dwIoControlCode, LPVOID lpInBuffer, DWORD nInBufferSize,
                                   LPVOID lpOutBuffer, DWORD nOutBufferSize, LPDWORD lpBytesReturned,
