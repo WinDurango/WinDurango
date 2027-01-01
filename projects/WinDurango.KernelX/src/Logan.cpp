@@ -300,8 +300,8 @@ inline void DispatchClientACPCommand(ACP_COMMAND_TYPE cmdType, AcpState* acpStat
     }
     else if (cmdType == ACP_COMMAND_TYPE_LOAD_SHAPE_FLOWGRAPH)
     {
-        winDurango->log.Warn("WinDurango::KernelX::Logan", "FlowGraph {:#x} numCommands {} persist {} waitForStart {}", Command.flowgraph, Command.numCommands, Command.persist, Command.waitForStart);
         ACP_COMMAND_LOAD_SHAPE_FLOWGRAPH Command = Cmd.loadFlowgraph;
+        winDurango->log.Warn("WinDurango::KernelX::Logan", "FlowGraph {:#x} numCommands {} persist {} waitForStart {}", Command.flowgraph, Command.numCommands, Command.persist, Command.waitForStart);
         g_LoganHeap._flowgraph = Command.flowgraph;
         g_LoganHeap._numCommandsInFlowgraph = Command.numCommands;
         g_LoganHeap.RecordFlowgraph(Command);
