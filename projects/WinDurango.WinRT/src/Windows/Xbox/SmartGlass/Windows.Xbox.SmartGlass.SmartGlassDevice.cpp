@@ -12,7 +12,7 @@ namespace winrt::Windows::Xbox::SmartGlass::implementation
     winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Xbox::SmartGlass::SmartGlassDeviceCollection> SmartGlassDevice::FindAllAsync()
     {
         p_wd->log.Warn("WinDurango::WinRT::Windows::Xbox::SmartGlass", "Unimplemented: FindAllAsync");
-        return winrt::Make<SmartGlassDeviceCollection>();
+        return winrt::make<SmartGlassDeviceCollection>();
     }
     hstring SmartGlassDevice::Id()
     {
