@@ -21,6 +21,12 @@ HANDLE XMemCreateWin32Heap(ULONGLONG HeapFlags, PVOID baseAddress)
     return nullptr;
 }
 
+PVOID XMemDumpMemoryStats()
+{
+    winDurango->log.Log("WinDurango::XMem", "XMemDumpMemoryStats stubbed");
+    return nullptr;
+}
+
 BOOL XMemAllocatePhysicalPages(ULONGLONG flags, PULONG_PTR NumberOfPages, PULONG_PTR PageArray)
 {
     winDurango->log.Log("WinDurango::XMem", "XMemAllocatePhysicalPages flags {:#x} NumberOfPages {} PageArray {} stubbed", 
@@ -180,3 +186,20 @@ BOOL XMemVirtualQuery(HANDLE Process, PVOID Address, PXMEM_BASIC_INFORMATION Buf
         Process, Address, static_cast<const void*>(Buffer));
     return FALSE;
 }
+
+// PC Exports
+#define KERNELX_EXPORT(Name) __pragma(comment(linker, "/export:" #Name "==kernelx.." #Name))
+#define KERNELX_EXPORT_ORDINAL(Name, Ordinal)                                                                         \
+    __pragma(comment(linker, "/export:" #Name "=kernelx." #Name ",@" #Ordinal))
+#define KERNELX_EXPORT_ORDINAL_PRIVATE(Name, Ordinal)                                                                 \
+    __pragma(comment(linker, "/export:" #Name "=kernelx." #Name ",@" #Ordinal ",NONAME"))
+
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemAlloc, 1)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemAllocDefault, 2)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemFree, 6)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemFreeDefault, 7)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemGetAllocationHysteresis, 9)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemGetAllocationStatistics, 10)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemPreallocateFreeSpace, 24)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemSetAllocationHooks, 28)
+KERNELX_EXPORT_ORDINAL_PRIVATE(XMemSetAllocationHysteresis, 29)

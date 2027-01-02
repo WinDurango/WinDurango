@@ -70,6 +70,10 @@ typedef HEAP_TRACK_FREE_ROUTINE *PHEAP_TRACK_FREE_ROUTINE;
  */
 HANDLE XMemCreateWin32Heap(ULONGLONG HeapFlags, PVOID baseAddress);
 /**
+ * @todo fix signature
+ */
+PVOID XMemDumpMemoryStats();
+/**
  * @note the first one is a flag and is prob a ULONGLONG bc the other flag types are a ULONGLONG.
  */
 BOOL XMemAllocatePhysicalPages(ULONGLONG flags, PULONG_PTR NumberOfPages, PULONG_PTR PageArray);
