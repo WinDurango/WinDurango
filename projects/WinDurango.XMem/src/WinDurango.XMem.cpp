@@ -19,15 +19,13 @@ PVOID XMemDumpMemoryStats()
 
 BOOL XMemAllocatePhysicalPages(ULONGLONG flags, PULONG_PTR NumberOfPages, PULONG_PTR PageArray)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemAllocatePhysicalPages flags {:#x} NumberOfPages {} PageArray {} stubbed", 
-        flags, static_cast<const void*>(NumberOfPages), static_cast<const void*>(PageArray));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemAllocatePhysicalPages", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
 BOOL XMemFreePhysicalPages(ULONG_PTR NumberOfPages, PULONG_PTR PageArray)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemFreePhysicalPages NumberOfPages {} PageArray {} stubbed", 
-        NumberOfPages, static_cast<const void*>(PageArray));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemFreePhysicalPages", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
@@ -57,22 +55,19 @@ PVOID XMemGetTitleHeap()
 
 BOOL XMemGetWin32HeapName(HANDLE Heap, PSTR Buffer, SIZE_T SizeOfBuffer, PSIZE_T ReturnLength)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetWin32HeapName Heap {} Buffer {} SizeOfBuffer {} ReturnLength {} stubbed", 
-        Heap, static_cast<const void*>(Buffer), SizeOfBuffer, static_cast<const void*>(ReturnLength));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetWin32HeapName", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
 BOOL XMemGetWin32HeapStatistics(HANDLE Heap, PWIN32_HEAP_STATISTICS Statistics)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetWin32HeapStatistics Heap {} Statistics {} stubbed", 
-        Heap, static_cast<const void*>(Statistics));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetWin32HeapStatistics", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
 BOOL XMemGetWorkingSetStatistics(DWORD WorkingSetFlags, PXMEM_WORKING_SET_STATISTICS Statistics)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetWorkingSetStatistics WorkingSetFlags {} stubbed", 
-        WorkingSetFlags);
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetWorkingSetStatistics", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
@@ -96,22 +91,19 @@ BOOL XMemIsToolsMemAvailable()
 
 ULONGLONG XMemMakeTag(UINT32 Tag)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemMakeTag Tag {} stubbed", 
-        Tag);
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemMakeTag", L"TODO:", MB_OK | MB_ICONERROR);
     return 0;
 }
 
 PVOID XMemMapPhysicalPages(PVOID VirtualAddress, ULONG_PTR NumberOfPages, PULONG_PTR PageArray)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemMapPhysicalPages VirtualAddress {} NumberOfPages {} PageArray {} stubbed", 
-        VirtualAddress, NumberOfPages, static_cast<const void*>(PageArray));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemMapPhysicalPages", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 BOOL XMemMapPhysicalPagesScatter(PVOID *VirtualAddressArray, ULONG_PTR NumberOfPages, PULONG_PTR PageArray)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemMapPhysicalPagesScatter VirtualAddressArray {} NumberOfPages {} PageArray {} stubbed", 
-        static_cast<const void*>(VirtualAddressArray), NumberOfPages, static_cast<const void*>(PageArray));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemMapPhysicalPagesScatter", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
@@ -135,21 +127,18 @@ PVOID XMemResumeWriteWatch()
 
 void XMemSetOption(XMEM_OPTION option)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemSetOption option {} stubbed", 
-        static_cast<int>(option.Option));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemSetOption", L"TODO:", MB_OK | MB_ICONERROR);
 }
 
 BOOL XMemSetWin32HeapName(HANDLE Heap, PCSTR Buffer, SIZE_T SizeOfBuffer)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemSetWin32HeapName Heap {} Buffer {} SizeOfBuffer {} stubbed", 
-        Heap, static_cast<const void*>(Buffer), SizeOfBuffer);
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemSetWin32HeapName", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
 VOID XMemSetWin32HeapTrackingHooks(PHEAP_TRACK_ALLOC_ROUTINE AllocRoutine, PHEAP_TRACK_REALLOC_ROUTINE ReAllocRoutine, PHEAP_TRACK_FREE_ROUTINE FreeRoutine)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemSetWin32HeapTrackingHooks AllocRoutine {} ReAllocRoutine {} FreeRoutine {} stubbed", 
-        reinterpret_cast<const void*>(AllocRoutine), reinterpret_cast<const void*>(ReAllocRoutine), reinterpret_cast<const void*>(FreeRoutine));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemSetWin32HeapTrackingHooks", L"TODO:", MB_OK | MB_ICONERROR);
 }
 
 PVOID XMemSetWinHttpHooks()
@@ -172,8 +161,7 @@ PVOID XMemVirtualAlloc()
 
 BOOL XMemVirtualQuery(HANDLE Process, PVOID Address, PXMEM_BASIC_INFORMATION Buffer)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemVirtualQuery Process {} Address {} Buffer {} stubbed", 
-        Process, Address, static_cast<const void*>(Buffer));
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemVirtualQuery", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
