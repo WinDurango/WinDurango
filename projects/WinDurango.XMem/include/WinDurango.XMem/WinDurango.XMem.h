@@ -1,8 +1,5 @@
 #pragma once
 #include <windows.h>
-#include "WinDurango.Common/WinDurango.h"
-
-extern std::shared_ptr<wd::common::WinDurango> winDurango;
 
 typedef enum _XMEM_OPTIONS    
 {  
