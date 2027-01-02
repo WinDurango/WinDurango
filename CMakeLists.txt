@@ -21,6 +21,7 @@ add_subdirectory(projects/WinDurango.MMDevAPI)
 add_subdirectory(projects/WinDurango.MFPlat)
 add_subdirectory(projects/WinDurango.PixEvt)
 add_subdirectory(projects/WinDurango.ToolHelpX)
+add_subdirectory(projects/WinDurango.XMem)
 
 add_custom_target(WinDurango ALL DEPENDS
     WinDurango.Common
@@ -36,4 +37,5 @@ add_custom_target(WinDurango ALL DEPENDS
     WinDurango.MFPlat
     WinDurango.PixEvt
     WinDurango.ToolHelpX
+    WinDurango.XMem
 )
