@@ -1,29 +1,19 @@
 #include "WinDurango.XMem.h"
 
-std::shared_ptr<wd::common::WinDurango> winDurango;
-
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
-    if (ul_reason_for_call == DLL_PROCESS_ATTACH)
-    {
-        if (!winDurango)
-        {
-            winDurango = wd::common::WinDurango::GetInstance();
-        }
-    }
-
     return TRUE;
 }
 
 HANDLE XMemCreateWin32Heap(ULONGLONG HeapFlags, PVOID baseAddress)
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemCreateWin32Heap HeapFlags {:#x} baseAddress {} stubbed", HeapFlags, baseAddress);
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemCreateWin32Heap", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemDumpMemoryStats()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemDumpMemoryStats stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemDumpMemoryStats", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
@@ -43,25 +33,25 @@ BOOL XMemFreePhysicalPages(ULONG_PTR NumberOfPages, PULONG_PTR PageArray)
 
 BOOL XMemGetFreePageStatistics()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetFreePageStatistics stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetFreePageStatistics", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
 PVOID XMemGetPartitionHandleAndId()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetPartitionHandleAndId stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetPartitionHandleAndId", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemGetPhysicalMemoryLayout()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetPhysicalMemoryLayout stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetPhysicalMemoryLayout", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemGetTitleHeap()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetTitleHeap stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetTitleHeap", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
@@ -88,19 +78,19 @@ BOOL XMemGetWorkingSetStatistics(DWORD WorkingSetFlags, PXMEM_WORKING_SET_STATIS
 
 PVOID XMemGetWriteWatch()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemGetWriteWatch stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemGetWriteWatch", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemHistoryData()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemHistoryData stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemHistoryData", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 BOOL XMemIsToolsMemAvailable()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemIsToolsMemAvailable stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemIsToolsMemAvailable", L"TODO:", MB_OK | MB_ICONERROR);
     return FALSE;
 }
 
@@ -127,19 +117,19 @@ BOOL XMemMapPhysicalPagesScatter(PVOID *VirtualAddressArray, ULONG_PTR NumberOfP
 
 PVOID XMemRegisterGraphicsMemoryConfiguration()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemRegisterGraphicsMemoryConfiguration stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemRegisterGraphicsMemoryConfiguration", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemResetWriteWatch()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemResetWriteWatch stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemResetWriteWatch", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemResumeWriteWatch()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemResumeWriteWatch stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemResumeWriteWatch", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
@@ -164,19 +154,19 @@ VOID XMemSetWin32HeapTrackingHooks(PHEAP_TRACK_ALLOC_ROUTINE AllocRoutine, PHEAP
 
 PVOID XMemSetWinHttpHooks()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemSetWinHttpHooks stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemSetWinHttpHooks", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemTransferMemory()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemTransferMemory stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemTransferMemory", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
 PVOID XMemVirtualAlloc()
 {
-    winDurango->log.Log("WinDurango::XMem", "XMemVirtualAlloc stubbed");
+    MessageBoxW(nullptr, L"TODO: WinDurango::XMem::XMemVirtualAlloc", L"TODO:", MB_OK | MB_ICONERROR);
     return nullptr;
 }
 
